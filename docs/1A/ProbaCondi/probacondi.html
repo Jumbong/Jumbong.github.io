@@ -30,7 +30,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
-<link href="../../flavicon.jpeg" rel="icon" type="image/jpeg">
+<link href="../../favicon.png" rel="icon" type="image/png">
 <script src="../../site_libs/quarto-html/quarto.js"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
@@ -105,7 +105,7 @@ window.Quarto = {
 <link rel="stylesheet" href="../../editorial.css">
 </head>
 
-<body class="floating nav-fixed">
+<body class="nav-fixed ensai-td">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -157,65 +157,36 @@ window.Quarto = {
     </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">Sommaire</h2>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Dans ce chapitre</h2>
    
-  <ul>
+  <ul class="collapse">
   <li><a href="#probabilité-conditionnelle-et-indépendance" id="toc-probabilité-conditionnelle-et-indépendance" class="nav-link active" data-scroll-target="#probabilité-conditionnelle-et-indépendance">2. Probabilité conditionnelle et indépendance</a>
   <ul class="collapse">
   <li><a href="#exercice-2" id="toc-exercice-2" class="nav-link" data-scroll-target="#exercice-2">Exercice 2</a></li>
-  <li><a href="#correction-exercice-2" id="toc-correction-exercice-2" class="nav-link" data-scroll-target="#correction-exercice-2">Correction Exercice 2</a>
-  <ul class="collapse">
-  <li><a href="#probabilité-dêtre-un-sportif-de-haut-niveau-sachant-que-lon-préfère-sentraîner-le-matin" id="toc-probabilité-dêtre-un-sportif-de-haut-niveau-sachant-que-lon-préfère-sentraîner-le-matin" class="nav-link" data-scroll-target="#probabilité-dêtre-un-sportif-de-haut-niveau-sachant-que-lon-préfère-sentraîner-le-matin">1 Probabilité d’être un sportif de haut niveau sachant que l’on préfère s’entraîner le matin</a></li>
-  <li><a href="#probabilité-de-préférer-sentraîner-le-matin-sachant-quon-ne-pratique-pas-un-sport-de-haut-niveau" id="toc-probabilité-de-préférer-sentraîner-le-matin-sachant-quon-ne-pratique-pas-un-sport-de-haut-niveau" class="nav-link" data-scroll-target="#probabilité-de-préférer-sentraîner-le-matin-sachant-quon-ne-pratique-pas-un-sport-de-haut-niveau">2 Probabilité de préférer s’entraîner le matin sachant qu’on ne pratique pas un sport de haut niveau</a></li>
-  <li><a href="#probabilité-de-ne-pas-pratiquer-un-sport-de-haut-niveau-sachant-que-lon-préfère-sentraîner-laprès-midi" id="toc-probabilité-de-ne-pas-pratiquer-un-sport-de-haut-niveau-sachant-que-lon-préfère-sentraîner-laprès-midi" class="nav-link" data-scroll-target="#probabilité-de-ne-pas-pratiquer-un-sport-de-haut-niveau-sachant-que-lon-préfère-sentraîner-laprès-midi">3 Probabilité de ne pas pratiquer un sport de haut niveau sachant que l’on préfère s’entraîner l’après-midi</a></li>
-  <li><a href="#résumé-des-résultats" id="toc-résumé-des-résultats" class="nav-link" data-scroll-target="#résumé-des-résultats">Résumé des résultats</a></li>
-  </ul></li>
   <li><a href="#exercice-3" id="toc-exercice-3" class="nav-link" data-scroll-target="#exercice-3">Exercice 3</a></li>
-  <li><a href="#correction-exercice-3" id="toc-correction-exercice-3" class="nav-link" data-scroll-target="#correction-exercice-3">Correction Exercice 3</a></li>
   <li><a href="#exercice-4" id="toc-exercice-4" class="nav-link" data-scroll-target="#exercice-4">Exercice 4</a></li>
-  <li><a href="#correction-exercice-4" id="toc-correction-exercice-4" class="nav-link" data-scroll-target="#correction-exercice-4">Correction Exercice 4</a>
-  <ul class="collapse">
-  <li><a href="#probabilités-conditionnelles" id="toc-probabilités-conditionnelles" class="nav-link" data-scroll-target="#probabilités-conditionnelles">1 Probabilités conditionnelles</a></li>
-  <li><a href="#application-de-la-formule-des-probabilités-totales" id="toc-application-de-la-formule-des-probabilités-totales" class="nav-link" data-scroll-target="#application-de-la-formule-des-probabilités-totales">2 Application de la formule des probabilités totales</a></li>
-  <li><a href="#résultat" id="toc-résultat" class="nav-link" data-scroll-target="#résultat">Résultat</a></li>
-  </ul></li>
-  </ul></li>
   <li><a href="#rappels-de-la-séance-précédente" id="toc-rappels-de-la-séance-précédente" class="nav-link" data-scroll-target="#rappels-de-la-séance-précédente">Rappels de la séance précédente</a></li>
+  </ul></li>
   </ul>
 </nav>
-</nav>
-<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
-<main class="content column-page-right" id="quarto-document-content">
-
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">Exercices sur la probabilité conditionnelle et l’indépendance</h1>
-</div>
+<main class="content" id="quarto-document-content">
 
 
 
-<div class="quarto-title-meta column-page-right">
 
-    
-  
-    
-  </div>
-  
-
-
-</header>
-
-
+<p><a href="../../ensai1A.html" class="td-course-link">Enseignement · ENSAI 1re année</a></p>
 <section id="probabilité-conditionnelle-et-indépendance" class="level1">
 <h1>2. Probabilité conditionnelle et indépendance</h1>
+<div class="td-preface">
+<p>Le mot « sachant » indique le groupe dans lequel on compte. On repère ce groupe avant d’appliquer la définition, la formule de Bayes ou la formule des probabilités totales.</p>
+</div>
 <section id="exercice-2" class="level2">
 <h2 class="anchored" data-anchor-id="exercice-2">Exercice 2</h2>
 <p>Une classe contient un total de 108 étudiants. Parmi ceux-ci, 36 indiquent qu’ils pratiquent un sport de haut niveau, et 21 étudiants parmi ces 36 indiquent qu’ils préfèrent s’entraîner le matin plutôt que l’après-midi.<br>
@@ -227,83 +198,64 @@ Parmi les étudiants qui ne pratiquent pas un sport de haut niveau, 24 indiquent
 <li>probabilité de ne pas pratiquer un sport de haut niveau sachant que l’on préfère s’entraîner l’après-midi.</li>
 </ul>
 <hr>
+<section id="correction-exercice-2" class="level3">
+<h3 class="anchored" data-anchor-id="correction-exercice-2">Correction Exercice 2</h3>
+<div class="td-method">
+<p>Les mêmes étudiants apparaissent dans trois questions, mais le groupe de référence change à chaque fois. Un tableau d’effectifs permet de lire le numérateur et le dénominateur avant de passer à la notation conditionnelle.</p>
+</div>
+<p>Notons <span class="math inline">\(H\)</span> l’événement « pratique à haut niveau » et <span class="math inline">\(M\)</span> l’événement « préfère le matin ». La classe compte <span class="math inline">\(108-36=72\)</span> étudiants qui ne pratiquent pas à haut niveau. On complète le tableau par soustraction.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th style="text-align: right;">Matin</th>
+<th style="text-align: right;">Après-midi</th>
+<th style="text-align: right;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Haut niveau</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">36</td>
+</tr>
+<tr class="even">
+<td>Pas de haut niveau</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">72</td>
+</tr>
+<tr class="odd">
+<td>Total</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">63</td>
+<td style="text-align: right;">108</td>
+</tr>
+</tbody>
+</table>
+<section id="pratiquer-à-haut-niveau-sachant-que-lon-préfère-le-matin" class="level4">
+<h4 class="anchored" data-anchor-id="pratiquer-à-haut-niveau-sachant-que-lon-préfère-le-matin">1. Pratiquer à haut niveau, sachant que l’on préfère le matin</h4>
+<p>On se limite à la colonne « Matin ». Elle contient 45 étudiants, dont 21 pratiquent à haut niveau. <span class="math display">\[
+P(H\mid M)=\frac{21}{45}=\frac{7}{15}.
+\]</span></p>
+<p>Cette lecture correspond à la formule de Bayes. La proportion <span class="math inline">\(P(M\mid H)=21/36\)</span> n’a pas le même dénominateur.</p>
 </section>
-<section id="correction-exercice-2" class="level2">
-<h2 class="anchored" data-anchor-id="correction-exercice-2">Correction Exercice 2</h2>
-<p>On se place sur un espace probabilisé <span class="math inline">\((\Omega, \mathcal{F}, \mathbb{P})\)</span>, où<br>
-<span class="math inline">\(\Omega = \{\text{ensemble des étudiants de la classe}\}\)</span>,<br>
-<span class="math inline">\(\mathcal{F} = \mathcal{P}(\Omega)\)</span> (toutes les parties de <span class="math inline">\(\Omega\)</span>)<br>
-et <span class="math inline">\(\mathbb{P}\)</span> est la probabilité uniforme sur <span class="math inline">\(\Omega\)</span> (tous les étudiants sont équiprobables).</p>
-<p>Nous notons :</p>
-<ul>
-<li><span class="math inline">\(H = \{\text{l’étudiant pratique un sport de haut niveau}\}\)</span>,</li>
-<li><span class="math inline">\(M = \{\text{l’étudiant préfère s’entraîner le matin}\}\)</span>.</li>
-</ul>
-<p>D’après l’énoncé, nous avons <span class="math display">\[
-\mathbb{P}(H) = \frac{36}{108} = \frac{1}{3},
-\qquad
-\mathbb{P}(M \mid H) = \frac{21}{36} = \frac{7}{12},
-\qquad
-\mathbb{P}(M \mid H^c) = \frac{24}{72} = \frac{1}{3}.
+<section id="préférer-le-matin-sachant-que-lon-ne-pratique-pas-à-haut-niveau" class="level4">
+<h4 class="anchored" data-anchor-id="préférer-le-matin-sachant-que-lon-ne-pratique-pas-à-haut-niveau">2. Préférer le matin, sachant que l’on ne pratique pas à haut niveau</h4>
+<p>Cette fois, on utilise la ligne « Pas de haut niveau ». Elle contient 72 étudiants, dont 24 préfèrent le matin. <span class="math display">\[
+P(M\mid H^c)=\frac{24}{72}=\frac13.
 \]</span></p>
-<hr>
-<section id="probabilité-dêtre-un-sportif-de-haut-niveau-sachant-que-lon-préfère-sentraîner-le-matin" class="level3">
-<h3 class="anchored" data-anchor-id="probabilité-dêtre-un-sportif-de-haut-niveau-sachant-que-lon-préfère-sentraîner-le-matin">1 Probabilité d’être un sportif de haut niveau sachant que l’on préfère s’entraîner le matin</h3>
-<p>On cherche <span class="math inline">\(\mathbb{P}(H \mid M)\)</span>.</p>
-<p>En appliquant la formule de Bayes : <span class="math display">\[
-\mathbb{P}(H \mid M) = \frac{\mathbb{P}(M \mid H)\mathbb{P}(H)}{\mathbb{P}(M \mid H)\mathbb{P}(H) + \mathbb{P}(M \mid H^c)\mathbb{P}(H^c)}.
-\]</span></p>
-<p>En remplaçant par les valeurs numériques : <span class="math display">\[
-\mathbb{P}(H \mid M)
-= \frac{\frac{7}{12} \times \frac{1}{3}}
-{\frac{7}{12} \times \frac{1}{3} + \frac{1}{3} \times \frac{2}{3}}
-= \frac{\frac{7}{36}}{\frac{7}{36} + \frac{2}{9}}
-= \frac{7}{15}.
-\]</span></p>
-<hr>
 </section>
-<section id="probabilité-de-préférer-sentraîner-le-matin-sachant-quon-ne-pratique-pas-un-sport-de-haut-niveau" class="level3">
-<h3 class="anchored" data-anchor-id="probabilité-de-préférer-sentraîner-le-matin-sachant-quon-ne-pratique-pas-un-sport-de-haut-niveau">2 Probabilité de préférer s’entraîner le matin sachant qu’on ne pratique pas un sport de haut niveau</h3>
-<p>Cette probabilité est directement donnée par l’énoncé : <span class="math display">\[
-\mathbb{P}(M \mid H^c) = \frac{1}{3}.
+<section id="ne-pas-pratiquer-à-haut-niveau-sachant-que-lon-préfère-laprès-midi" class="level4">
+<h4 class="anchored" data-anchor-id="ne-pas-pratiquer-à-haut-niveau-sachant-que-lon-préfère-laprès-midi">3. Ne pas pratiquer à haut niveau, sachant que l’on préfère l’après-midi</h4>
+<p>On utilise la colonne « Après-midi ». Elle contient 63 étudiants, dont 48 ne pratiquent pas à haut niveau. <span class="math display">\[
+P(H^c\mid M^c)=\frac{48}{63}=\frac{16}{21}.
 \]</span></p>
-<hr>
+<div class="td-takeaway">
+<p><strong>À retenir.</strong> Dans <span class="math inline">\(P(H\mid M)\)</span>, le dénominateur compte les personnes qui préfèrent le matin. Dans <span class="math inline">\(P(M\mid H^c)\)</span>, il compte celles qui ne pratiquent pas à haut niveau.</p>
+</div>
 </section>
-<section id="probabilité-de-ne-pas-pratiquer-un-sport-de-haut-niveau-sachant-que-lon-préfère-sentraîner-laprès-midi" class="level3">
-<h3 class="anchored" data-anchor-id="probabilité-de-ne-pas-pratiquer-un-sport-de-haut-niveau-sachant-que-lon-préfère-sentraîner-laprès-midi">3 Probabilité de ne pas pratiquer un sport de haut niveau sachant que l’on préfère s’entraîner l’après-midi</h3>
-<p>On cherche <span class="math inline">\(\mathbb{P}(H^c \mid M^c)\)</span>.</p>
-<p>On applique encore une fois la formule de Bayes : <span class="math display">\[
-\mathbb{P}(H^c \mid M^c)
-= \frac{\mathbb{P}(M^c \mid H^c)\mathbb{P}(H^c)}
-{\mathbb{P}(M^c \mid H^c)\mathbb{P}(H^c) + \mathbb{P}(M^c \mid H)\mathbb{P}(H)}.
-\]</span></p>
-<p>Sachant que <span class="math display">\[
-\mathbb{P}(M^c \mid H^c) = \frac{2}{3},
-\qquad
-\mathbb{P}(M^c \mid H) = \frac{5}{12},
-\qquad
-\mathbb{P}(H^c) = \frac{2}{3},
-\qquad
-\mathbb{P}(H) = \frac{1}{3},
-\]</span></p>
-<p>nous obtenons <span class="math display">\[
-\mathbb{P}(H^c \mid M^c)
-= \frac{\frac{2}{3} \times \frac{2}{3}}
-{\frac{2}{3} \times \frac{2}{3} + \frac{5}{12} \times \frac{1}{3}}
-= \frac{\frac{4}{9}}{\frac{4}{9} + \frac{5}{36}}
-= \frac{16}{21}.
-\]</span></p>
-<hr>
-</section>
-<section id="résumé-des-résultats" class="level3">
-<h3 class="anchored" data-anchor-id="résumé-des-résultats">Résumé des résultats</h3>
-<p><span class="math display">\[
-\boxed{\mathbb{P}(H \mid M) = \frac{7}{15}}
-\]</span> <span class="math display">\[
-\boxed{\mathbb{P}(M \mid H^c) = \frac{1}{3}}
-\]</span> <span class="math display">\[
-\boxed{\mathbb{P}(H^c \mid M^c) = \frac{16}{21}}
-\]</span></p>
 </section>
 </section>
 <section id="exercice-3" class="level2">
@@ -311,127 +263,58 @@ et <span class="math inline">\(\mathbb{P}\)</span> est la probabilité uniforme 
 <p>Pour chacune des deux affirmations suivantes, montrer qu’elle est vraie pour tous les événements <span class="math inline">\(A\)</span> et <span class="math inline">\(B\)</span> pour lesquels les probabilités conditionnelles sont calculables, ou donner un contre-exemple.</p>
 <p><span class="math inline">\(\mathbb{P}(A \mid B) + \mathbb{P}(A \mid B^c) = 1.\)</span></p>
 <p><span class="math inline">\(\mathbb{P}(A \mid B) + \mathbb{P}(A^c \mid B) = 1.\)</span></p>
+<section id="correction-exercice-3" class="level3">
+<h3 class="anchored" data-anchor-id="correction-exercice-3">Correction Exercice 3</h3>
+<div class="td-method">
+<p>Dans la première égalité, le sous-groupe change et l’événement reste le même. Dans la seconde, le sous-groupe est fixé et on échange un événement avec son complément. Un lancer de dé permet de voir ce qui distingue les deux cas.</p>
+</div>
+<section id="deux-conditions-différentes" class="level4">
+<h4 class="anchored" data-anchor-id="deux-conditions-différentes">1. Deux conditions différentes</h4>
+<p>Lançons un dé équilibré. Soit <span class="math inline">\(A\)</span> l’événement « obtenir 6 » et <span class="math inline">\(B\)</span> l’événement « obtenir une face paire ». Le 6 apparaît dans un des trois cas pairs et dans aucun des trois cas impairs. Ainsi, <span class="math display">\[
+P(A\mid B)+P(A\mid B^c)=\frac13+0=\frac13.
+\]</span> La première affirmation est donc fausse.</p>
 </section>
-<section id="correction-exercice-3" class="level2">
-<h2 class="anchored" data-anchor-id="correction-exercice-3">Correction Exercice 3</h2>
-<ol type="1">
-<li>Pour la première affirmation, nous avons en utilisant la formule de Bayes et en supposant que <span class="math inline">\(\mathbb{P}(B) &gt; 0\)</span> et <span class="math inline">\(\mathbb{P}(B^c) &gt; 0\)</span> :</li>
-</ol>
-<p><span class="math display">\[
-\mathbb{P}(A \mid B)  = \frac{\mathbb{P}(A \cap B)}{\mathbb{P}(B)},
-\qquad \text{et} \qquad
-\mathbb{P}(A \mid B^c)  = \frac{\mathbb{P}(A \cap B^c)}{\mathbb{P}(B^c)}.
-\]</span></p>
-<p>De ce fait, si nous additionnons les deux probabilités conditionnelles, nous obtenons : <span class="math display">\[
-\mathbb{P}(A \mid B) + \mathbb{P}(A \mid B^c)
-= \frac{\mathbb{P}(A \cap B)}{\mathbb{P}(B)} + \frac{\mathbb{P}(A \cap B^c)}{\mathbb{P}(B^c)}.
-\]</span></p>
-<p>Si on se met dans une situation où <span class="math inline">\(\mathbb{P}(B) = \mathbb{P}(B^c) = 0.5\)</span>, et en utilisant le fait que <span class="math inline">\(\mathbb{P}(A \cap B) + \mathbb{P}(A \cap B^c) = \mathbb{P}(A)\)</span>, nous obtenons : <span class="math display">\[
-\mathbb{P}(A \mid B) + \mathbb{P}(A \mid B^c) = 2 \mathbb{P}(A).
-\]</span></p>
-<p>Donc, cette affirmation est fausse dès que <span class="math inline">\(\mathbb{P}(A) \neq 0.5\)</span>. Et il est facile de trouver un contre-exemple, c’est-à-dire une expérience aléatoire où cette condition n’est pas satisfaite.</p>
-<p>En effet, si nous considérons une expérience aléatoire consistant à lancer un dé équilibré à six faces, et nous définissons les événements suivants : - <span class="math inline">\(A\)</span> : l’événement que le résultat est un 6, - <span class="math inline">\(B\)</span> : l’événement que le résultat est un nombre pair.</p>
-<p>Nous avons : <span class="math display">\[
-\mathbb{P}(B) = \frac{3}{6} = 0.5 = \mathbb{P}(B^c),
-\]</span> et <span class="math display">\[
-\mathbb{P}(A) = \frac{1}{6} \neq 0.5.
-\]</span></p>
-<p>Et dans ce cas l’affirmation ne tient pas.</p>
-<ol start="2" type="1">
-<li>La seconde affirmation est toujours vraie. On peut le démontrer en utilisant la formule de Bayes : <span class="math display">\[
-\mathbb{P}(A \mid B) = \frac{\mathbb{P}(A \cap B)}{\mathbb{P}(B)},
-\qquad \text{et} \qquad
-\mathbb{P}(A^c \mid B) = \frac{\mathbb{P}(A^c \cap B)}{\mathbb{P}(B)}.
-\]</span></li>
-</ol>
-<p>En additionnant les deux probabilités conditionnelles, nous obtenons : <span class="math display">\[
-\mathbb{P}(A \mid B) + \mathbb{P}(A^c \mid B)
-= \frac{\mathbb{P}(A \cap B)}{\mathbb{P}(B)} + \frac{\mathbb{P}(A^c \cap B)}{\mathbb{P}(B)}
-= \frac{\mathbb{P}((A \cap B) \cup (A^c \cap B))}{\mathbb{P}(B)}
-= \frac{\mathbb{P}(B)}{\mathbb{P}(B)} = 1.
-\]</span></p>
-<p>Ou tout simplement en remarquant que <span class="math inline">\(P(.|B)\)</span> définit une probabilité sur l’espace probabilisé restreint à l’événement B, et donc la somme des probabilités d’un événement et de son complément est égale à 1.</p>
+<section id="une-condition-commune" class="level4">
+<h4 class="anchored" data-anchor-id="une-condition-commune">2. Une condition commune</h4>
+<p>Pour <span class="math inline">\(P(B)&gt;0\)</span>, les événements <span class="math inline">\(A\cap B\)</span> et <span class="math inline">\(A^c\cap B\)</span> sont disjoints et couvrent <span class="math inline">\(B\)</span>. En divisant leur somme par <span class="math inline">\(P(B)\)</span>, on obtient <span class="math display">\[
+P(A\mid B)+P(A^c\mid B)
+=\frac{P(A\cap B)+P(A^c\cap B)}{P(B)}=1.
+\]</span> La seconde affirmation est vraie dès que les deux probabilités conditionnelles sont définies.</p>
+<div class="td-takeaway">
+<p><strong>À retenir.</strong> L’identité du complément s’applique à condition fixée. Quand on sépare les cas <span class="math inline">\(B\)</span> et <span class="math inline">\(B^c\)</span>, la formule des probabilités totales demande les poids <span class="math inline">\(P(B)\)</span> et <span class="math inline">\(P(B^c)\)</span>.</p>
+</div>
+</section>
+</section>
 </section>
 <section id="exercice-4" class="level2">
 <h2 class="anchored" data-anchor-id="exercice-4">Exercice 4</h2>
 <p>Un jeu de 32 cartes contient une carte manquante. Nous sélectionnons au hasard une carte parmi les 31 cartes restantes.<br>
 Calculer la probabilité que la carte tirée soit un cœur, en utilisant un conditionnement sur la carte manquante.</p>
 <hr>
-</section>
-<section id="correction-exercice-4" class="level2">
-<h2 class="anchored" data-anchor-id="correction-exercice-4">Correction Exercice 4</h2>
-<p>On se place sur un espace probabilisé <span class="math inline">\((\Omega,\mathcal{F},\mathbb{P})\)</span> défini ainsi :</p>
+<section id="correction-exercice-4" class="level3">
+<h3 class="anchored" data-anchor-id="correction-exercice-4">Correction Exercice 4</h3>
+<div class="td-method">
+<p>Le nombre de cœurs disponibles dépend de la carte manquante. On calcule la probabilité dans chacun des deux cas, puis on les pondère par la probabilité que la carte retirée soit ou non un cœur.</p>
+</div>
+<p>Supposons que chacune des 32 cartes soit également susceptible de manquer. Notons <span class="math inline">\(M\)</span> l’événement « la carte manquante est un cœur » et <span class="math inline">\(C\)</span> l’événement « la carte tirée est un cœur ».</p>
 <ul>
-<li><span class="math inline">\(\Omega\)</span> est l’ensemble des couples <span class="math display">\[
-\Omega = \{(c_{\text{manq}}, c_{\text{tirée}})\mid c_{\text{manq}}, c_{\text{tirée}} \text{ sont des cartes du jeu de 32, } c_{\text{tirée}}\neq c_{\text{manq}}\}.
-\]</span> Autrement dit, on choisit d’abord la carte manquante, puis on tire une carte parmi les 31 restantes.</li>
-<li>Chaque couple possible est supposé équiprobable, donc <span class="math display">\[
-\mathbb{P}(\{(c_{\text{manq}}, c_{\text{tirée}})\}) = \frac{1}{32\times 31}.
-\]</span></li>
+<li>Avec probabilité <span class="math inline">\(8/32\)</span>, la carte manquante est un cœur. Il reste alors 7 cœurs parmi 31 cartes.</li>
+<li>Avec probabilité <span class="math inline">\(24/32\)</span>, la carte manquante est d’une autre couleur. Il reste alors 8 cœurs parmi 31 cartes.</li>
 </ul>
-<p>On introduit les événements suivants :</p>
-<ul>
-<li><span class="math inline">\(M = \{\text{la carte manquante est un cœur}\}\)</span>,</li>
-<li><span class="math inline">\(T = \{\text{la carte tirée est un cœur}\}\)</span>.</li>
-</ul>
-<p>Dans un jeu de 32 cartes, il y a 8 cœurs au total.</p>
-<p>Si vous avez des difficultés pour définir l’espace probabilisé, je vous conseille de définir uniquement les événements <span class="math inline">\(M\)</span> et <span class="math inline">\(T\)</span> et de raisonner en termes de probabilités conditionnelles.</p>
-<hr>
-<section id="probabilités-conditionnelles" class="level3">
-<h3 class="anchored" data-anchor-id="probabilités-conditionnelles">1 Probabilités conditionnelles</h3>
-<ul>
-<li><p>Si la carte manquante est un cœur (événement <span class="math inline">\(M\)</span>), il reste <span class="math inline">\(7\)</span> cœurs parmi les <span class="math inline">\(31\)</span> cartes encore présentes, donc <span class="math display">\[
-\mathbb{P}(T \mid M) = \frac{7}{31}.
-\]</span></p></li>
-<li><p>Si la carte manquante n’est <strong>pas</strong> un cœur (événement <span class="math inline">\(M^c\)</span>), il reste toujours les <span class="math inline">\(8\)</span> cœurs dans les <span class="math inline">\(31\)</span> cartes présentes, donc <span class="math display">\[
-\mathbb{P}(T \mid M^c) = \frac{8}{31}.
-\]</span></p></li>
-</ul>
-<p>Par ailleurs, la carte manquante est choisie au hasard parmi les 32 cartes :</p>
-<ul>
-<li>il y a 8 cœurs possibles pour la carte manquante, donc <span class="math display">\[
-\mathbb{P}(M) = \frac{8}{32} = \frac{1}{4},
-\]</span></li>
-<li>et donc <span class="math display">\[
-\mathbb{P}(M^c) = 1 - \mathbb{P}(M) = \frac{3}{4}.
-\]</span></li>
-</ul>
-<hr>
-</section>
-<section id="application-de-la-formule-des-probabilités-totales" class="level3">
-<h3 class="anchored" data-anchor-id="application-de-la-formule-des-probabilités-totales">2 Application de la formule des probabilités totales</h3>
-<p>On veut calculer <span class="math inline">\(\mathbb{P}(T)\)</span>, la probabilité que la carte tirée soit un cœur.<br>
-On conditionne par l’événement <span class="math inline">\(M\)</span> (la carte manquante est un cœur ou non) :</p>
-<p><span class="math display">\[
-\mathbb{P}(T)
-= \mathbb{P}(T \mid M)\mathbb{P}(M)
-+ \mathbb{P}(T \mid M^c)\mathbb{P}(M^c).
+<p>La formule des probabilités totales combine les deux expériences de tirage. <span class="math display">\[
+P(C)=\frac{8}{32}\frac{7}{31}+\frac{24}{32}\frac{8}{31}
+=\frac14.
 \]</span></p>
-<p>En remplaçant par les valeurs trouvées :</p>
-<p><span class="math display">\[
-\mathbb{P}(T)
-= \frac{7}{31} \times \frac{1}{4}
-+ \frac{8}{31} \times \frac{3}{4}
-= \frac{7}{124} + \frac{24}{124}
-= \frac{31}{124}
-= \frac{1}{4}.
-\]</span></p>
-<hr>
-</section>
-<section id="résultat" class="level3">
-<h3 class="anchored" data-anchor-id="résultat">Résultat</h3>
-<p>La probabilité que la carte tirée soit un cœur vaut <span class="math display">\[
-\boxed{\mathbb{P}(T) = \frac{1}{4}}.
-\]</span></p>
-<p>On retrouve d’ailleurs un résultat intuitif : en moyenne, retirer une carte au hasard puis tirer parmi les restantes ne modifie pas la probabilité d’obtenir un cœur, qui reste <span class="math inline">\(8/32 = 1/4\)</span>.</p>
+<div class="td-takeaway">
+<p><strong>À retenir.</strong> La probabilité finale reste égale à <span class="math inline">\(1/4\)</span> lorsque la carte manquante est choisie uniformément. Si sa couleur est connue, c’est la probabilité conditionnelle correspondante qui s’applique.</p>
+</div>
 <div class="byline">
 <p><span class="date">May 28, 2025</span></p>
 </div>
 </section>
 </section>
-</section>
-<section id="rappels-de-la-séance-précédente" class="level1">
-<h1>Rappels de la séance précédente</h1>
+<section id="rappels-de-la-séance-précédente" class="level2">
+<h2 class="anchored" data-anchor-id="rappels-de-la-séance-précédente">Rappels de la séance précédente</h2>
 <p>L’objectif de la prémière séance de TD était de consolider vos connaissances sur les espaces probabilisés et sur les probabilités conditionnelles.</p>
 <p>Vous devez actuellement être capable de :</p>
 <ul>
@@ -493,6 +376,7 @@ P(C_1|A) = \frac{P(A|C_1) \cdot P(C_1)}{P(A|C_1) \cdot P(C_1) + P(A|C_2) \cdot P
 </div>
 
 
+</section>
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Retour au sommet</a></main> <!-- /main -->
@@ -941,6 +825,18 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
     </div>
   </div>
 </footer>
+<script>
+const tdInitialHash = window.location.hash;
+if (tdInitialHash) {
+  window.addEventListener("load", async () => {
+    // MathJax can change the heights above an exercise after the first jump.
+    await window.MathJax?.startup?.promise?.catch(() => undefined);
+    if (window.location.hash === tdInitialHash) {
+      document.querySelector("main :target")?.scrollIntoView({ behavior: "instant" });
+    }
+  }, { once: true });
+}
+</script>
 
 
 

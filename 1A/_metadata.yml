@@ -1,0 +1,21 @@
+page-layout: article
+body-classes: ensai-td
+toc: true
+toc-location: right
+toc-depth: 2
+toc-title: Dans ce chapitre
+code-summary: Voir le code
+include-after-body:
+  text: |
+    <script>
+    const tdInitialHash = window.location.hash;
+    if (tdInitialHash) {
+      window.addEventListener("load", async () => {
+        // MathJax can change the heights above an exercise after the first jump.
+        await window.MathJax?.startup?.promise?.catch(() => undefined);
+        if (window.location.hash === tdInitialHash) {
+          document.querySelector("main :target")?.scrollIntoView({ behavior: "instant" });
+        }
+      }, { once: true });
+    }
+    </script>

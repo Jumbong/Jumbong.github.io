@@ -514,3 +514,95 @@ body:has(.editorial-content) {
     grid-template-columns: 1fr;
   }
 }
+
+/* Long-form ENSAI exercise pages. */
+body.ensai-td {
+  background: var(--editorial-paper);
+  color: var(--editorial-ink);
+}
+
+.ensai-td main {
+  min-width: 0;
+  font: 1.075rem/1.7 var(--editorial-serif);
+}
+
+.ensai-td main :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--editorial-ink);
+  font-family: var(--editorial-serif);
+  font-weight: 600;
+  line-height: 1.15;
+  padding-inline-start: 0;
+  letter-spacing: -.025em;
+}
+
+.ensai-td main h1 {
+  font-size: clamp(2.45rem, 5vw, 4.65rem);
+  margin: .35rem 0 1.1rem;
+  overflow-wrap: anywhere;
+}
+
+.ensai-td main h2 {
+  font-size: clamp(1.7rem, 3vw, 2.45rem);
+  margin-block: 2.6rem .8rem;
+  padding-bottom: .35rem;
+  border-bottom: 1px solid var(--editorial-rule);
+}
+
+.ensai-td main h3 {
+  font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+  margin-block: 1.8rem .75rem;
+}
+
+.ensai-td main :is(h4, h5) {
+  font-size: clamp(1.12rem, 2vw, 1.35rem);
+  margin-block: 1.5rem .55rem;
+}
+
+.ensai-td main .td-course-link {
+  color: var(--editorial-accent);
+  font: 650 .85rem/1.4 var(--editorial-sans);
+  text-underline-offset: .22em;
+}
+
+.td-preface {
+  color: var(--editorial-muted);
+  font-size: clamp(1.1rem, 2vw, 1.32rem);
+}
+
+.td-method,
+.td-takeaway {
+  padding: .8rem 1rem;
+  border-inline-start: .2rem solid var(--editorial-accent);
+  background: var(--editorial-surface);
+}
+
+.td-method > p,
+.td-takeaway > p {
+  margin: 0;
+}
+
+.td-takeaway {
+  margin-block: 1.4rem 1.9rem;
+  border-inline-start-color: #47656a;
+}
+
+.td-takeaway strong {
+  color: #355258;
+}
+
+.ensai-td #TOC {
+  font-family: var(--editorial-sans);
+}
+
+.ensai-td main :is(.math.display, mjx-container[display="true"], .cell-output-display) {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.ensai-td main .math.display {
+  display: block;
+}
+
+.ensai-td main :is(section[id], h4[id], h5[id]) {
+  scroll-margin-top: 5rem;
+}

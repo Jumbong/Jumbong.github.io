@@ -1,8 +1,15 @@
 ---
-title: "Exercices sur les variables aléatoires discrètes"
+pagetitle: "Exercices sur les variables aléatoires discrètes"
 ---
 
+[Enseignement · ENSAI 1re année](../../ensai1A.qmd){.td-course-link}
+
 # 4. Variables aléatoires discrètes
+
+::: {.td-preface}
+Compter des succès peut mener à des lois différentes selon le nombre d’essais, l’indépendance et ce que l’on observe. Dans ce TD, on choisit d’abord le modèle adapté, puis on en tire les moments, les probabilités conditionnelles ou les paramètres.
+:::
+
 
 ## Exercice 1
 
@@ -19,95 +26,35 @@ Dans chacune des situations, identifier si $X$ suit une loi binomiale. Si oui, d
 - John lit un livre de 600 pages. Sur chaque page, le nombre de fautes d’orthographe est distribué selon une loi de Bernouilli de paramètre $0.01$. Soit $X$ le nombre total de fautes d’orthographe dans le livre.
 
 
-## Correction Exercice 1
+### Correction Exercice 1
 
-Dans chaque situation, on indique si $X$ suit une loi binomiale. Si oui, on précise les paramètres $n$ et $p$. Sinon, on propose une modélisation alternative.
+::: {.td-method}
+Avant d’écrire une loi binomiale, posons trois questions. Le nombre d’essais est-il fixé ? Les essais sont-ils indépendants ? La probabilité de succès est-elle la même à chaque essai ?
+:::
 
----
+#### 1. Dean et les pizzas
 
-1. **Dean et les pizzas**
+Avec 7 jours et $p=0{,}25$ chaque jour, il reste une hypothèse : l’indépendance d’un jour à l’autre. Sous cette hypothèse, $X\sim\mathcal B(7,0{,}25)$.
 
-- Chaque jour, Dean prend une pizza avec probabilité $p = 0{,}25$, pendant une semaine ($n = 7$ jours). 
-- Ensuite, il faut se poser la question : la décision de prendre une pizza un jour est-elle indépendante des autres jours ? Si oui, alors :
-- Le nombre de jours $X$ où il prend une pizza suit donc une loi binomiale :
+#### 2. Jessica et les lancers francs
 
-$$X \sim \mathcal{B}(n = 7,\; p = 0{,}25).$$
+Notons $N$ le nombre de lancers tentés. S’il est aléatoire, on ne dispose pas d’un nombre fixe d’essais pour définir une binomiale. En revanche, sachant $N=n$, on peut écrire $X\mid(N=n)\sim\mathcal B(n,0{,}60)$ si les lancers sont indépendants avec la même probabilité de réussite.
 
----
+#### 3. Sam et les carambars
 
-2. **Jessica et les lancers francs**
+Après avoir prélevé un carambar, il en reste 99 au lieu de 100. La probabilité du prochain succès dépend donc des prélèvements précédents. Pour 10 bonbons tirés sans remise parmi 300, dont 100 carambars, le nombre de carambars suit une loi hypergéométrique.
 
-- Jessica réussit un lancer franc avec probabilité $p = 0{,}6$, mais le nombre de lancers tentés pendant le match **n’est pas fixé à l’avance**.
-- Il ne s’agit donc pas d’une loi binomiale (condition nécessaire : nombre d’essais fixé). Dans une modélisation binomiale, le nombre d’essais $n$ doit être fixé et connu à l’avance. 
+#### 4. Marie et les pages paires ou impaires
 
-Une modélisation possible est :
+Si l’on compte les pages qui ont au moins une faute, on a deux groupes de 300 essais avec des probabilités différentes. Sous l’hypothèse d’indépendance entre les pages, le total est la somme de deux binomiales indépendantes, de paramètres $(300,0{,}01)$ et $(300,0{,}02)$. Pour compter les fautes elles-mêmes, il faudrait aussi connaître leur nombre par page lorsqu’une page contient plusieurs fautes.
 
-- On note $N$ le nombre de lancers francs tentés pendant le dernier match. Il y a plusieurs possibilités : Soit $N$ est une constante connue, soit $N$ est une variable aléatoire (par exemple, on peut modéliser $N$ par une loi de Poisson.). Ensuite, on considère le nombre de lancers réussis $X$ conditionnellement à $N$.
+#### 5. John et les fautes par page
 
-- Conditionnellement à $N$, le nombre de lancers réussis suit une loi binomiale :
+Chaque page apporte ici 0 ou 1 faute avec la même probabilité $p=0{,}01$. Si les pages sont indépendantes, les 600 pages donnent $X\sim\mathcal B(600,0{,}01)$.
 
-$$X \mid N \sim \mathcal{B}(N,\; 0{,}6).$$
-
-si les lancers sont indépendants.
-
----
-
-3. **Boîte de bonbons (carambars/chocolats)**
-
-- La boîte contient $300$ bonbons dont $100$ carambars et $200$ chocolats.
-- Sam tire un échantillon de $n = 10$ bonbons **sans remise**.
-- Les tirages ne sont pas indépendants (sans remise), donc $X$ **ne suit pas** une loi binomiale.
-
-La loi adaptée est l’hypergéométrique :
-
-- Taille de la population : $N = 300$.
-- Nombre de “succès” (carambars) : $K = 100$.
-- Taille de l’échantillon : $n = 10$.
-
-On a alors :
-
-$$X \sim \mathcal{H}(N = 300,\; K = 100,\; n = 10).$$
-
----
-
-4. **Marie et les fautes d’orthographe (1 % / 2 %)**
-
-- Le livre a $600$ pages.
-- Sur les pages paires (300 pages), probabilité de faute $p_1 = 0{,}01$.
-- Sur les pages impaires (300 pages), probabilité de faute $p_2 = 0{,}02$.
-- La probabilité de “succès” (faute) **n’est pas la même** sur tous les essais (pages), donc $X$ **ne suit pas** une loi binomiale.
-
-Une modélisation naturelle est de décomposer :
-
-- On suppose l'indépendance entre les pages.
-- $X_{\text{paires}}$ : nombre de fautes sur les pages paires,
-- $X_{\text{impaires}}$ : nombre de fautes sur les pages impaires.
-
-On a :
-
-$$
-X_{\text{paires}} \sim \mathcal{B}(300,\; 0{,}01), \qquad
-X_{\text{impaires}} \sim \mathcal{B}(300,\; 0{,}02),
-$$
-
-et
-
-$$
-X = X_{\text{paires}} + X_{\text{impaires}}.
-$$
-
----
-
-5. **John et les fautes d’orthographe (Bernoulli 0.01)**
-
-- Le livre a $600$ pages.
-- Sur chaque page, le nombre de fautes suit une loi de Bernoulli de paramètre $p = 0{,}01$ (on suppose indépendance entre pages).
-- Cette fois, la probabilité de faute est la même pour toutes les pages, et le nombre total de pages $n = 600$ est fixé.
-
-Ainsi, $X$ suit une loi binomiale :
-
-$$X \sim \mathcal{B}(n = 600,\; p = 0{,}01).$$
-
+::: {.td-takeaway}
+**À retenir.** Des essais indépendants avec des probabilités différentes donnent une somme de Bernoulli non identiques. Un tirage sans remise dans une population finie conduit ici à la loi hypergéométrique.
+:::
 
 ## Exercice 2
 
@@ -131,7 +78,11 @@ Si $p > \dfrac{1}{2}$, on parle de **marche aléatoire à dérive positive**.
 3. En déduire $E(S)$ et $V(S)$.
 
 
-## Correction — Exercice 2
+### Correction — Exercice 2
+
+::: {.td-method}
+Une marche à pas de longueur 1 dessine une trajectoire, mais sa position finale dépend seulement du nombre de pas vers la droite. Écrire chaque pas à partir d’une indicatrice de déplacement à droite ramène l’exercice aux moments d’une Bernoulli.
+:::
 
 On considère une suite de variables aléatoires indépendantes $X_1, \dots, X_n$ telles que
 $$\mathbb{P}(X = \pm 1) = \frac{1}{2}.$$
@@ -187,7 +138,7 @@ $$X = 2Y - 1 \quad \text{avec} \quad Y \sim \text{Bernoulli}(p).$$
 
 ---
 
-####  3) En déduire $E(S)$ et $V(S)$ dans le cas général
+#### 3) En déduire $E(S)$ et $V(S)$ dans le cas général
 
 Comme $S = \sum_{i=1}^n X_i$ et $X_i = 2Y_i - 1$ avec $Y_i \sim B(p)$ indépendantes :
 
@@ -217,12 +168,16 @@ $$
 
 ---
 
-####  Résumé final
+#### Résumé final
 
 | Type de marche | $\mathbb{E}(S)$ | $\operatorname{Var}(S)$ |
 |---------------|----------------|-------------------------|
 | Symétrique ($p = \tfrac12$) | $0$ | $n$ |
 | Dérive positive ($p > \tfrac12$) | $n(2p - 1)$ | $4n\,p(1 - p)$ |
+
+::: {.td-takeaway}
+**À retenir.** L’espérance additionne les dérives des pas. L’indépendance permet aussi d’additionner les variances, qui valent $4p(1-p)$ par pas.
+:::
 
 ## Exercice 3
 
@@ -234,8 +189,13 @@ Identifier les lois des variables aléatoires suivantes, en se basant sur leur f
 
 3. $M_Z(t) = (0.3 e^t + 0.7)^{14}$
 
-## Correction — Exercice 3
-### Rappel : fonctions génératrices des moments
+### Correction — Exercice 3
+
+::: {.td-method}
+Une fonction génératrice peut servir à reconnaître une loi. Ici, on cherche trois signatures : une combinaison de $1$ et $e^t$, la somme d’une série géométrique et une puissance entière.
+:::
+
+#### Rappel : fonctions génératrices des moments
 
 1. **Loi de Bernoulli de paramètre $p$**
 
@@ -298,7 +258,7 @@ $$
 
 ---
 
-### Identification des lois
+#### Identification des lois
 
 1. On a
 $$
@@ -345,6 +305,10 @@ on obtient $p = 0.3$ et $n = 14$.
 > Z \sim \mathcal{B}(n = 14, p = 0.3).
 > $$
 
+::: {.td-takeaway}
+**À retenir.** Les trois lois sont une Bernoulli, une géométrique comptant le lancer réussi et une binomiale. Pour la géométrique, la présence de $e^t$ au numérateur indique que le support commence à 1.
+:::
+
 ## Exercice 4
 
 Soit $X$ une variable aléatoire telle que
@@ -354,8 +318,11 @@ Soit $Y$ une variable aléatoire indépendante de $X$, et suivant la même distr
 
 Calculer la loi de probabilité de $X + Y$.
 
-## Correction — Exercice 4
+### Correction — Exercice 4
 
+::: {.td-method}
+Pour que la somme vaille 5, plusieurs couples sont possibles. On les réunit par diagonale dans le tableau. La probabilité de chaque couple se calcule par un produit, grâce à l’indépendance.
+:::
 
 On a
 $$
@@ -455,6 +422,10 @@ $$
 
 (On vérifie que la somme vaut bien $1$: $0.01 + 0.04 + 0.10 + 0.20 + 0.25 + 0.24 + 0.16 = 1$.)
 
+::: {.td-takeaway}
+**À retenir.** Une diagonale regroupe tous les couples ayant la même somme. Additionner leurs masses est la version discrète du produit de convolution.
+:::
+
 ## Exercice 5
 
 Un statisticien a modélisé le nombre de mots d’une recherche sur internet en utilisant une loi de Poisson. Supposons que la longueur moyenne est de 3 mots, et soit $X$ le nombre de mots d’une recherche. Comme une recherche ne peut pas être vide, nous utilisons une modélisation par une loi de probabilité restreinte définie par
@@ -465,155 +436,31 @@ $$\mathbb{P}(X = k) = \mathbb{P}(Y = k \mid Y \neq 0) \quad \text{où } Y \sim \
 2) Donner la valeur de $\lambda$ correspondant à une longueur moyenne de 3 mots.  
 3) Quelle est la probabilité d’avoir une recherche de 6 mots ou plus ?
 
-## Correction — Exercice 5
+### Correction — Exercice 5
 
-1) Trouver la loi de $X$
+::: {.td-method}
+Une loi de Poisson donne une place aux recherches de zéro mot. Dès qu’on enlève ces recherches, les poids et la moyenne changent. On va donc retrouver le paramètre de Poisson à partir de la moyenne des recherches que l’on observe.
+:::
 
-Pour déterminer la loi d'une variable aléatoire $X$ , il faut d'abord définir son support, c'est-à-dire l'ensemble des valeurs que $X$ peut prendre avec une probabilité non nulle. Dans ce cas, le support de $X$ est l'ensemble des entiers naturels positifs, car une recherche ne peut pas être vide.
+#### 1. Construire la loi des recherches non vides
 
-Nous notons le support de $X$ par $\Omega_X = \{1, 2, 3, \ldots\}$ = $\mathbb{N}^*$.
-
-Une fois le support identifié, nous pouvons calculer la probabilité associée à chaque valeur du support de $X$. 
-
-Rappelons nous que l'ensemble ${X \in A} = {w \in \Omega : X(w) \in A} = X^-1(A)$.
-Pour tout $k \in \Omega_X$, nous avons :
-
-${X = k} = {w \in \Omega : X(w) = k} = X^{-1}(\{k\})$. où $\Omega$ est l'ensemble des issues possibles de l'expérience aléatoire.
-
-Donc, pour tout $k \in \Omega_X$, nous avons :
-
-On part de la définition de $X$ comme loi de Poisson **conditionnée à être non nulle** :
-
-1. **Définition de $X$ comme loi restreinte :**
-   $$
-   \mathbb{P}(X = k)
-   = \mathbb{P}(Y = k \mid Y \neq 0).
-   $$
-   C’est donné dans l’énoncé : $X$ est la loi de $Y$ sachant que $Y$ ne vaut pas 0.
-
-2. **Formule de probabilité conditionnelle :**
-   $$
-   \mathbb{P}(Y = k \mid Y \neq 0)
-   = \frac{\mathbb{P}(Y = k \cap Y \neq 0)}{\mathbb{P}(Y \neq 0)}.
-   $$
-   Par définition :  
-   $\displaystyle \mathbb{P}(A \mid B) = \frac{\mathbb{P}(A \cap B)}{\mathbb{P}(B)}$.
-
-3. **Simplification de l'intersection :**
-   $$
-   \mathbb{P}(Y = k \cap Y \neq 0) = \mathbb{P}(Y = k)
-   $$
-   car si $k \ge 1$, alors l'événement « $Y = k$ » implique automatiquement « $Y \neq 0$ ».  
-   Donc l’intersection ne change rien.
-
-4. **Remplacement du dénominateur :**
-   $$
-   \mathbb{P}(Y \neq 0) = 1 - \mathbb{P}(Y = 0).
-   $$
-   C’est la propriété générale :  
-   $\displaystyle \mathbb{P}(B^c) = 1 - \mathbb{P}(B)$.
-
-5. **Utilisation de la formule de la loi de Poisson :**
-   $$
-   \mathbb{P}(Y = k) = e^{-\lambda} \frac{\lambda^k}{k!},
-   \qquad
-   \mathbb{P}(Y = 0) = e^{-\lambda}.
-   $$
-
-6. **Substitution dans la formule :**
-   $$
-   \mathbb{P}(X = k)
-   = \frac{e^{-\lambda} \frac{\lambda^k}{k!}}{1 - e^{-\lambda}}.
-   $$
-
-
-
-
-
-###  Résultat final :
+Notons $Y\sim\operatorname{Pois}(\lambda)$ avec $\lambda>0$. Pour $k\ge 1$, observer $Y=k$ implique déjà $Y\ne 0$. La probabilité conditionnelle devient
 $$
-\boxed{\mathbb{P}(X = k) = \frac{e^{-\lambda} }{1 - e^{-\lambda}} \cdot \frac{\lambda^k}{k!}, \quad k = 1, 2, 3, \ldots}
+P(X=k)
+=\frac{P(Y=k)}{P(Y\ne 0)}
+=\frac{e^{-\lambda}}{1-e^{-\lambda}}\frac{\lambda^k}{k!}.
+$$
+En divisant par $1-e^{-\lambda}$, on redistribue sur les valeurs positives la masse retirée à zéro.
+
+#### 2. Relier la moyenne à $\lambda$
+
+Dans le calcul de l’espérance de $Y$, la valeur 0 apporte une contribution nulle. Il reste la même somme au numérateur après troncature, divisée par la probabilité de garder une recherche.
+$$
+E(X)=\frac{\sum_{k\ge 1}kP(Y=k)}{P(Y\ne 0)}
+=\frac{\lambda}{1-e^{-\lambda}}.
 $$
 
-
-### 2) Calcul de l’espérance de $X$
-
-Nous avons la loi :
-$$
-\mathbb{P}(X = k)
-= \frac{e^{-\lambda} \lambda^k}{k!\,(1 - e^{-\lambda})}, \qquad k \ge 1.
-$$
-
-L’espérance vaut en utilisant le théorème de transfert :
-$$
-\mathbb{E}(X)
-= \sum_{k=1}^{+\infty} k \, \mathbb{P}(X = k)
-= \sum_{k=1}^{\infty} k \, \frac{e^{-\lambda} \lambda^k}{k!\,(1 - e^{-\lambda})}.
-$$
-
-**On factorise les constantes** :
-$$
-\mathbb{E}(X)
-= \frac{e^{-\lambda}}{1 - e^{-\lambda}}
-   \sum_{k=1}^{\infty} k \frac{\lambda^{k}}{k!}.
-$$
-
----
-
-Justification du passage suivant
-
-On réécrit :
-$$
-k\frac{\lambda^{k}}{k!}
-= \lambda \frac{\lambda^{k-1}}{(k-1)!}.
-$$
-
-En effet :
-$$
-\frac{k}{k!} = \frac{1}{(k-1)!}.
-$$
-
-Donc :
-$$
-\sum_{k=1}^{\infty} k \frac{\lambda^k}{k!}
-= \lambda \sum_{k=1}^{\infty} \frac{\lambda^{k-1}}{(k-1)!}.
-$$
-
-On effectue le **changement d’indice**  $j = k - 1$ :
-
-- quand $k = 1$, $j = 0$,
-- quand $k \to \infty$, $j \to \infty$.
-
-D’où :
-$$
-\sum_{k=1}^{\infty} \frac{\lambda^{k-1}}{(k-1)!}
-= \sum_{j=0}^{\infty} \frac{\lambda^{j}}{j!}.
-$$
-
-Or cette somme est la **série de Taylor de l’exponentielle** :
-$$
-\sum_{j=0}^{\infty} \frac{\lambda^{j}}{j!} = e^{\lambda}.
-$$
-
-
-
-On revient à l’expression de l’espérance
-
-On obtient donc :
-$$
-\mathbb{E}(X)
-= \frac{e^{-\lambda}}{1 - e^{-\lambda}} \cdot \lambda e^{\lambda}.
-$$
-Puis en simplifiant \( e^{-\lambda} e^{\lambda} = 1 \) :
-$$    
-\boxed{
-\mathbb{E}(X) = \frac{\lambda}{1 - e^{-\lambda}}.
-}
-$$    
-
----
-
-### Détermination de $\lambda$ par le théorème du point fixe {#determination-de-lambda}
+#### Détermination de $\lambda$ par le théorème du point fixe {#determination-de-lambda}
 
 Pour une longueur moyenne de 3 mots, on cherche $\lambda>0$ tel que
 $$
@@ -623,7 +470,8 @@ Sur ce domaine, l’équation est équivalente à $\lambda=g(\lambda)$, où
 $g(t)=3(1-e^{-t})$. On appelle **point fixe** de $g$ un nombre que $g$ renvoie sur lui-même.
 
 ::: {.callout-note}
-#### Théorème du point fixe (Banach)
+
+##### Théorème du point fixe (Banach)
 
 Soit $I$ un intervalle fermé non vide de $\mathbb{R}$. Si $g$ envoie $I$ dans $I$ et s’il existe $0\le q<1$ tel que $|g(x)-g(y)|\le q|x-y|$ pour tous $x,y\in I$, alors $g$ admet un unique point fixe dans $I$. Pour tout point de départ $\lambda_0\in I$, la suite définie par $\lambda_{n+1}=g(\lambda_n)$ converge vers ce point fixe.
 :::
@@ -656,51 +504,19 @@ $$
 \boxed{\lambda \approx 2{,}821439}.
 $$
 
-3) Probabilité d’avoir une recherche de 6 mots ou plus
+#### 3. Calculer le risque d’une recherche de six mots ou plus
 
-On cherche :
+Le complément de $\{X\ge6\}$ ne contient que les cinq longueurs possibles de 1 à 5. On additionne leurs masses et on retranche le total de 1.
 $$
-\mathbb{P}(X \ge 6).
+P(X\ge 6)
+=1-\frac{e^{-\lambda}}{1-e^{-\lambda}}
+\sum_{k=1}^5\frac{\lambda^k}{k!}.
 $$
+Avec $\lambda\approx 2{,}821439$, cette probabilité vaut environ $0{,}07124$, soit $7{,}12\,\%$.
 
-Or :
-$$
-\mathbb{P}(X \ge 6) = 1 - \mathbb{P}(X \le 5).
-$$
-
-Et comme \(X\) est la loi de Poisson tronquée :
-$$
-\mathbb{P}(X \le 5)
-= \sum_{k=1}^{5} \mathbb{P}(X = k)
-= \sum_{k=1}^{5}
-\frac{e^{-\lambda} \lambda^k}{k!\,(1 - e^{-\lambda})}.
-$$
-
-On factorise pour simplifier :
-$$  
-\mathbb{P}(X \le 5)
-= \frac{e^{-\lambda}}{1 - e^{-\lambda}}
-\sum_{k=1}^{5} \frac{\lambda^k}{k!}.
-$$
-
-Donc :
-
-$$
-\boxed{
-\mathbb{P}(X \ge 6)
-= 1 -
-\frac{e^{-\lambda}}{1 - e^{-\lambda}}
-\sum_{k=1}^{5} \frac{\lambda^k}{k!}
-}.
-$$
-
----
-
-Avec $\lambda\approx 2{,}821439$, le calcul numérique donne
-$$
-\boxed{\mathbb{P}(X \ge 6) \approx 0{,}07124},
-$$
-soit **environ 7,12 %**.
+::: {.td-takeaway}
+**À retenir.** La moyenne observée de 3 mots appartient à la loi tronquée. Le paramètre de la Poisson avant troncature vaut environ $2{,}821439$.
+:::
 
 ## Exercice 6
 
@@ -715,7 +531,11 @@ $$
 1) Trouver la loi de probabilité de $X$.  
 2) En déduire la loi de probabilité de $Y$ sachant que $X = x$.
 
-## Correction — Exercice 6
+### Correction — Exercice 6
+
+::: {.td-method}
+On connaît la probabilité d’un couple $(x,y)$, mais on veut d’abord la probabilité du seul $x$. En additionnant sur les $y$ possibles, on fait apparaître un coefficient binomial qui simplifie la somme et aide à reconnaître les deux lois.
+:::
 
 Avant de résoudre l’exercice, rappelons les formules de pascal :
 
@@ -833,6 +653,10 @@ $$
 \boxed{Y \mid X = x \sim \mathcal{B}\left(x, \frac{1}{2}\right)}.
 $$
 
+::: {.td-takeaway}
+**À retenir.** Marginaliser donne $X\sim\operatorname{Pois}(2)$. Après avoir fixé $X=x$, la même loi jointe révèle une répartition binomiale de paramètre $1/2$.
+:::
+
 ## Exercice 7
 
 Soient $X_1, \ldots, X_n$ une suite de variables aléatoires i.i.d. suivant une loi $\mathcal{L}$.
@@ -858,6 +682,10 @@ de paramètres $m$ et $p$.
 4) En déduire une estimation de $m$ et de $p$ basée sur l’échantillon.
 
 ### Correction Exercice 7
+
+::: {.td-method}
+On observe des réalisations, tandis que les moments théoriques dépendent de paramètres inconnus. La méthode des moments remplace les premiers moments théoriques par leurs équivalents empiriques, puis résout les équations ainsi obtenues.
+:::
 
 1) Nous avons  
 $$
@@ -910,6 +738,10 @@ $$
 
 À noter que ces estimateurs n’ont pas de raison particulière d’être sans biais.
 
+::: {.td-takeaway}
+**À retenir.** Les équations des moments identifient les paramètres au niveau théorique. Leur version empirique donne des estimateurs, avec des conditions à vérifier lorsque les moments observés sont dégénérés.
+:::
+
 ## Exercice 8
 
 Soit $X \sim \text{Pois}(\lambda)$.
@@ -922,7 +754,11 @@ Soit $X \sim \text{Pois}(\lambda)$.
 
 4) Calculer $\mathbb{E}(X!)$.
 
-## Correction — Exercice 8
+### Correction — Exercice 8
+
+::: {.td-method}
+Les séries de la loi de Poisson contiennent déjà les informations demandées. On peut les dériver pour obtenir un moment, garder un terme sur deux pour isoler les valeurs impaires ou utiliser la série exponentielle pour simplifier un calcul.
+:::
 
 Avant de commencer, rappelons que :
 
@@ -1027,6 +863,7 @@ $$
 M_X'(t)
 = \lambda e^t \exp\{\lambda(e^t - 1)\}.
 $$
+
 #### Deuxième dérivée
 
 $$
@@ -1034,6 +871,7 @@ M_X''(t)
 = \left(\lambda e^t + \lambda^2 e^{2t}\right)
   \exp\{\lambda(e^t - 1)\}.
 $$
+
 #### Troisième dérivée
 
 $$
@@ -1045,7 +883,7 @@ Nous pouvons maintenant obtenir le troisième moment.
 
 ---
 
-### Calcul de  $\mathbb{E}(X^3)$
+#### Calcul de  $\mathbb{E}(X^3)$
 
 Par définition :
 $$
@@ -1121,6 +959,10 @@ $$
 \end{cases}
 $$
 
+::: {.td-takeaway}
+**À retenir.** Les dérivées de $M_X$ en 0 donnent les moments. Pour la parité, la différence de deux séries exponentielles fait disparaître les termes pairs.
+:::
+
 ## Exercice 9
 
 Soient \(X_1, \ldots, X_n\) une suite de variables aléatoires i.i.d. suivant une loi de Bernoulli de paramètre \(p\).  
@@ -1128,7 +970,11 @@ Trouver la loi de \(X_1\) sachant que \(X_1 + \cdots + X_n = k\).
 
 ---
 
-## Correction Exercice 9
+### Correction Exercice 9
+
+::: {.td-method}
+On sait qu’il y a exactement $k$ succès parmi $n$ positions. Comme les essais sont identiquement distribués, aucune position n’est privilégiée. Le calcul conditionnel permet de retrouver cette intuition.
+:::
 
 Soit \(x \in \{0,1\}\). Nous avons, en utilisant la formule de Bayes :
 
@@ -1205,3 +1051,7 @@ Donc
 $$
 \boxed{X_1 \mid (X_1 + \cdots + X_n = k) \sim \mathcal{B}\left(1, \frac{k}{n}\right)}.
 $$
+
+::: {.td-takeaway}
+**À retenir.** Sachant que la somme vaut $k$, la loi de $X_1$ est Bernoulli de paramètre $k/n$. Le paramètre $p$ s’élimine dès que l’on conditionne sur le total des succès.
+:::

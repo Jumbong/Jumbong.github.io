@@ -1,9 +1,16 @@
 ---
-title: "Exercices sur la probabilité conditionnelle et l'indépendance"
+pagetitle: "Exercices sur la probabilité conditionnelle et l'indépendance"
 ---
 
 
+[Enseignement · ENSAI 1re année](../../ensai1A.qmd){.td-course-link}
+
 # 2. Probabilité conditionnelle et indépendance
+
+::: {.td-preface}
+Le mot « sachant » indique le groupe dans lequel on compte. On repère ce groupe avant d’appliquer la définition, la formule de Bayes ou la formule des probabilités totales.
+:::
+
 
 ## Exercice 2
 
@@ -18,102 +25,46 @@ Pour un étudiant pris au hasard dans la classe, calculer les probabilités suiv
 
 ---
 
-## Correction Exercice 2
+### Correction Exercice 2
 
-On se place sur un espace probabilisé $(\Omega, \mathcal{F}, \mathbb{P})$, où  
-$\Omega = \{\text{ensemble des étudiants de la classe}\}$,  
-$\mathcal{F} = \mathcal{P}(\Omega)$ (toutes les parties de $\Omega$)  
-et $\mathbb{P}$ est la probabilité uniforme sur $\Omega$ (tous les étudiants sont équiprobables).
+::: {.td-method}
+Les mêmes étudiants apparaissent dans trois questions, mais le groupe de référence change à chaque fois. Un tableau d’effectifs permet de lire le numérateur et le dénominateur avant de passer à la notation conditionnelle.
+:::
 
-Nous notons :
+Notons $H$ l’événement « pratique à haut niveau » et $M$ l’événement « préfère le matin ». La classe compte $108-36=72$ étudiants qui ne pratiquent pas à haut niveau. On complète le tableau par soustraction.
 
-- $H = \{\text{l’étudiant pratique un sport de haut niveau}\}$,
-- $M = \{\text{l’étudiant préfère s’entraîner le matin}\}$.
+| | Matin | Après-midi | Total |
+|---|---:|---:|---:|
+| Haut niveau | 21 | 15 | 36 |
+| Pas de haut niveau | 24 | 48 | 72 |
+| Total | 45 | 63 | 108 |
 
-D’après l’énoncé, nous avons
+#### 1. Pratiquer à haut niveau, sachant que l’on préfère le matin
+
+On se limite à la colonne « Matin ». Elle contient 45 étudiants, dont 21 pratiquent à haut niveau.
 $$
-\mathbb{P}(H) = \frac{36}{108} = \frac{1}{3},
-\qquad
-\mathbb{P}(M \mid H) = \frac{21}{36} = \frac{7}{12},
-\qquad
-\mathbb{P}(M \mid H^c) = \frac{24}{72} = \frac{1}{3}.
-$$
-
----
-
-### 1 Probabilité d’être un sportif de haut niveau sachant que l’on préfère s’entraîner le matin
-
-On cherche $\mathbb{P}(H \mid M)$.
-
-En appliquant la formule de Bayes :
-$$
-\mathbb{P}(H \mid M) = \frac{\mathbb{P}(M \mid H)\mathbb{P}(H)}{\mathbb{P}(M \mid H)\mathbb{P}(H) + \mathbb{P}(M \mid H^c)\mathbb{P}(H^c)}.
+P(H\mid M)=\frac{21}{45}=\frac{7}{15}.
 $$
 
-En remplaçant par les valeurs numériques :
+Cette lecture correspond à la formule de Bayes. La proportion $P(M\mid H)=21/36$ n’a pas le même dénominateur.
+
+#### 2. Préférer le matin, sachant que l’on ne pratique pas à haut niveau
+
+Cette fois, on utilise la ligne « Pas de haut niveau ». Elle contient 72 étudiants, dont 24 préfèrent le matin.
 $$
-\mathbb{P}(H \mid M)
-= \frac{\frac{7}{12} \times \frac{1}{3}}
-{\frac{7}{12} \times \frac{1}{3} + \frac{1}{3} \times \frac{2}{3}}
-= \frac{\frac{7}{36}}{\frac{7}{36} + \frac{2}{9}}
-= \frac{7}{15}.
+P(M\mid H^c)=\frac{24}{72}=\frac13.
 $$
 
----
+#### 3. Ne pas pratiquer à haut niveau, sachant que l’on préfère l’après-midi
 
-### 2 Probabilité de préférer s’entraîner le matin sachant qu’on ne pratique pas un sport de haut niveau
-
-Cette probabilité est directement donnée par l’énoncé :
+On utilise la colonne « Après-midi ». Elle contient 63 étudiants, dont 48 ne pratiquent pas à haut niveau.
 $$
-\mathbb{P}(M \mid H^c) = \frac{1}{3}.
+P(H^c\mid M^c)=\frac{48}{63}=\frac{16}{21}.
 $$
 
----
-
-### 3 Probabilité de ne pas pratiquer un sport de haut niveau sachant que l’on préfère s’entraîner l’après-midi
-
-On cherche $\mathbb{P}(H^c \mid M^c)$.
-
-On applique encore une fois la formule de Bayes :
-$$
-\mathbb{P}(H^c \mid M^c)
-= \frac{\mathbb{P}(M^c \mid H^c)\mathbb{P}(H^c)}
-{\mathbb{P}(M^c \mid H^c)\mathbb{P}(H^c) + \mathbb{P}(M^c \mid H)\mathbb{P}(H)}.
-$$
-
-Sachant que
-$$
-\mathbb{P}(M^c \mid H^c) = \frac{2}{3},
-\qquad
-\mathbb{P}(M^c \mid H) = \frac{5}{12},
-\qquad
-\mathbb{P}(H^c) = \frac{2}{3},
-\qquad
-\mathbb{P}(H) = \frac{1}{3},
-$$
-
-nous obtenons
-$$
-\mathbb{P}(H^c \mid M^c)
-= \frac{\frac{2}{3} \times \frac{2}{3}}
-{\frac{2}{3} \times \frac{2}{3} + \frac{5}{12} \times \frac{1}{3}}
-= \frac{\frac{4}{9}}{\frac{4}{9} + \frac{5}{36}}
-= \frac{16}{21}.
-$$
-
----
-
-###  Résumé des résultats
-
-$$
-\boxed{\mathbb{P}(H \mid M) = \frac{7}{15}}
-$$
-$$
-\boxed{\mathbb{P}(M \mid H^c) = \frac{1}{3}}
-$$
-$$
-\boxed{\mathbb{P}(H^c \mid M^c) = \frac{16}{21}}
-$$
+::: {.td-takeaway}
+**À retenir.** Dans $P(H\mid M)$, le dénominateur compte les personnes qui préfèrent le matin. Dans $P(M\mid H^c)$, il compte celles qui ne pratiquent pas à haut niveau.
+:::
 
 ## Exercice 3
 
@@ -123,60 +74,32 @@ $\mathbb{P}(A \mid B) + \mathbb{P}(A \mid B^c) = 1.$
 
 $\mathbb{P}(A \mid B) + \mathbb{P}(A^c \mid B) = 1.$
 
-## Correction Exercice 3
+### Correction Exercice 3
 
-1. Pour la première affirmation, nous avons en utilisant la formule de Bayes et en supposant que $\mathbb{P}(B) > 0$ et $\mathbb{P}(B^c) > 0$ :
+::: {.td-method}
+Dans la première égalité, le sous-groupe change et l’événement reste le même. Dans la seconde, le sous-groupe est fixé et on échange un événement avec son complément. Un lancer de dé permet de voir ce qui distingue les deux cas.
+:::
 
-$$
-\mathbb{P}(A \mid B)  = \frac{\mathbb{P}(A \cap B)}{\mathbb{P}(B)},
-\qquad \text{et} \qquad
-\mathbb{P}(A \mid B^c)  = \frac{\mathbb{P}(A \cap B^c)}{\mathbb{P}(B^c)}.
-$$
+#### 1. Deux conditions différentes
 
-De ce fait, si nous additionnons les deux probabilités conditionnelles, nous obtenons :
+Lançons un dé équilibré. Soit $A$ l’événement « obtenir 6 » et $B$ l’événement « obtenir une face paire ». Le 6 apparaît dans un des trois cas pairs et dans aucun des trois cas impairs. Ainsi,
 $$
-\mathbb{P}(A \mid B) + \mathbb{P}(A \mid B^c)
-= \frac{\mathbb{P}(A \cap B)}{\mathbb{P}(B)} + \frac{\mathbb{P}(A \cap B^c)}{\mathbb{P}(B^c)}.
+P(A\mid B)+P(A\mid B^c)=\frac13+0=\frac13.
 $$
+La première affirmation est donc fausse.
 
-Si on se met dans une situation où $\mathbb{P}(B) = \mathbb{P}(B^c) = 0.5$, et en utilisant le fait que $\mathbb{P}(A \cap B) + \mathbb{P}(A \cap B^c) = \mathbb{P}(A)$, nous obtenons :
-$$
-\mathbb{P}(A \mid B) + \mathbb{P}(A \mid B^c) = 2 \mathbb{P}(A).
-$$
+#### 2. Une condition commune
 
-Donc, cette affirmation est fausse dès que $\mathbb{P}(A) \neq 0.5$. Et il est facile de trouver un contre-exemple, c'est-à-dire une expérience aléatoire où cette condition n'est pas satisfaite.
+Pour $P(B)>0$, les événements $A\cap B$ et $A^c\cap B$ sont disjoints et couvrent $B$. En divisant leur somme par $P(B)$, on obtient
+$$
+P(A\mid B)+P(A^c\mid B)
+=\frac{P(A\cap B)+P(A^c\cap B)}{P(B)}=1.
+$$
+La seconde affirmation est vraie dès que les deux probabilités conditionnelles sont définies.
 
-En effet, si nous considérons une expérience aléatoire consistant à lancer un dé équilibré à six faces, et nous définissons les événements suivants :
-- $A$ : l'événement que le résultat est un 6,
-- $B$ : l'événement que le résultat est un nombre pair.
-
-Nous avons :
-$$
-\mathbb{P}(B) = \frac{3}{6} = 0.5 = \mathbb{P}(B^c),
-$$
-et 
-$$
-\mathbb{P}(A) = \frac{1}{6} \neq 0.5.
-$$
-
-Et dans ce cas l'affirmation ne tient pas.
-
-2. La seconde affirmation est toujours vraie. On peut le démontrer en utilisant la formule de Bayes :
-$$
-\mathbb{P}(A \mid B) = \frac{\mathbb{P}(A \cap B)}{\mathbb{P}(B)},
-\qquad \text{et} \qquad
-\mathbb{P}(A^c \mid B) = \frac{\mathbb{P}(A^c \cap B)}{\mathbb{P}(B)}.
-$$
-
-En additionnant les deux probabilités conditionnelles, nous obtenons :
-$$
-\mathbb{P}(A \mid B) + \mathbb{P}(A^c \mid B)
-= \frac{\mathbb{P}(A \cap B)}{\mathbb{P}(B)} + \frac{\mathbb{P}(A^c \cap B)}{\mathbb{P}(B)}
-= \frac{\mathbb{P}((A \cap B) \cup (A^c \cap B))}{\mathbb{P}(B)}
-= \frac{\mathbb{P}(B)}{\mathbb{P}(B)} = 1.
-$$
-
-Ou tout simplement en remarquant que $P(.|B)$ définit une probabilité sur l'espace probabilisé restreint à l'événement B, et donc la somme des probabilités d'un événement et de son complément est égale à 1.
+::: {.td-takeaway}
+**À retenir.** L’identité du complément s’applique à condition fixée. Quand on sépare les cas $B$ et $B^c$, la formule des probabilités totales demande les poids $P(B)$ et $P(B^c)$.
+:::
 
 ## Exercice 4
 
@@ -185,94 +108,32 @@ Calculer la probabilité que la carte tirée soit un cœur, en utilisant un cond
 
 ---
 
-## Correction Exercice 4
+### Correction Exercice 4
 
-On se place sur un espace probabilisé $(\Omega,\mathcal{F},\mathbb{P})$ défini ainsi :
+::: {.td-method}
+Le nombre de cœurs disponibles dépend de la carte manquante. On calcule la probabilité dans chacun des deux cas, puis on les pondère par la probabilité que la carte retirée soit ou non un cœur.
+:::
 
-- $\Omega$ est l’ensemble des couples
-  $$
-  \Omega = \{(c_{\text{manq}}, c_{\text{tirée}})\mid c_{\text{manq}}, c_{\text{tirée}} \text{ sont des cartes du jeu de 32, } c_{\text{tirée}}\neq c_{\text{manq}}\}.
-  $$
-  Autrement dit, on choisit d’abord la carte manquante, puis on tire une carte parmi les 31 restantes.
-- Chaque couple possible est supposé équiprobable, donc
-  $$
-  \mathbb{P}(\{(c_{\text{manq}}, c_{\text{tirée}})\}) = \frac{1}{32\times 31}.
-  $$
+Supposons que chacune des 32 cartes soit également susceptible de manquer. Notons $M$ l’événement « la carte manquante est un cœur » et $C$ l’événement « la carte tirée est un cœur ».
 
-On introduit les événements suivants :
+- Avec probabilité $8/32$, la carte manquante est un cœur. Il reste alors 7 cœurs parmi 31 cartes.
+- Avec probabilité $24/32$, la carte manquante est d’une autre couleur. Il reste alors 8 cœurs parmi 31 cartes.
 
-- $M = \{\text{la carte manquante est un cœur}\}$,
-- $T = \{\text{la carte tirée est un cœur}\}$.
-
-Dans un jeu de 32 cartes, il y a 8 cœurs au total.
-
-Si vous avez des difficultés pour définir l’espace probabilisé, je vous conseille de définir uniquement les événements $M$ et $T$ et de raisonner en termes de probabilités conditionnelles.
----
-
-### 1 Probabilités conditionnelles
-
-- Si la carte manquante est un cœur (événement $M$), il reste $7$ cœurs parmi les $31$ cartes encore présentes, donc
-  $$
-  \mathbb{P}(T \mid M) = \frac{7}{31}.
-  $$
-
-- Si la carte manquante n’est **pas** un cœur (événement $M^c$), il reste toujours les $8$ cœurs dans les $31$ cartes présentes, donc
-  $$
-  \mathbb{P}(T \mid M^c) = \frac{8}{31}.
-  $$
-
-Par ailleurs, la carte manquante est choisie au hasard parmi les 32 cartes :
-
-- il y a 8 cœurs possibles pour la carte manquante, donc
-  $$
-  \mathbb{P}(M) = \frac{8}{32} = \frac{1}{4},
-  $$
-- et donc
-  $$
-  \mathbb{P}(M^c) = 1 - \mathbb{P}(M) = \frac{3}{4}.
-  $$
-
----
-
-### 2 Application de la formule des probabilités totales
-
-On veut calculer $\mathbb{P}(T)$, la probabilité que la carte tirée soit un cœur.  
-On conditionne par l’événement $M$ (la carte manquante est un cœur ou non) :
-
+La formule des probabilités totales combine les deux expériences de tirage.
 $$
-\mathbb{P}(T)
-= \mathbb{P}(T \mid M)\mathbb{P}(M)
-+ \mathbb{P}(T \mid M^c)\mathbb{P}(M^c).
+P(C)=\frac{8}{32}\frac{7}{31}+\frac{24}{32}\frac{8}{31}
+=\frac14.
 $$
 
-En remplaçant par les valeurs trouvées :
-
-$$
-\mathbb{P}(T)
-= \frac{7}{31} \times \frac{1}{4}
-+ \frac{8}{31} \times \frac{3}{4}
-= \frac{7}{124} + \frac{24}{124}
-= \frac{31}{124}
-= \frac{1}{4}.
-$$
-
----
-
-### Résultat
-
-La probabilité que la carte tirée soit un cœur vaut
-$$
-\boxed{\mathbb{P}(T) = \frac{1}{4}}.
-$$
-
-On retrouve d’ailleurs un résultat intuitif : en moyenne, retirer une carte au hasard puis tirer parmi les restantes ne modifie pas la probabilité d’obtenir un cœur, qui reste $8/32 = 1/4$.
-
+::: {.td-takeaway}
+**À retenir.** La probabilité finale reste égale à $1/4$ lorsque la carte manquante est choisie uniformément. Si sa couleur est connue, c’est la probabilité conditionnelle correspondante qui s’applique.
+:::
 
 ::: {.byline}
 <span class="date">May 28, 2025</span>
 :::
 
-# Rappels de la séance précédente
+## Rappels de la séance précédente
 
 L'objectif de la prémière séance de TD était de consolider vos connaissances sur les espaces probabilisés et sur les probabilités conditionnelles.
 

@@ -1,8 +1,15 @@
 ---
-title: "Variables aléatoires générales" 
+pagetitle: "Variables aléatoires générales"
 ---
 
-# 3 Variables aléatoires générales
+[Enseignement · ENSAI 1re année](../../ensai1A.qmd){.td-course-link}
+
+# 3. Variables aléatoires générales
+
+::: {.td-preface}
+Le nombre de piles en trois lancers et le temps d’attente d’un six sont deux variables aléatoires construites à partir d’une même idée : traduire une expérience en un nombre. Le TD utilise ensuite ces lois pour lire une fonction de répartition, calculer des moments et confronter un résultat théorique à une simulation.
+:::
+
 
 
 ## Exercice 1
@@ -13,7 +20,11 @@ Nous considérons l’expérience aléatoire consistant à lancer 3 fois une pi�
 2) Donner la fonction de répartition de $X$, et la représenter graphiquement.
 3) Calculer l’espérance, la variance et le coefficient de variation de $X$.
 
-## Correction de l'exercice 1
+### Correction de l'exercice 1
+
+::: {.td-method}
+Le nombre de piles oublie l’ordre des lancers. On commence donc par réunir les suites qui donnent le même nombre de piles. Les probabilités de ces groupes donnent les sauts de la fonction de répartition et les poids dans le calcul des moments.
+:::
 
 1) Nous considérons l'espace probabilisé $(\Omega, \mathcal{F}, P)$ associé à l'expérience aléatoire de lancer 3 fois une pièce de monnaie. L'ensemble des résultats possibles $\Omega$ est donné par :
 
@@ -170,6 +181,10 @@ $$
 CV(X) = \frac{\sigma_X}{\mathbb{E}[X]} = \frac{\sqrt{\text{Var}(X)}}{\mathbb{E}[X]} = \frac{\sqrt{0.75}}{1.5} = \frac{\sqrt{3}}{3} \approx 0.577.
 $$
 
+::: {.td-takeaway}
+**À retenir.** Pour une variable discrète, le saut de la fonction de répartition en $k$ vaut exactement $P(X=k)$. Les mêmes masses servent à calculer l’espérance et la variance par transfert.
+:::
+
 ## Exercice 2
 
 Nous considérons l’expérience aléatoire consistant à jeter un dé jusqu’à obtenir un **« 6 »**. Soit $X$ la variable aléatoire donnant le nombre de jets.
@@ -186,72 +201,28 @@ Nous considérons l’expérience aléatoire consistant à jeter un dé jusqu’
     
 4. En déduire l’espérance et la variance de $X$, puis son coefficient de variation.
 
-## Correction de l'exercice 2
+### Correction de l'exercice 2
 
-1) Loi de la variable aléatoire X
+::: {.td-method}
+Attendre un six, c’est laisser passer quelques échecs avant un succès. L’événement « le premier six arrive au lancer $k$ » fixe l’ordre de ces échecs et de ce succès. L’événement « aucun six dans les $k$ premiers lancers » donne une autre lecture de la même loi.
+:::
 
-Nous considérons l'espace probabilisé $(\Omega^{\mathbb{N}}, \mathcal{P}(\Omega^{\mathbb{N}}), \mathbb{P})$ avec $\Omega = \{1,2,3,4,5,6\}$ muni de la tribu produit et de la probabilité uniforme $\mathbb{P}$.
+#### 1. Compter les lancers jusqu’au premier six
 
-L'univers $\Omega^{\mathbb{N}}$ correspond à l'ensemble des suites infinies de résultats de lancers de dé. Autrement dit on peut l'écrire comme l'ensemble des suites infinies :
+On modélise les lancers par une suite indépendante de variables uniformes sur $\{1,\ldots,6\}$. Notons $p=1/6$. Pour que $X=k$, les $k-1$ premiers lancers doivent éviter le six, et le $k$-ième doit donner un six.
 $$
-\Omega^{\mathbb{N}} = \{(\omega_1, \omega_2, \ldots) \mid \omega_i \in \Omega = \{1,2,3,4,5,6\} \text{ pour tout } i \in \mathbb{N}\}.
+P(X=k)=(1-p)^{k-1}p,\qquad k\ge 1.
 $$
+L’événement « ne jamais obtenir de six » a une probabilité nulle, car la probabilité $(1-p)^k$ de ne pas obtenir de six dans les $k$ premiers lancers tend vers 0. Ainsi, $X$ suit une loi géométrique de paramètre $p$ sur $\{1,2,\ldots\}$.
 
- La variable aléatoire étudiée est
+#### 2. Lire la fonction de répartition
 
+Pour un entier $k\ge 1$, $P(X\le k)$ est le complément de $k$ échecs consécutifs. Entre deux entiers consécutifs, la probabilité cumulée reste constante.
 $$
-X : \Omega^{\mathbb{N}} \longrightarrow \Omega' = \mathbb{N}^*
-$$
-
-$$
-(\omega_1, \omega_2, \ldots) \longmapsto
+F_X(x)=
 \begin{cases}
-1 & \text{si } \omega_1 = \{6\},\\[4pt]
-2 & \text{si } \omega_1 \neq \{6\} \text{ et } \omega_2 = \{6\},\\[4pt]
-& \cdots\\[4pt]
-k & \text{si } \omega_1, \ldots, \omega_{k-1} \neq \{6\} \text{ et } \omega_k = \{6\},\\[4pt]
-& \cdots
-\end{cases}
-$$
-
-Pour tout $k \in \mathbb{N}^*$, on a :
-
-$$
-\mathbb{P}(X = k) = \mathbb{P}(\omega_1, \ldots, \omega_{k-1} \neq \{6\} \text{ et } \omega_k = \{6\})
-$$
-
-$$
-= \prod_{i=1}^{k-1} \mathbb{P}(\omega_i \neq \{6\}) \times \mathbb{P}(\omega_k = \{6\})
-$$
-
-$$
-= (1 - p)^{k-1}p,
-$$
-
-avec $p = \frac{1}{6}$ la probabilité d'obtenir un "6" lors d'un lancer. Il s'agit d'une distribution géométrique de paramètre $p$. 
-
-2) Fonction de répartition
-
-Soit $k \geq 1$. Nous avons :
-
-$$
-\mathbb{P}(X \leq k) = \sum_{j=1}^{k} (1-p)^{j-1}p
-$$
-
-$$
-= p\sum_{j=0}^{k-1} (1-p)^{j} = p\frac{1-(1-p)^k}{1-(1-p)} = 1-(1-p)^k.
-$$
-
-A partir de la définition de la fonction de répartition, nous obtenons
-
-$$
-F_X(x) = 
-\begin{cases}
-0 & \text{si } x < 1,\\[4pt]
-p & \text{si } 1 \leq x < 2,\\[4pt]
-& \cdots,\\[4pt]
-1-(1-p)^k & \text{si } k \leq x < k+1,\\[4pt]
-& \cdots.
+0,&x<1,\\
+1-(1-p)^{\lfloor x\rfloor},&x\ge 1.
 \end{cases}
 $$
 
@@ -329,10 +300,10 @@ def plot_cdf_geometrique(p=0.3, k_max=8):
     plt.show()
 
 # Exemple d'appel
-plot_cdf_geometrique(p=0.25, k_max=8)
+plot_cdf_geometrique(p=1/6, k_max=8)
 ```
 
-3) Fonction génératrice des moments
+#### 3. Construire la fonction génératrice des moments
 
 En utilisant la formule de transfert en temps discret, nous avons :
 $$
@@ -395,6 +366,9 @@ $$
 E(X) = 6, \quad V(X) = 30, \quad CV(X) = 0.91.
 $$
 
+::: {.td-takeaway}
+**À retenir.** Pour un temps d’attente qui compte aussi le lancer réussi, le support commence à 1. La probabilité $P(X>k)=(5/6)^k$ correspond à $k$ échecs consécutifs.
+:::
 
 ## Exercice 3
 
@@ -512,7 +486,11 @@ $$
 \frac{1}{2n(n-1)}\sum_{i=1}^{n}\sum_{\substack{j=1\\j\neq i}}^{n}(X_i - X_j)^2 = \frac{1}{n-1}\sum_{i=1}^{n}(X_i - \bar{X}_n)^2
 $$
 
-## Correction de l'exercice 3
+### Correction de l'exercice 3
+
+::: {.td-method}
+La moyenne et la variance calculées sur un échantillon changent quand on recommence l’expérience. Il faut donc distinguer la cible, qui est un paramètre de la loi, de l’estimateur, qui est lui-même aléatoire. La simulation permet d’observer cette différence sur des temps d’attente géométriques.
+:::
 
 1) Calcul de $E(\overline{X}_n)$
 
@@ -845,6 +823,9 @@ plt.show()
 
 ```
 
+::: {.td-takeaway}
+**À retenir.** Le dénominateur $n-1$ corrige la perte d’un degré de liberté due à l’estimation de la moyenne. La moyenne empirique et la variance corrigée peuvent fluctuer d’un échantillon à l’autre tout en étant sans biais.
+:::
 
 ## Exercice 4
 
@@ -891,7 +872,11 @@ Soit $Z$ une variable aléatoire telle que $\int |Z|^s \, d\mathbb{P} < \infty$.
 
 5. En déduire que si une variable aléatoire $Z$ admet un moment d’ordre $s > 1$, alors elle admet un moment d’ordre $r$ pour tous les réels $1 < r < s$.
 
-## Correction de l'exercice 4
+### Correction de l'exercice 4
+
+::: {.td-method}
+On part d’une quantité qui ne peut être négative, l’espérance d’un carré. En la lisant comme un polynôme du second degré en $a$, on obtient une contrainte sur les moments de $X$ et de $Y$. Le choix des puissances conduit ensuite à la comparaison des moments.
+:::
 
 1) Calcul de $E\big((|X| - a|Y|)^2\big)$
 
@@ -956,3 +941,7 @@ $$
 
 
 5) Cela découle de l’inégalité précédente.
+
+::: {.td-takeaway}
+**À retenir.** La positivité d’un carré moyen donne Cauchy–Schwarz. Plus généralement, la comparaison des moments se lit sur les quantités normalisées $E(Z^r)^{1/r}$.
+:::

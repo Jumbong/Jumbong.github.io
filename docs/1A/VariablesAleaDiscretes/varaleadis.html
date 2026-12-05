@@ -64,7 +64,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
-<link href="../../flavicon.jpeg" rel="icon" type="image/jpeg">
+<link href="../../favicon.png" rel="icon" type="image/png">
 <script src="../../site_libs/quarto-html/quarto.js"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
@@ -136,7 +136,7 @@ window.Quarto = {
 <link rel="stylesheet" href="../../editorial.css">
 </head>
 
-<body class="floating nav-fixed">
+<body class="nav-fixed ensai-td">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -188,79 +188,41 @@ window.Quarto = {
     </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">Sommaire</h2>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Dans ce chapitre</h2>
    
-  <ul>
+  <ul class="collapse">
   <li><a href="#variables-aléatoires-discrètes" id="toc-variables-aléatoires-discrètes" class="nav-link active" data-scroll-target="#variables-aléatoires-discrètes">4. Variables aléatoires discrètes</a>
   <ul class="collapse">
   <li><a href="#exercice-1" id="toc-exercice-1" class="nav-link" data-scroll-target="#exercice-1">Exercice 1</a></li>
-  <li><a href="#correction-exercice-1" id="toc-correction-exercice-1" class="nav-link" data-scroll-target="#correction-exercice-1">Correction Exercice 1</a></li>
   <li><a href="#exercice-2" id="toc-exercice-2" class="nav-link" data-scroll-target="#exercice-2">Exercice 2</a></li>
-  <li><a href="#correction-exercice-2" id="toc-correction-exercice-2" class="nav-link" data-scroll-target="#correction-exercice-2">Correction — Exercice 2</a></li>
   <li><a href="#exercice-3" id="toc-exercice-3" class="nav-link" data-scroll-target="#exercice-3">Exercice 3</a></li>
-  <li><a href="#correction-exercice-3" id="toc-correction-exercice-3" class="nav-link" data-scroll-target="#correction-exercice-3">Correction — Exercice 3</a>
-  <ul class="collapse">
-  <li><a href="#rappel-fonctions-génératrices-des-moments" id="toc-rappel-fonctions-génératrices-des-moments" class="nav-link" data-scroll-target="#rappel-fonctions-génératrices-des-moments">Rappel : fonctions génératrices des moments</a></li>
-  <li><a href="#identification-des-lois" id="toc-identification-des-lois" class="nav-link" data-scroll-target="#identification-des-lois">Identification des lois</a></li>
-  </ul></li>
   <li><a href="#exercice-4" id="toc-exercice-4" class="nav-link" data-scroll-target="#exercice-4">Exercice 4</a></li>
-  <li><a href="#correction-exercice-4" id="toc-correction-exercice-4" class="nav-link" data-scroll-target="#correction-exercice-4">Correction — Exercice 4</a></li>
   <li><a href="#exercice-5" id="toc-exercice-5" class="nav-link" data-scroll-target="#exercice-5">Exercice 5</a></li>
-  <li><a href="#correction-exercice-5" id="toc-correction-exercice-5" class="nav-link" data-scroll-target="#correction-exercice-5">Correction — Exercice 5</a>
-  <ul class="collapse">
-  <li><a href="#résultat-final" id="toc-résultat-final" class="nav-link" data-scroll-target="#résultat-final">Résultat final :</a></li>
-  <li><a href="#calcul-de-lespérance-de-x" id="toc-calcul-de-lespérance-de-x" class="nav-link" data-scroll-target="#calcul-de-lespérance-de-x">2) Calcul de l’espérance de <span class="math inline">\(X\)</span></a></li>
-  <li><a href="#determination-de-lambda" id="toc-determination-de-lambda" class="nav-link" data-scroll-target="#determination-de-lambda">Détermination de <span class="math inline">\(\lambda\)</span> par le théorème du point fixe</a></li>
-  </ul></li>
   <li><a href="#exercice-6" id="toc-exercice-6" class="nav-link" data-scroll-target="#exercice-6">Exercice 6</a></li>
-  <li><a href="#correction-exercice-6" id="toc-correction-exercice-6" class="nav-link" data-scroll-target="#correction-exercice-6">Correction — Exercice 6</a></li>
-  <li><a href="#exercice-7" id="toc-exercice-7" class="nav-link" data-scroll-target="#exercice-7">Exercice 7</a>
-  <ul class="collapse">
-  <li><a href="#correction-exercice-7" id="toc-correction-exercice-7" class="nav-link" data-scroll-target="#correction-exercice-7">Correction Exercice 7</a></li>
-  </ul></li>
+  <li><a href="#exercice-7" id="toc-exercice-7" class="nav-link" data-scroll-target="#exercice-7">Exercice 7</a></li>
   <li><a href="#exercice-8" id="toc-exercice-8" class="nav-link" data-scroll-target="#exercice-8">Exercice 8</a></li>
-  <li><a href="#correction-exercice-8" id="toc-correction-exercice-8" class="nav-link" data-scroll-target="#correction-exercice-8">Correction — Exercice 8</a>
-  <ul class="collapse">
-  <li><a href="#calcul-de-mathbbex3" id="toc-calcul-de-mathbbex3" class="nav-link" data-scroll-target="#calcul-de-mathbbex3">Calcul de <span class="math inline">\(\mathbb{E}(X^3)\)</span></a></li>
-  </ul></li>
   <li><a href="#exercice-9" id="toc-exercice-9" class="nav-link" data-scroll-target="#exercice-9">Exercice 9</a></li>
-  <li><a href="#correction-exercice-9" id="toc-correction-exercice-9" class="nav-link" data-scroll-target="#correction-exercice-9">Correction Exercice 9</a></li>
   </ul></li>
   </ul>
 </nav>
-</nav>
-<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
-<main class="content column-page-right" id="quarto-document-content">
-
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">Exercices sur les variables aléatoires discrètes</h1>
-</div>
+<main class="content" id="quarto-document-content">
 
 
 
-<div class="quarto-title-meta column-page-right">
 
-    
-  
-    
-  </div>
-  
-
-
-</header>
-
-
+<p><a href="../../ensai1A.html" class="td-course-link">Enseignement · ENSAI 1re année</a></p>
 <section id="variables-aléatoires-discrètes" class="level1">
 <h1>4. Variables aléatoires discrètes</h1>
+<div class="td-preface">
+<p>Compter des succès peut mener à des lois différentes selon le nombre d’essais, l’indépendance et ce que l’on observe. Dans ce TD, on choisit d’abord le modèle adapté, puis on en tire les moments, les probabilités conditionnelles ou les paramètres.</p>
+</div>
 <section id="exercice-1" class="level2">
 <h2 class="anchored" data-anchor-id="exercice-1">Exercice 1</h2>
 <p>Dans chacune des situations, identifier si <span class="math inline">\(X\)</span> suit une loi binomiale. Si oui, donner les paramètres <span class="math inline">\(n\)</span> et <span class="math inline">\(p\)</span> correspondants. Sinon, expliquer pourquoi et proposer une modélisation alternative :</p>
@@ -271,88 +233,35 @@ window.Quarto = {
 <li><p>Marie lit un livre de 600 pages. Sur les pages paires, il y a 1% de chances d’avoir une faute d’orthographe. Sur les pages impaires, il y a 2% de chances d’avoir une faute d’orthographe. Soit <span class="math inline">\(X\)</span> le nombre total de fautes d’orthographe dans le livre.</p></li>
 <li><p>John lit un livre de 600 pages. Sur chaque page, le nombre de fautes d’orthographe est distribué selon une loi de Bernouilli de paramètre <span class="math inline">\(0.01\)</span>. Soit <span class="math inline">\(X\)</span> le nombre total de fautes d’orthographe dans le livre.</p></li>
 </ul>
+<section id="correction-exercice-1" class="level3">
+<h3 class="anchored" data-anchor-id="correction-exercice-1">Correction Exercice 1</h3>
+<div class="td-method">
+<p>Avant d’écrire une loi binomiale, posons trois questions. Le nombre d’essais est-il fixé ? Les essais sont-ils indépendants ? La probabilité de succès est-elle la même à chaque essai ?</p>
+</div>
+<section id="dean-et-les-pizzas" class="level4">
+<h4 class="anchored" data-anchor-id="dean-et-les-pizzas">1. Dean et les pizzas</h4>
+<p>Avec 7 jours et <span class="math inline">\(p=0{,}25\)</span> chaque jour, il reste une hypothèse : l’indépendance d’un jour à l’autre. Sous cette hypothèse, <span class="math inline">\(X\sim\mathcal B(7,0{,}25)\)</span>.</p>
 </section>
-<section id="correction-exercice-1" class="level2">
-<h2 class="anchored" data-anchor-id="correction-exercice-1">Correction Exercice 1</h2>
-<p>Dans chaque situation, on indique si <span class="math inline">\(X\)</span> suit une loi binomiale. Si oui, on précise les paramètres <span class="math inline">\(n\)</span> et <span class="math inline">\(p\)</span>. Sinon, on propose une modélisation alternative.</p>
-<hr>
-<ol type="1">
-<li><strong>Dean et les pizzas</strong></li>
-</ol>
-<ul>
-<li>Chaque jour, Dean prend une pizza avec probabilité <span class="math inline">\(p = 0{,}25\)</span>, pendant une semaine (<span class="math inline">\(n = 7\)</span> jours).</li>
-<li>Ensuite, il faut se poser la question : la décision de prendre une pizza un jour est-elle indépendante des autres jours ? Si oui, alors :</li>
-<li>Le nombre de jours <span class="math inline">\(X\)</span> où il prend une pizza suit donc une loi binomiale :</li>
-</ul>
-<p><span class="math display">\[X \sim \mathcal{B}(n = 7,\; p = 0{,}25).\]</span></p>
-<hr>
-<ol start="2" type="1">
-<li><strong>Jessica et les lancers francs</strong></li>
-</ol>
-<ul>
-<li>Jessica réussit un lancer franc avec probabilité <span class="math inline">\(p = 0{,}6\)</span>, mais le nombre de lancers tentés pendant le match <strong>n’est pas fixé à l’avance</strong>.</li>
-<li>Il ne s’agit donc pas d’une loi binomiale (condition nécessaire : nombre d’essais fixé). Dans une modélisation binomiale, le nombre d’essais <span class="math inline">\(n\)</span> doit être fixé et connu à l’avance.</li>
-</ul>
-<p>Une modélisation possible est :</p>
-<ul>
-<li><p>On note <span class="math inline">\(N\)</span> le nombre de lancers francs tentés pendant le dernier match. Il y a plusieurs possibilités : Soit <span class="math inline">\(N\)</span> est une constante connue, soit <span class="math inline">\(N\)</span> est une variable aléatoire (par exemple, on peut modéliser <span class="math inline">\(N\)</span> par une loi de Poisson.). Ensuite, on considère le nombre de lancers réussis <span class="math inline">\(X\)</span> conditionnellement à <span class="math inline">\(N\)</span>.</p></li>
-<li><p>Conditionnellement à <span class="math inline">\(N\)</span>, le nombre de lancers réussis suit une loi binomiale :</p></li>
-</ul>
-<p><span class="math display">\[X \mid N \sim \mathcal{B}(N,\; 0{,}6).\]</span></p>
-<p>si les lancers sont indépendants.</p>
-<hr>
-<ol start="3" type="1">
-<li><strong>Boîte de bonbons (carambars/chocolats)</strong></li>
-</ol>
-<ul>
-<li>La boîte contient <span class="math inline">\(300\)</span> bonbons dont <span class="math inline">\(100\)</span> carambars et <span class="math inline">\(200\)</span> chocolats.</li>
-<li>Sam tire un échantillon de <span class="math inline">\(n = 10\)</span> bonbons <strong>sans remise</strong>.</li>
-<li>Les tirages ne sont pas indépendants (sans remise), donc <span class="math inline">\(X\)</span> <strong>ne suit pas</strong> une loi binomiale.</li>
-</ul>
-<p>La loi adaptée est l’hypergéométrique :</p>
-<ul>
-<li>Taille de la population : <span class="math inline">\(N = 300\)</span>.</li>
-<li>Nombre de “succès” (carambars) : <span class="math inline">\(K = 100\)</span>.</li>
-<li>Taille de l’échantillon : <span class="math inline">\(n = 10\)</span>.</li>
-</ul>
-<p>On a alors :</p>
-<p><span class="math display">\[X \sim \mathcal{H}(N = 300,\; K = 100,\; n = 10).\]</span></p>
-<hr>
-<ol start="4" type="1">
-<li><strong>Marie et les fautes d’orthographe (1 % / 2 %)</strong></li>
-</ol>
-<ul>
-<li>Le livre a <span class="math inline">\(600\)</span> pages.</li>
-<li>Sur les pages paires (300 pages), probabilité de faute <span class="math inline">\(p_1 = 0{,}01\)</span>.</li>
-<li>Sur les pages impaires (300 pages), probabilité de faute <span class="math inline">\(p_2 = 0{,}02\)</span>.</li>
-<li>La probabilité de “succès” (faute) <strong>n’est pas la même</strong> sur tous les essais (pages), donc <span class="math inline">\(X\)</span> <strong>ne suit pas</strong> une loi binomiale.</li>
-</ul>
-<p>Une modélisation naturelle est de décomposer :</p>
-<ul>
-<li>On suppose l’indépendance entre les pages.</li>
-<li><span class="math inline">\(X_{\text{paires}}\)</span> : nombre de fautes sur les pages paires,</li>
-<li><span class="math inline">\(X_{\text{impaires}}\)</span> : nombre de fautes sur les pages impaires.</li>
-</ul>
-<p>On a :</p>
-<p><span class="math display">\[
-X_{\text{paires}} \sim \mathcal{B}(300,\; 0{,}01), \qquad
-X_{\text{impaires}} \sim \mathcal{B}(300,\; 0{,}02),
-\]</span></p>
-<p>et</p>
-<p><span class="math display">\[
-X = X_{\text{paires}} + X_{\text{impaires}}.
-\]</span></p>
-<hr>
-<ol start="5" type="1">
-<li><strong>John et les fautes d’orthographe (Bernoulli 0.01)</strong></li>
-</ol>
-<ul>
-<li>Le livre a <span class="math inline">\(600\)</span> pages.</li>
-<li>Sur chaque page, le nombre de fautes suit une loi de Bernoulli de paramètre <span class="math inline">\(p = 0{,}01\)</span> (on suppose indépendance entre pages).</li>
-<li>Cette fois, la probabilité de faute est la même pour toutes les pages, et le nombre total de pages <span class="math inline">\(n = 600\)</span> est fixé.</li>
-</ul>
-<p>Ainsi, <span class="math inline">\(X\)</span> suit une loi binomiale :</p>
-<p><span class="math display">\[X \sim \mathcal{B}(n = 600,\; p = 0{,}01).\]</span></p>
+<section id="jessica-et-les-lancers-francs" class="level4">
+<h4 class="anchored" data-anchor-id="jessica-et-les-lancers-francs">2. Jessica et les lancers francs</h4>
+<p>Notons <span class="math inline">\(N\)</span> le nombre de lancers tentés. S’il est aléatoire, on ne dispose pas d’un nombre fixe d’essais pour définir une binomiale. En revanche, sachant <span class="math inline">\(N=n\)</span>, on peut écrire <span class="math inline">\(X\mid(N=n)\sim\mathcal B(n,0{,}60)\)</span> si les lancers sont indépendants avec la même probabilité de réussite.</p>
+</section>
+<section id="sam-et-les-carambars" class="level4">
+<h4 class="anchored" data-anchor-id="sam-et-les-carambars">3. Sam et les carambars</h4>
+<p>Après avoir prélevé un carambar, il en reste 99 au lieu de 100. La probabilité du prochain succès dépend donc des prélèvements précédents. Pour 10 bonbons tirés sans remise parmi 300, dont 100 carambars, le nombre de carambars suit une loi hypergéométrique.</p>
+</section>
+<section id="marie-et-les-pages-paires-ou-impaires" class="level4">
+<h4 class="anchored" data-anchor-id="marie-et-les-pages-paires-ou-impaires">4. Marie et les pages paires ou impaires</h4>
+<p>Si l’on compte les pages qui ont au moins une faute, on a deux groupes de 300 essais avec des probabilités différentes. Sous l’hypothèse d’indépendance entre les pages, le total est la somme de deux binomiales indépendantes, de paramètres <span class="math inline">\((300,0{,}01)\)</span> et <span class="math inline">\((300,0{,}02)\)</span>. Pour compter les fautes elles-mêmes, il faudrait aussi connaître leur nombre par page lorsqu’une page contient plusieurs fautes.</p>
+</section>
+<section id="john-et-les-fautes-par-page" class="level4">
+<h4 class="anchored" data-anchor-id="john-et-les-fautes-par-page">5. John et les fautes par page</h4>
+<p>Chaque page apporte ici 0 ou 1 faute avec la même probabilité <span class="math inline">\(p=0{,}01\)</span>. Si les pages sont indépendantes, les 600 pages donnent <span class="math inline">\(X\sim\mathcal B(600,0{,}01)\)</span>.</p>
+<div class="td-takeaway">
+<p><strong>À retenir.</strong> Des essais indépendants avec des probabilités différentes donnent une somme de Bernoulli non identiques. Un tirage sans remise dans une population finie conduit ici à la loi hypergéométrique.</p>
+</div>
+</section>
+</section>
 </section>
 <section id="exercice-2" class="level2">
 <h2 class="anchored" data-anchor-id="exercice-2">Exercice 2</h2>
@@ -370,9 +279,11 @@ X = X_{\text{paires}} + X_{\text{impaires}}.
 </li>
 <li>En déduire <span class="math inline">\(E(S)\)</span> et <span class="math inline">\(V(S)\)</span>.</li>
 </ol>
-</section>
-<section id="correction-exercice-2" class="level2">
-<h2 class="anchored" data-anchor-id="correction-exercice-2">Correction — Exercice 2</h2>
+<section id="correction-exercice-2" class="level3">
+<h3 class="anchored" data-anchor-id="correction-exercice-2">Correction — Exercice 2</h3>
+<div class="td-method">
+<p>Une marche à pas de longueur 1 dessine une trajectoire, mais sa position finale dépend seulement du nombre de pas vers la droite. Écrire chaque pas à partir d’une indicatrice de déplacement à droite ramène l’exercice aux moments d’une Bernoulli.</p>
+</div>
 <p>On considère une suite de variables aléatoires indépendantes <span class="math inline">\(X_1, \dots, X_n\)</span> telles que <span class="math display">\[\mathbb{P}(X = \pm 1) = \frac{1}{2}.\]</span></p>
 <p>On pose : <span class="math display">\[S = \sum_{i=1}^n X_i.\]</span></p>
 <hr>
@@ -447,6 +358,10 @@ a \cdot 0 + b = -1.
 </tr>
 </tbody>
 </table>
+<div class="td-takeaway">
+<p><strong>À retenir.</strong> L’espérance additionne les dérives des pas. L’indépendance permet aussi d’additionner les variances, qui valent <span class="math inline">\(4p(1-p)\)</span> par pas.</p>
+</div>
+</section>
 </section>
 </section>
 <section id="exercice-3" class="level2">
@@ -457,11 +372,13 @@ a \cdot 0 + b = -1.
 <li><p><span class="math inline">\(M_Y(t) = \dfrac{0.1 e^t}{1 - 0.9 e^t}\)</span></p></li>
 <li><p><span class="math inline">\(M_Z(t) = (0.3 e^t + 0.7)^{14}\)</span></p></li>
 </ol>
-</section>
-<section id="correction-exercice-3" class="level2">
-<h2 class="anchored" data-anchor-id="correction-exercice-3">Correction — Exercice 3</h2>
-<section id="rappel-fonctions-génératrices-des-moments" class="level3">
-<h3 class="anchored" data-anchor-id="rappel-fonctions-génératrices-des-moments">Rappel : fonctions génératrices des moments</h3>
+<section id="correction-exercice-3" class="level3">
+<h3 class="anchored" data-anchor-id="correction-exercice-3">Correction — Exercice 3</h3>
+<div class="td-method">
+<p>Une fonction génératrice peut servir à reconnaître une loi. Ici, on cherche trois signatures : une combinaison de <span class="math inline">\(1\)</span> et <span class="math inline">\(e^t\)</span>, la somme d’une série géométrique et une puissance entière.</p>
+</div>
+<section id="rappel-fonctions-génératrices-des-moments" class="level4">
+<h4 class="anchored" data-anchor-id="rappel-fonctions-génératrices-des-moments">Rappel : fonctions génératrices des moments</h4>
 <ol type="1">
 <li><strong>Loi de Bernoulli de paramètre <span class="math inline">\(p\)</span></strong></li>
 </ol>
@@ -507,8 +424,8 @@ M_Z(t) = \mathbb{E}(e^{tZ})
 \]</span></p>
 <hr>
 </section>
-<section id="identification-des-lois" class="level3">
-<h3 class="anchored" data-anchor-id="identification-des-lois">Identification des lois</h3>
+<section id="identification-des-lois" class="level4">
+<h4 class="anchored" data-anchor-id="identification-des-lois">Identification des lois</h4>
 <ol type="1">
 <li>On a <span class="math display">\[
 M_X(t) = 0.8 e^t + 0.2 = 0.2 + 0.8 e^t.
@@ -547,6 +464,10 @@ M_Z(t) = \big( (1-p) + p e^t \big)^n,
 Z \sim \mathcal{B}(n = 14, p = 0.3).
 \]</span></p>
 </blockquote>
+<div class="td-takeaway">
+<p><strong>À retenir.</strong> Les trois lois sont une Bernoulli, une géométrique comptant le lancer réussi et une binomiale. Pour la géométrique, la présence de <span class="math inline">\(e^t\)</span> au numérateur indique que le support commence à 1.</p>
+</div>
+</section>
 </section>
 </section>
 <section id="exercice-4" class="level2">
@@ -554,9 +475,11 @@ Z \sim \mathcal{B}(n = 14, p = 0.3).
 <p>Soit <span class="math inline">\(X\)</span> une variable aléatoire telle que <span class="math display">\[\mathbb{P}(X = k) = \frac{k}{10} \quad \text{pour } k = 1, 2, 3, 4.\]</span></p>
 <p>Soit <span class="math inline">\(Y\)</span> une variable aléatoire indépendante de <span class="math inline">\(X\)</span>, et suivant la même distribution.</p>
 <p>Calculer la loi de probabilité de <span class="math inline">\(X + Y\)</span>.</p>
-</section>
-<section id="correction-exercice-4" class="level2">
-<h2 class="anchored" data-anchor-id="correction-exercice-4">Correction — Exercice 4</h2>
+<section id="correction-exercice-4" class="level3">
+<h3 class="anchored" data-anchor-id="correction-exercice-4">Correction — Exercice 4</h3>
+<div class="td-method">
+<p>Pour que la somme vaille 5, plusieurs couples sont possibles. On les réunit par diagonale dans le tableau. La probabilité de chaque couple se calcule par un produit, grâce à l’indépendance.</p>
+</div>
 <p>On a <span class="math display">\[
 \mathbb{P}(X = k) = \frac{k}{10}, \quad k = 1,2,3,4,
 \]</span> et <span class="math inline">\(Y\)</span> est indépendante de <span class="math inline">\(X\)</span> et de même loi.</p>
@@ -660,6 +583,10 @@ s      &amp; 2    &amp; 3    &amp; 4    &amp; 5    &amp; 6    &amp; 7    &amp; 8
 \end{array}
 \]</span></p>
 <p>(On vérifie que la somme vaut bien <span class="math inline">\(1\)</span>: <span class="math inline">\(0.01 + 0.04 + 0.10 + 0.20 + 0.25 + 0.24 + 0.16 = 1\)</span>.)</p>
+<div class="td-takeaway">
+<p><strong>À retenir.</strong> Une diagonale regroupe tous les couples ayant la même somme. Additionner leurs masses est la version discrète du produit de convolution.</p>
+</div>
+</section>
 </section>
 <section id="exercice-5" class="level2">
 <h2 class="anchored" data-anchor-id="exercice-5">Exercice 5</h2>
@@ -672,107 +599,28 @@ s      &amp; 2    &amp; 3    &amp; 4    &amp; 5    &amp; 6    &amp; 7    &amp; 8
 </li>
 <li>Quelle est la probabilité d’avoir une recherche de 6 mots ou plus ?</li>
 </ol>
+<section id="correction-exercice-5" class="level3">
+<h3 class="anchored" data-anchor-id="correction-exercice-5">Correction — Exercice 5</h3>
+<div class="td-method">
+<p>Une loi de Poisson donne une place aux recherches de zéro mot. Dès qu’on enlève ces recherches, les poids et la moyenne changent. On va donc retrouver le paramètre de Poisson à partir de la moyenne des recherches que l’on observe.</p>
+</div>
+<section id="construire-la-loi-des-recherches-non-vides" class="level4">
+<h4 class="anchored" data-anchor-id="construire-la-loi-des-recherches-non-vides">1. Construire la loi des recherches non vides</h4>
+<p>Notons <span class="math inline">\(Y\sim\operatorname{Pois}(\lambda)\)</span> avec <span class="math inline">\(\lambda&gt;0\)</span>. Pour <span class="math inline">\(k\ge 1\)</span>, observer <span class="math inline">\(Y=k\)</span> implique déjà <span class="math inline">\(Y\ne 0\)</span>. La probabilité conditionnelle devient <span class="math display">\[
+P(X=k)
+=\frac{P(Y=k)}{P(Y\ne 0)}
+=\frac{e^{-\lambda}}{1-e^{-\lambda}}\frac{\lambda^k}{k!}.
+\]</span> En divisant par <span class="math inline">\(1-e^{-\lambda}\)</span>, on redistribue sur les valeurs positives la masse retirée à zéro.</p>
 </section>
-<section id="correction-exercice-5" class="level2">
-<h2 class="anchored" data-anchor-id="correction-exercice-5">Correction — Exercice 5</h2>
-<ol type="1">
-<li>Trouver la loi de <span class="math inline">\(X\)</span></li>
-</ol>
-<p>Pour déterminer la loi d’une variable aléatoire <span class="math inline">\(X\)</span> , il faut d’abord définir son support, c’est-à-dire l’ensemble des valeurs que <span class="math inline">\(X\)</span> peut prendre avec une probabilité non nulle. Dans ce cas, le support de <span class="math inline">\(X\)</span> est l’ensemble des entiers naturels positifs, car une recherche ne peut pas être vide.</p>
-<p>Nous notons le support de <span class="math inline">\(X\)</span> par <span class="math inline">\(\Omega_X = \{1, 2, 3, \ldots\}\)</span> = <span class="math inline">\(\mathbb{N}^*\)</span>.</p>
-<p>Une fois le support identifié, nous pouvons calculer la probabilité associée à chaque valeur du support de <span class="math inline">\(X\)</span>.</p>
-<p>Rappelons nous que l’ensemble <span class="math inline">\({X \in A} = {w \in \Omega : X(w) \in A} = X^-1(A)\)</span>. Pour tout <span class="math inline">\(k \in \Omega_X\)</span>, nous avons :</p>
-<p><span class="math inline">\({X = k} = {w \in \Omega : X(w) = k} = X^{-1}(\{k\})\)</span>. où <span class="math inline">\(\Omega\)</span> est l’ensemble des issues possibles de l’expérience aléatoire.</p>
-<p>Donc, pour tout <span class="math inline">\(k \in \Omega_X\)</span>, nous avons :</p>
-<p>On part de la définition de <span class="math inline">\(X\)</span> comme loi de Poisson <strong>conditionnée à être non nulle</strong> :</p>
-<ol type="1">
-<li><p><strong>Définition de <span class="math inline">\(X\)</span> comme loi restreinte :</strong> <span class="math display">\[
-\mathbb{P}(X = k)
-= \mathbb{P}(Y = k \mid Y \neq 0).
-\]</span> C’est donné dans l’énoncé : <span class="math inline">\(X\)</span> est la loi de <span class="math inline">\(Y\)</span> sachant que <span class="math inline">\(Y\)</span> ne vaut pas 0.</p></li>
-<li><p><strong>Formule de probabilité conditionnelle :</strong> <span class="math display">\[
-\mathbb{P}(Y = k \mid Y \neq 0)
-= \frac{\mathbb{P}(Y = k \cap Y \neq 0)}{\mathbb{P}(Y \neq 0)}.
-\]</span> Par définition :<br>
-<span class="math inline">\(\displaystyle \mathbb{P}(A \mid B) = \frac{\mathbb{P}(A \cap B)}{\mathbb{P}(B)}\)</span>.</p></li>
-<li><p><strong>Simplification de l’intersection :</strong> <span class="math display">\[
-\mathbb{P}(Y = k \cap Y \neq 0) = \mathbb{P}(Y = k)
-\]</span> car si <span class="math inline">\(k \ge 1\)</span>, alors l’événement « <span class="math inline">\(Y = k\)</span> » implique automatiquement « <span class="math inline">\(Y \neq 0\)</span> ».<br>
-Donc l’intersection ne change rien.</p></li>
-<li><p><strong>Remplacement du dénominateur :</strong> <span class="math display">\[
-\mathbb{P}(Y \neq 0) = 1 - \mathbb{P}(Y = 0).
-\]</span> C’est la propriété générale :<br>
-<span class="math inline">\(\displaystyle \mathbb{P}(B^c) = 1 - \mathbb{P}(B)\)</span>.</p></li>
-<li><p><strong>Utilisation de la formule de la loi de Poisson :</strong> <span class="math display">\[
-\mathbb{P}(Y = k) = e^{-\lambda} \frac{\lambda^k}{k!},
-\qquad
-\mathbb{P}(Y = 0) = e^{-\lambda}.
-\]</span></p></li>
-<li><p><strong>Substitution dans la formule :</strong> <span class="math display">\[
-\mathbb{P}(X = k)
-= \frac{e^{-\lambda} \frac{\lambda^k}{k!}}{1 - e^{-\lambda}}.
-\]</span></p></li>
-</ol>
-<section id="résultat-final" class="level3">
-<h3 class="anchored" data-anchor-id="résultat-final">Résultat final :</h3>
-<p><span class="math display">\[
-\boxed{\mathbb{P}(X = k) = \frac{e^{-\lambda} }{1 - e^{-\lambda}} \cdot \frac{\lambda^k}{k!}, \quad k = 1, 2, 3, \ldots}
+<section id="relier-la-moyenne-à-lambda" class="level4">
+<h4 class="anchored" data-anchor-id="relier-la-moyenne-à-lambda">2. Relier la moyenne à <span class="math inline">\(\lambda\)</span></h4>
+<p>Dans le calcul de l’espérance de <span class="math inline">\(Y\)</span>, la valeur 0 apporte une contribution nulle. Il reste la même somme au numérateur après troncature, divisée par la probabilité de garder une recherche. <span class="math display">\[
+E(X)=\frac{\sum_{k\ge 1}kP(Y=k)}{P(Y\ne 0)}
+=\frac{\lambda}{1-e^{-\lambda}}.
 \]</span></p>
 </section>
-<section id="calcul-de-lespérance-de-x" class="level3">
-<h3 class="anchored" data-anchor-id="calcul-de-lespérance-de-x">2) Calcul de l’espérance de <span class="math inline">\(X\)</span></h3>
-<p>Nous avons la loi : <span class="math display">\[
-\mathbb{P}(X = k)
-= \frac{e^{-\lambda} \lambda^k}{k!\,(1 - e^{-\lambda})}, \qquad k \ge 1.
-\]</span></p>
-<p>L’espérance vaut en utilisant le théorème de transfert : <span class="math display">\[
-\mathbb{E}(X)
-= \sum_{k=1}^{+\infty} k \, \mathbb{P}(X = k)
-= \sum_{k=1}^{\infty} k \, \frac{e^{-\lambda} \lambda^k}{k!\,(1 - e^{-\lambda})}.
-\]</span></p>
-<p><strong>On factorise les constantes</strong> : <span class="math display">\[
-\mathbb{E}(X)
-= \frac{e^{-\lambda}}{1 - e^{-\lambda}}
-   \sum_{k=1}^{\infty} k \frac{\lambda^{k}}{k!}.
-\]</span></p>
-<hr>
-<p>Justification du passage suivant</p>
-<p>On réécrit : <span class="math display">\[
-k\frac{\lambda^{k}}{k!}
-= \lambda \frac{\lambda^{k-1}}{(k-1)!}.
-\]</span></p>
-<p>En effet : <span class="math display">\[
-\frac{k}{k!} = \frac{1}{(k-1)!}.
-\]</span></p>
-<p>Donc : <span class="math display">\[
-\sum_{k=1}^{\infty} k \frac{\lambda^k}{k!}
-= \lambda \sum_{k=1}^{\infty} \frac{\lambda^{k-1}}{(k-1)!}.
-\]</span></p>
-<p>On effectue le <strong>changement d’indice</strong> <span class="math inline">\(j = k - 1\)</span> :</p>
-<ul>
-<li>quand <span class="math inline">\(k = 1\)</span>, <span class="math inline">\(j = 0\)</span>,</li>
-<li>quand <span class="math inline">\(k \to \infty\)</span>, <span class="math inline">\(j \to \infty\)</span>.</li>
-</ul>
-<p>D’où : <span class="math display">\[
-\sum_{k=1}^{\infty} \frac{\lambda^{k-1}}{(k-1)!}
-= \sum_{j=0}^{\infty} \frac{\lambda^{j}}{j!}.
-\]</span></p>
-<p>Or cette somme est la <strong>série de Taylor de l’exponentielle</strong> : <span class="math display">\[
-\sum_{j=0}^{\infty} \frac{\lambda^{j}}{j!} = e^{\lambda}.
-\]</span></p>
-<p>On revient à l’expression de l’espérance</p>
-<p>On obtient donc : <span class="math display">\[
-\mathbb{E}(X)
-= \frac{e^{-\lambda}}{1 - e^{-\lambda}} \cdot \lambda e^{\lambda}.
-\]</span> Puis en simplifiant ( e^{-} e^{} = 1 ) : <span class="math display">\[    
-\boxed{
-\mathbb{E}(X) = \frac{\lambda}{1 - e^{-\lambda}}.
-}
-\]</span></p>
-<hr>
-</section>
-<section id="determination-de-lambda" class="level3">
-<h3 class="anchored" data-anchor-id="determination-de-lambda">Détermination de <span class="math inline">\(\lambda\)</span> par le théorème du point fixe</h3>
+<section id="determination-de-lambda" class="level4">
+<h4 class="anchored" data-anchor-id="determination-de-lambda">Détermination de <span class="math inline">\(\lambda\)</span> par le théorème du point fixe</h4>
 <p>Pour une longueur moyenne de 3 mots, on cherche <span class="math inline">\(\lambda&gt;0\)</span> tel que <span class="math display">\[
 \frac{\lambda}{1-e^{-\lambda}}=3.
 \]</span> Sur ce domaine, l’équation est équivalente à <span class="math inline">\(\lambda=g(\lambda)\)</span>, où <span class="math inline">\(g(t)=3(1-e^{-t})\)</span>. On appelle <strong>point fixe</strong> de <span class="math inline">\(g\)</span> un nombre que <span class="math inline">\(g\)</span> renvoie sur lui-même.</p>
@@ -798,9 +646,9 @@ Théorème du point fixe (Banach)
 <li>Pour tout <span class="math inline">\(t\in I\)</span>, <span class="math inline">\(0&lt;g'(t)=3e^{-t}\le 3e^{-2}&lt;1\)</span>. D’après le théorème des accroissements finis, <span class="math inline">\(g\)</span> est contractante sur <span class="math inline">\(I\)</span> avec <span class="math inline">\(q=3e^{-2}\)</span>.</li>
 </ul>
 <p>Le théorème assure ainsi l’existence et l’unicité du paramètre recherché. Pour le calculer, on part de <span class="math inline">\(\lambda_0=3\)</span> et on répète <span class="math inline">\(\lambda_{n+1}=3(1-e^{-\lambda_n})\)</span>.</p>
-<div id="21019dc5" class="cell" data-execution_count="1">
+<div id="7e68e316" class="cell" data-execution_count="2">
 <details class="code-fold">
-<summary>Show the code</summary>
+<summary>Voir le code</summary>
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> exp</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>lambda_n <span class="op">=</span> <span class="fl">3.0</span></span>
@@ -816,39 +664,18 @@ Théorème du point fixe (Banach)
 <p>Puisque le point fixe et le point de départ sont tous les deux dans <span class="math inline">\([2,3]\)</span>, l’erreur après 20 itérations est au plus <span class="math inline">\(q^{20}&lt;1{,}5\times 10^{-8}\)</span>. On obtient <span class="math display">\[
 \boxed{\lambda \approx 2{,}821439}.
 \]</span></p>
-<ol start="3" type="1">
-<li>Probabilité d’avoir une recherche de 6 mots ou plus</li>
-</ol>
-<p>On cherche : <span class="math display">\[
-\mathbb{P}(X \ge 6).
-\]</span></p>
-<p>Or : <span class="math display">\[
-\mathbb{P}(X \ge 6) = 1 - \mathbb{P}(X \le 5).
-\]</span></p>
-<p>Et comme (X) est la loi de Poisson tronquée : <span class="math display">\[
-\mathbb{P}(X \le 5)
-= \sum_{k=1}^{5} \mathbb{P}(X = k)
-= \sum_{k=1}^{5}
-\frac{e^{-\lambda} \lambda^k}{k!\,(1 - e^{-\lambda})}.
-\]</span></p>
-<p>On factorise pour simplifier : <span class="math display">\[  
-\mathbb{P}(X \le 5)
-= \frac{e^{-\lambda}}{1 - e^{-\lambda}}
-\sum_{k=1}^{5} \frac{\lambda^k}{k!}.
-\]</span></p>
-<p>Donc :</p>
-<p><span class="math display">\[
-\boxed{
-\mathbb{P}(X \ge 6)
-= 1 -
-\frac{e^{-\lambda}}{1 - e^{-\lambda}}
-\sum_{k=1}^{5} \frac{\lambda^k}{k!}
-}.
-\]</span></p>
-<hr>
-<p>Avec <span class="math inline">\(\lambda\approx 2{,}821439\)</span>, le calcul numérique donne <span class="math display">\[
-\boxed{\mathbb{P}(X \ge 6) \approx 0{,}07124},
-\]</span> soit <strong>environ 7,12 %</strong>.</p>
+</section>
+<section id="calculer-le-risque-dune-recherche-de-six-mots-ou-plus" class="level4">
+<h4 class="anchored" data-anchor-id="calculer-le-risque-dune-recherche-de-six-mots-ou-plus">3. Calculer le risque d’une recherche de six mots ou plus</h4>
+<p>Le complément de <span class="math inline">\(\{X\ge6\}\)</span> ne contient que les cinq longueurs possibles de 1 à 5. On additionne leurs masses et on retranche le total de 1. <span class="math display">\[
+P(X\ge 6)
+=1-\frac{e^{-\lambda}}{1-e^{-\lambda}}
+\sum_{k=1}^5\frac{\lambda^k}{k!}.
+\]</span> Avec <span class="math inline">\(\lambda\approx 2{,}821439\)</span>, cette probabilité vaut environ <span class="math inline">\(0{,}07124\)</span>, soit <span class="math inline">\(7{,}12\,\%\)</span>.</p>
+<div class="td-takeaway">
+<p><strong>À retenir.</strong> La moyenne observée de 3 mots appartient à la loi tronquée. Le paramètre de la Poisson avant troncature vaut environ <span class="math inline">\(2{,}821439\)</span>.</p>
+</div>
+</section>
 </section>
 </section>
 <section id="exercice-6" class="level2">
@@ -864,9 +691,11 @@ Théorème du point fixe (Banach)
 </li>
 <li>En déduire la loi de probabilité de <span class="math inline">\(Y\)</span> sachant que <span class="math inline">\(X = x\)</span>.</li>
 </ol>
-</section>
-<section id="correction-exercice-6" class="level2">
-<h2 class="anchored" data-anchor-id="correction-exercice-6">Correction — Exercice 6</h2>
+<section id="correction-exercice-6" class="level3">
+<h3 class="anchored" data-anchor-id="correction-exercice-6">Correction — Exercice 6</h3>
+<div class="td-method">
+<p>On connaît la probabilité d’un couple <span class="math inline">\((x,y)\)</span>, mais on veut d’abord la probabilité du seul <span class="math inline">\(x\)</span>. En additionnant sur les <span class="math inline">\(y\)</span> possibles, on fait apparaître un coefficient binomial qui simplifie la somme et aide à reconnaître les deux lois.</p>
+</div>
 <p>Avant de résoudre l’exercice, rappelons les formules de pascal :</p>
 <p><span class="math display">\[
 \binom{x}{y} = \frac{x!}{y! (x-y)!},
@@ -946,6 +775,10 @@ Si <span class="math inline">\(y \le x\)</span>, nous avons :</p>
 <p>Donc : <span class="math display">\[
 \boxed{Y \mid X = x \sim \mathcal{B}\left(x, \frac{1}{2}\right)}.
 \]</span></p>
+<div class="td-takeaway">
+<p><strong>À retenir.</strong> Marginaliser donne <span class="math inline">\(X\sim\operatorname{Pois}(2)\)</span>. Après avoir fixé <span class="math inline">\(X=x\)</span>, la même loi jointe révèle une répartition binomiale de paramètre <span class="math inline">\(1/2\)</span>.</p>
+</div>
+</section>
 </section>
 <section id="exercice-7" class="level2">
 <h2 class="anchored" data-anchor-id="exercice-7">Exercice 7</h2>
@@ -967,6 +800,9 @@ Si <span class="math inline">\(y \le x\)</span>, nous avons :</p>
 </ol>
 <section id="correction-exercice-7" class="level3">
 <h3 class="anchored" data-anchor-id="correction-exercice-7">Correction Exercice 7</h3>
+<div class="td-method">
+<p>On observe des réalisations, tandis que les moments théoriques dépendent de paramètres inconnus. La méthode des moments remplace les premiers moments théoriques par leurs équivalents empiriques, puis résout les équations ainsi obtenues.</p>
+</div>
 <ol type="1">
 <li><p>Nous avons<br>
 <span class="math display">\[
@@ -1006,6 +842,9 @@ m = \frac{\mu_1}{1 - \frac{\mu_2}{\mu_1} + \mu_1}.
 \frac{\hat{\mu}_1}{1 - \frac{\hat{\mu}_2}{\hat{\mu}_1} + \hat{\mu}_1}.
 \]</span></p>
 <p>À noter que ces estimateurs n’ont pas de raison particulière d’être sans biais.</p>
+<div class="td-takeaway">
+<p><strong>À retenir.</strong> Les équations des moments identifient les paramètres au niveau théorique. Leur version empirique donne des estimateurs, avec des conditions à vérifier lorsque les moments observés sont dégénérés.</p>
+</div>
 </section>
 </section>
 <section id="exercice-8" class="level2">
@@ -1019,9 +858,11 @@ m = \frac{\mu_1}{1 - \frac{\mu_2}{\mu_1} + \mu_1}.
 Utiliser un développement en série entière de <span class="math inline">\(e^\lambda\)</span> et <span class="math inline">\(e^{-\lambda}\)</span>.</p></li>
 <li><p>Calculer <span class="math inline">\(\mathbb{E}(X!)\)</span>.</p></li>
 </ol>
-</section>
-<section id="correction-exercice-8" class="level2">
-<h2 class="anchored" data-anchor-id="correction-exercice-8">Correction — Exercice 8</h2>
+<section id="correction-exercice-8" class="level3">
+<h3 class="anchored" data-anchor-id="correction-exercice-8">Correction — Exercice 8</h3>
+<div class="td-method">
+<p>Les séries de la loi de Poisson contiennent déjà les informations demandées. On peut les dériver pour obtenir un moment, garder un terme sur deux pour isoler les valeurs impaires ou utiliser la série exponentielle pour simplifier un calcul.</p>
+</div>
 <p>Avant de commencer, rappelons que :</p>
 <p>{X impair} qui s’écrit en latex <span class="math inline">\(X \text{ impair}\)</span> est l’ensemble des issues où la variable aléatoire <span class="math inline">\(X\)</span> prend des valeurs impaires. Cet ensemble peut être représenté comme l’union des événements disjoints {X = 1}, {X = 3}, {X = 5}, etc.</p>
 <p>On peut donc écrire :</p>
@@ -1098,12 +939,18 @@ M_X(t) = \exp\{\lambda(e^t - 1)\}.
 <p><span class="math display">\[
 M_X'(t)
 = \lambda e^t \exp\{\lambda(e^t - 1)\}.
-\]</span> #### Deuxième dérivée</p>
+\]</span></p>
+</section>
+<section id="deuxième-dérivée" class="level4">
+<h4 class="anchored" data-anchor-id="deuxième-dérivée">Deuxième dérivée</h4>
 <p><span class="math display">\[
 M_X''(t)
 = \left(\lambda e^t + \lambda^2 e^{2t}\right)
   \exp\{\lambda(e^t - 1)\}.
-\]</span> #### Troisième dérivée</p>
+\]</span></p>
+</section>
+<section id="troisième-dérivée" class="level4">
+<h4 class="anchored" data-anchor-id="troisième-dérivée">Troisième dérivée</h4>
 <p><span class="math display">\[
 M_X^{(3)}(t)
 = \left(\lambda e^t + 3\lambda^2 e^{2t} + \lambda^3 e^{3t}\right)
@@ -1111,8 +958,8 @@ M_X^{(3)}(t)
 \]</span> Nous pouvons maintenant obtenir le troisième moment.</p>
 <hr>
 </section>
-<section id="calcul-de-mathbbex3" class="level3">
-<h3 class="anchored" data-anchor-id="calcul-de-mathbbex3">Calcul de <span class="math inline">\(\mathbb{E}(X^3)\)</span></h3>
+<section id="calcul-de-mathbbex3" class="level4">
+<h4 class="anchored" data-anchor-id="calcul-de-mathbbex3">Calcul de <span class="math inline">\(\mathbb{E}(X^3)\)</span></h4>
 <p>Par définition : <span class="math display">\[
 \mathbb{E}(X^3) = M_X^{(3)}(0).
 \]</span></p>
@@ -1170,6 +1017,10 @@ E(X!) = \sum_{k=0}^{+\infty} e^{-\lambda} \frac{\lambda^k}{k!} \times k!
 +\infty, &amp; \text{si } |\lambda| \ge 1.
 \end{cases}
 \]</span></p>
+<div class="td-takeaway">
+<p><strong>À retenir.</strong> Les dérivées de <span class="math inline">\(M_X\)</span> en 0 donnent les moments. Pour la parité, la différence de deux séries exponentielles fait disparaître les termes pairs.</p>
+</div>
+</section>
 </section>
 </section>
 <section id="exercice-9" class="level2">
@@ -1177,9 +1028,11 @@ E(X!) = \sum_{k=0}^{+\infty} e^{-\lambda} \frac{\lambda^k}{k!} \times k!
 <p>Soient (X_1, , X_n) une suite de variables aléatoires i.i.d. suivant une loi de Bernoulli de paramètre (p).<br>
 Trouver la loi de (X_1) sachant que (X_1 + + X_n = k).</p>
 <hr>
-</section>
-<section id="correction-exercice-9" class="level2">
-<h2 class="anchored" data-anchor-id="correction-exercice-9">Correction Exercice 9</h2>
+<section id="correction-exercice-9" class="level3">
+<h3 class="anchored" data-anchor-id="correction-exercice-9">Correction Exercice 9</h3>
+<div class="td-method">
+<p>On sait qu’il y a exactement <span class="math inline">\(k\)</span> succès parmi <span class="math inline">\(n\)</span> positions. Comme les essais sont identiquement distribués, aucune position n’est privilégiée. Le calcul conditionnel permet de retrouver cette intuition.</p>
+</div>
 <p>Soit (x {0,1}). Nous avons, en utilisant la formule de Bayes :</p>
 <p><span class="math display">\[
 \mathbb{P}(X_1 = x \mid X_1 + \cdots + X_n = k)
@@ -1232,8 +1085,12 @@ X_2 + \cdots + X_n \sim \mathcal{B}(n-1,p),
 <p><span class="math display">\[
 \boxed{X_1 \mid (X_1 + \cdots + X_n = k) \sim \mathcal{B}\left(1, \frac{k}{n}\right)}.
 \]</span></p>
+<div class="td-takeaway">
+<p><strong>À retenir.</strong> Sachant que la somme vaut <span class="math inline">\(k\)</span>, la loi de <span class="math inline">\(X_1\)</span> est Bernoulli de paramètre <span class="math inline">\(k/n\)</span>. Le paramètre <span class="math inline">\(p\)</span> s’élimine dès que l’on conditionne sur le total des succès.</p>
+</div>
 
 
+</section>
 </section>
 </section>
 
@@ -1683,6 +1540,18 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
     </div>
   </div>
 </footer>
+<script>
+const tdInitialHash = window.location.hash;
+if (tdInitialHash) {
+  window.addEventListener("load", async () => {
+    // MathJax can change the heights above an exercise after the first jump.
+    await window.MathJax?.startup?.promise?.catch(() => undefined);
+    if (window.location.hash === tdInitialHash) {
+      document.querySelector("main :target")?.scrollIntoView({ behavior: "instant" });
+    }
+  }, { once: true });
+}
+</script>
 
 
 

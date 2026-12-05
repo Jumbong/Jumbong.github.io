@@ -21,7 +21,7 @@ Exercices corrigés des travaux dirigés. Les corrections sont mises en ligne ap
 - [Exercice 2](1A/EspacesProbabilises/espaceproba.qmd#exercice-2)
 - [Exercice 3](1A/EspacesProbabilises/espaceproba.qmd#exercice-3)
 - [Exercice 4](1A/EspacesProbabilises/espaceproba.qmd#exercice-4)
-- [Exercice 5](1A/EspacesProbabilises/espaceproba.qmd#correction-de-lexercice-5)
+- [Exercice 5](1A/EspacesProbabilises/espaceproba.qmd#exercice-5)
 
 :::
 

@@ -64,7 +64,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
-<link href="../../flavicon.jpeg" rel="icon" type="image/jpeg">
+<link href="../../favicon.png" rel="icon" type="image/png">
 <script src="../../site_libs/quarto-html/quarto.js"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
@@ -136,7 +136,7 @@ window.Quarto = {
 <link rel="stylesheet" href="../../editorial.css">
 </head>
 
-<body class="floating nav-fixed">
+<body class="nav-fixed ensai-td">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -188,55 +188,36 @@ window.Quarto = {
     </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">Sommaire</h2>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Dans ce chapitre</h2>
    
-  <ul>
-  <li><a href="#variables-aléatoires-générales" id="toc-variables-aléatoires-générales" class="nav-link active" data-scroll-target="#variables-aléatoires-générales">3 Variables aléatoires générales</a>
+  <ul class="collapse">
+  <li><a href="#variables-aléatoires-générales" id="toc-variables-aléatoires-générales" class="nav-link active" data-scroll-target="#variables-aléatoires-générales">3. Variables aléatoires générales</a>
   <ul class="collapse">
   <li><a href="#exercice-1" id="toc-exercice-1" class="nav-link" data-scroll-target="#exercice-1">Exercice 1</a></li>
-  <li><a href="#correction-de-lexercice-1" id="toc-correction-de-lexercice-1" class="nav-link" data-scroll-target="#correction-de-lexercice-1">Correction de l’exercice 1</a></li>
   <li><a href="#exercice-2" id="toc-exercice-2" class="nav-link" data-scroll-target="#exercice-2">Exercice 2</a></li>
-  <li><a href="#correction-de-lexercice-2" id="toc-correction-de-lexercice-2" class="nav-link" data-scroll-target="#correction-de-lexercice-2">Correction de l’exercice 2</a></li>
   <li><a href="#exercice-3" id="toc-exercice-3" class="nav-link" data-scroll-target="#exercice-3">Exercice 3</a></li>
-  <li><a href="#correction-de-lexercice-3" id="toc-correction-de-lexercice-3" class="nav-link" data-scroll-target="#correction-de-lexercice-3">Correction de l’exercice 3</a></li>
   <li><a href="#exercice-4" id="toc-exercice-4" class="nav-link" data-scroll-target="#exercice-4">Exercice 4</a></li>
-  <li><a href="#correction-de-lexercice-4" id="toc-correction-de-lexercice-4" class="nav-link" data-scroll-target="#correction-de-lexercice-4">Correction de l’exercice 4</a></li>
   </ul></li>
   </ul>
 </nav>
-</nav>
-<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
-<main class="content column-page-right" id="quarto-document-content">
-
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">Variables aléatoires générales</h1>
-</div>
+<main class="content" id="quarto-document-content">
 
 
 
-<div class="quarto-title-meta column-page-right">
 
-    
-  
-    
-  </div>
-  
-
-
-</header>
-
-
+<p><a href="../../ensai1A.html" class="td-course-link">Enseignement · ENSAI 1re année</a></p>
 <section id="variables-aléatoires-générales" class="level1">
-<h1>3 Variables aléatoires générales</h1>
+<h1>3. Variables aléatoires générales</h1>
+<div class="td-preface">
+<p>Le nombre de piles en trois lancers et le temps d’attente d’un six sont deux variables aléatoires construites à partir d’une même idée : traduire une expérience en un nombre. Le TD utilise ensuite ces lois pour lire une fonction de répartition, calculer des moments et confronter un résultat théorique à une simulation.</p>
+</div>
 <section id="exercice-1" class="level2">
 <h2 class="anchored" data-anchor-id="exercice-1">Exercice 1</h2>
 <p>Nous considérons l’expérience aléatoire consistant à lancer 3 fois une pièce de monnaie. Soit <span class="math inline">\(X\)</span> la variable aléatoire donnant le nombre de « Pile » obtenu.</p>
@@ -245,9 +226,11 @@ window.Quarto = {
 <li>Donner la fonction de répartition de <span class="math inline">\(X\)</span>, et la représenter graphiquement.</li>
 <li>Calculer l’espérance, la variance et le coefficient de variation de <span class="math inline">\(X\)</span>.</li>
 </ol>
-</section>
-<section id="correction-de-lexercice-1" class="level2">
-<h2 class="anchored" data-anchor-id="correction-de-lexercice-1">Correction de l’exercice 1</h2>
+<section id="correction-de-lexercice-1" class="level3">
+<h3 class="anchored" data-anchor-id="correction-de-lexercice-1">Correction de l’exercice 1</h3>
+<div class="td-method">
+<p>Le nombre de piles oublie l’ordre des lancers. On commence donc par réunir les suites qui donnent le même nombre de piles. Les probabilités de ces groupes donnent les sauts de la fonction de répartition et les poids dans le calcul des moments.</p>
+</div>
 <ol type="1">
 <li>Nous considérons l’espace probabilisé <span class="math inline">\((\Omega, \mathcal{F}, P)\)</span> associé à l’expérience aléatoire de lancer 3 fois une pièce de monnaie. L’ensemble des résultats possibles <span class="math inline">\(\Omega\)</span> est donné par :</li>
 </ol>
@@ -298,9 +281,9 @@ F_X(x) =
 \end{cases}
 \]</span></p>
 <p>Réprésentation graphique de la fonction de répartition :</p>
-<div id="2751fcb9" class="cell" data-execution_count="1">
+<div id="d2953aa0" class="cell" data-execution_count="2">
 <details class="code-fold">
-<summary>Show the code</summary>
+<summary>Voir le code</summary>
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -381,6 +364,10 @@ F_X(x) =
 <p><span class="math display">\[
 CV(X) = \frac{\sigma_X}{\mathbb{E}[X]} = \frac{\sqrt{\text{Var}(X)}}{\mathbb{E}[X]} = \frac{\sqrt{0.75}}{1.5} = \frac{\sqrt{3}}{3} \approx 0.577.
 \]</span></p>
+<div class="td-takeaway">
+<p><strong>À retenir.</strong> Pour une variable discrète, le saut de la fonction de répartition en <span class="math inline">\(k\)</span> vaut exactement <span class="math inline">\(P(X=k)\)</span>. Les mêmes masses servent à calculer l’espérance et la variance par transfert.</p>
+</div>
+</section>
 </section>
 <section id="exercice-2" class="level2">
 <h2 class="anchored" data-anchor-id="exercice-2">Exercice 2</h2>
@@ -395,66 +382,30 @@ M_X(t) = \frac{pe^t}{1 - e^t(1 - p)},
 <p>avec <span class="math inline">\(p = \frac{1}{6}\)</span>.</p></li>
 <li><p>En déduire l’espérance et la variance de <span class="math inline">\(X\)</span>, puis son coefficient de variation.</p></li>
 </ol>
+<section id="correction-de-lexercice-2" class="level3">
+<h3 class="anchored" data-anchor-id="correction-de-lexercice-2">Correction de l’exercice 2</h3>
+<div class="td-method">
+<p>Attendre un six, c’est laisser passer quelques échecs avant un succès. L’événement « le premier six arrive au lancer <span class="math inline">\(k\)</span> » fixe l’ordre de ces échecs et de ce succès. L’événement « aucun six dans les <span class="math inline">\(k\)</span> premiers lancers » donne une autre lecture de la même loi.</p>
+</div>
+<section id="compter-les-lancers-jusquau-premier-six" class="level4">
+<h4 class="anchored" data-anchor-id="compter-les-lancers-jusquau-premier-six">1. Compter les lancers jusqu’au premier six</h4>
+<p>On modélise les lancers par une suite indépendante de variables uniformes sur <span class="math inline">\(\{1,\ldots,6\}\)</span>. Notons <span class="math inline">\(p=1/6\)</span>. Pour que <span class="math inline">\(X=k\)</span>, les <span class="math inline">\(k-1\)</span> premiers lancers doivent éviter le six, et le <span class="math inline">\(k\)</span>-ième doit donner un six. <span class="math display">\[
+P(X=k)=(1-p)^{k-1}p,\qquad k\ge 1.
+\]</span> L’événement « ne jamais obtenir de six » a une probabilité nulle, car la probabilité <span class="math inline">\((1-p)^k\)</span> de ne pas obtenir de six dans les <span class="math inline">\(k\)</span> premiers lancers tend vers 0. Ainsi, <span class="math inline">\(X\)</span> suit une loi géométrique de paramètre <span class="math inline">\(p\)</span> sur <span class="math inline">\(\{1,2,\ldots\}\)</span>.</p>
 </section>
-<section id="correction-de-lexercice-2" class="level2">
-<h2 class="anchored" data-anchor-id="correction-de-lexercice-2">Correction de l’exercice 2</h2>
-<ol type="1">
-<li>Loi de la variable aléatoire X</li>
-</ol>
-<p>Nous considérons l’espace probabilisé <span class="math inline">\((\Omega^{\mathbb{N}}, \mathcal{P}(\Omega^{\mathbb{N}}), \mathbb{P})\)</span> avec <span class="math inline">\(\Omega = \{1,2,3,4,5,6\}\)</span> muni de la tribu produit et de la probabilité uniforme <span class="math inline">\(\mathbb{P}\)</span>.</p>
-<p>L’univers <span class="math inline">\(\Omega^{\mathbb{N}}\)</span> correspond à l’ensemble des suites infinies de résultats de lancers de dé. Autrement dit on peut l’écrire comme l’ensemble des suites infinies : <span class="math display">\[
-\Omega^{\mathbb{N}} = \{(\omega_1, \omega_2, \ldots) \mid \omega_i \in \Omega = \{1,2,3,4,5,6\} \text{ pour tout } i \in \mathbb{N}\}.
-\]</span></p>
-<p>La variable aléatoire étudiée est</p>
-<p><span class="math display">\[
-X : \Omega^{\mathbb{N}} \longrightarrow \Omega' = \mathbb{N}^*
-\]</span></p>
-<p><span class="math display">\[
-(\omega_1, \omega_2, \ldots) \longmapsto
+<section id="lire-la-fonction-de-répartition" class="level4">
+<h4 class="anchored" data-anchor-id="lire-la-fonction-de-répartition">2. Lire la fonction de répartition</h4>
+<p>Pour un entier <span class="math inline">\(k\ge 1\)</span>, <span class="math inline">\(P(X\le k)\)</span> est le complément de <span class="math inline">\(k\)</span> échecs consécutifs. Entre deux entiers consécutifs, la probabilité cumulée reste constante. <span class="math display">\[
+F_X(x)=
 \begin{cases}
-1 &amp; \text{si } \omega_1 = \{6\},\\[4pt]
-2 &amp; \text{si } \omega_1 \neq \{6\} \text{ et } \omega_2 = \{6\},\\[4pt]
-&amp; \cdots\\[4pt]
-k &amp; \text{si } \omega_1, \ldots, \omega_{k-1} \neq \{6\} \text{ et } \omega_k = \{6\},\\[4pt]
-&amp; \cdots
-\end{cases}
-\]</span></p>
-<p>Pour tout <span class="math inline">\(k \in \mathbb{N}^*\)</span>, on a :</p>
-<p><span class="math display">\[
-\mathbb{P}(X = k) = \mathbb{P}(\omega_1, \ldots, \omega_{k-1} \neq \{6\} \text{ et } \omega_k = \{6\})
-\]</span></p>
-<p><span class="math display">\[
-= \prod_{i=1}^{k-1} \mathbb{P}(\omega_i \neq \{6\}) \times \mathbb{P}(\omega_k = \{6\})
-\]</span></p>
-<p><span class="math display">\[
-= (1 - p)^{k-1}p,
-\]</span></p>
-<p>avec <span class="math inline">\(p = \frac{1}{6}\)</span> la probabilité d’obtenir un “6” lors d’un lancer. Il s’agit d’une distribution géométrique de paramètre <span class="math inline">\(p\)</span>.</p>
-<ol start="2" type="1">
-<li>Fonction de répartition</li>
-</ol>
-<p>Soit <span class="math inline">\(k \geq 1\)</span>. Nous avons :</p>
-<p><span class="math display">\[
-\mathbb{P}(X \leq k) = \sum_{j=1}^{k} (1-p)^{j-1}p
-\]</span></p>
-<p><span class="math display">\[
-= p\sum_{j=0}^{k-1} (1-p)^{j} = p\frac{1-(1-p)^k}{1-(1-p)} = 1-(1-p)^k.
-\]</span></p>
-<p>A partir de la définition de la fonction de répartition, nous obtenons</p>
-<p><span class="math display">\[
-F_X(x) =
-\begin{cases}
-0 &amp; \text{si } x &lt; 1,\\[4pt]
-p &amp; \text{si } 1 \leq x &lt; 2,\\[4pt]
-&amp; \cdots,\\[4pt]
-1-(1-p)^k &amp; \text{si } k \leq x &lt; k+1,\\[4pt]
-&amp; \cdots.
+0,&amp;x&lt;1,\\
+1-(1-p)^{\lfloor x\rfloor},&amp;x\ge 1.
 \end{cases}
 \]</span></p>
 <p>Représentation graphique de la fonction de répartition :</p>
-<div id="686fdc2c" class="cell" data-execution_count="2">
+<div id="0226c6b3" class="cell" data-execution_count="3">
 <details class="code-fold">
-<summary>Show the code</summary>
+<summary>Voir le code</summary>
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -526,7 +477,7 @@ p &amp; \text{si } 1 \leq x &lt; 2,\\[4pt]
 <span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a>    plt.show()</span>
 <span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a><span class="co"># Exemple d'appel</span></span>
-<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a>plot_cdf_geometrique(p<span class="op">=</span><span class="fl">0.25</span>, k_max<span class="op">=</span><span class="dv">8</span>)</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a>plot_cdf_geometrique(p<span class="op">=</span><span class="dv">1</span><span class="op">/</span><span class="dv">6</span>, k_max<span class="op">=</span><span class="dv">8</span>)</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output cell-output-display">
 <div>
@@ -536,9 +487,9 @@ p &amp; \text{si } 1 \leq x &lt; 2,\\[4pt]
 </div>
 </div>
 </div>
-<ol start="3" type="1">
-<li>Fonction génératrice des moments</li>
-</ol>
+</section>
+<section id="construire-la-fonction-génératrice-des-moments" class="level4">
+<h4 class="anchored" data-anchor-id="construire-la-fonction-génératrice-des-moments">3. Construire la fonction génératrice des moments</h4>
 <p>En utilisant la formule de transfert en temps discret, nous avons : <span class="math display">\[
 M_X(t) = \int e^{tX} d\mathbb{P} = \sum_{x=1}^{\infty} e^{tx}\mathbb{P}_X(x)
 \]</span></p>
@@ -583,6 +534,11 @@ CV(X) = \sqrt{1-p}.
 <p><span class="math display">\[
 E(X) = 6, \quad V(X) = 30, \quad CV(X) = 0.91.
 \]</span></p>
+<div class="td-takeaway">
+<p><strong>À retenir.</strong> Pour un temps d’attente qui compte aussi le lancer réussi, le support commence à 1. La probabilité <span class="math inline">\(P(X&gt;k)=(5/6)^k\)</span> correspond à <span class="math inline">\(k\)</span> échecs consécutifs.</p>
+</div>
+</section>
+</section>
 </section>
 <section id="exercice-3" class="level2">
 <h2 class="anchored" data-anchor-id="exercice-3">Exercice 3</h2>
@@ -662,9 +618,11 @@ s_X^2 = \frac{1}{2n(n-1)} \sum_{i=1}^{n} \sum_{\substack{j=1\\j \neq i}}^{n} (X_
 <p><span class="math display">\[
 \frac{1}{2n(n-1)}\sum_{i=1}^{n}\sum_{\substack{j=1\\j\neq i}}^{n}(X_i - X_j)^2 = \frac{1}{n-1}\sum_{i=1}^{n}(X_i - \bar{X}_n)^2
 \]</span></p>
-</section>
-<section id="correction-de-lexercice-3" class="level2">
-<h2 class="anchored" data-anchor-id="correction-de-lexercice-3">Correction de l’exercice 3</h2>
+<section id="correction-de-lexercice-3" class="level3">
+<h3 class="anchored" data-anchor-id="correction-de-lexercice-3">Correction de l’exercice 3</h3>
+<div class="td-method">
+<p>La moyenne et la variance calculées sur un échantillon changent quand on recommence l’expérience. Il faut donc distinguer la cible, qui est un paramètre de la loi, de l’estimateur, qui est lui-même aléatoire. La simulation permet d’observer cette différence sur des temps d’attente géométriques.</p>
+</div>
 <ol type="1">
 <li>Calcul de <span class="math inline">\(E(\overline{X}_n)\)</span></li>
 </ol>
@@ -789,9 +747,9 @@ E(s_X^2) = \frac{1}{2} \cdot 2\sigma^2 = \sigma^2.
 <span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>       col = c("blue", "red"), </span>
 <span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a>       lty = c(1, 2), </span>
 <span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a>       lwd = 2)</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div id="8ddca5cd" class="cell" data-execution_count="3">
+<div id="e1181436" class="cell" data-execution_count="4">
 <details class="code-fold">
-<summary>Show the code</summary>
+<summary>Voir le code</summary>
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> random</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
@@ -931,9 +889,9 @@ Médiane: 4.0</code></pre>
 <span id="cb6-72"><a href="#cb6-72" aria-hidden="true" tabindex="-1"></a>simlist_vec &lt;- rgeom(n, p) + 1</span>
 <span id="cb6-73"><a href="#cb6-73" aria-hidden="true" tabindex="-1"></a>cat("Moyenne:", mean(simlist_vec), "\n")</span>
 <span id="cb6-74"><a href="#cb6-74" aria-hidden="true" tabindex="-1"></a>cat("Variance:", var(simlist_vec), "\n")</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div id="2183a541" class="cell" data-execution_count="4">
+<div id="2702f688" class="cell" data-execution_count="5">
 <details class="code-fold">
-<summary>Show the code</summary>
+<summary>Voir le code</summary>
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> scipy.stats <span class="im">as</span> st</span>
@@ -995,6 +953,10 @@ Médiane: 4.0</code></pre>
 </div>
 </div>
 </div>
+<div class="td-takeaway">
+<p><strong>À retenir.</strong> Le dénominateur <span class="math inline">\(n-1\)</span> corrige la perte d’un degré de liberté due à l’estimation de la moyenne. La moyenne empirique et la variance corrigée peuvent fluctuer d’un échantillon à l’autre tout en étant sans biais.</p>
+</div>
+</section>
 </section>
 <section id="exercice-4" class="level2">
 <h2 class="anchored" data-anchor-id="exercice-4">Exercice 4</h2>
@@ -1030,9 +992,11 @@ E(|Z|^r) \le \big(E(|Z|^s)\big)^{r/s}.
 \]</span></p></li>
 <li><p>En déduire que si une variable aléatoire <span class="math inline">\(Z\)</span> admet un moment d’ordre <span class="math inline">\(s &gt; 1\)</span>, alors elle admet un moment d’ordre <span class="math inline">\(r\)</span> pour tous les réels <span class="math inline">\(1 &lt; r &lt; s\)</span>.</p></li>
 </ol>
-</section>
-<section id="correction-de-lexercice-4" class="level2">
-<h2 class="anchored" data-anchor-id="correction-de-lexercice-4">Correction de l’exercice 4</h2>
+<section id="correction-de-lexercice-4" class="level3">
+<h3 class="anchored" data-anchor-id="correction-de-lexercice-4">Correction de l’exercice 4</h3>
+<div class="td-method">
+<p>On part d’une quantité qui ne peut être négative, l’espérance d’un carré. En la lisant comme un polynôme du second degré en <span class="math inline">\(a\)</span>, on obtient une contrainte sur les moments de <span class="math inline">\(X\)</span> et de <span class="math inline">\(Y\)</span>. Le choix des puissances conduit ensuite à la comparaison des moments.</p>
+</div>
 <ol type="1">
 <li>Calcul de <span class="math inline">\(E\big((|X| - a|Y|)^2\big)\)</span></li>
 </ol>
@@ -1081,8 +1045,12 @@ E(|Z|^r) \le \big( E(|Z|^s) \big)^{\frac{r}{s}}.
 <ol start="5" type="1">
 <li>Cela découle de l’inégalité précédente.</li>
 </ol>
+<div class="td-takeaway">
+<p><strong>À retenir.</strong> La positivité d’un carré moyen donne Cauchy–Schwarz. Plus généralement, la comparaison des moments se lit sur les quantités normalisées <span class="math inline">\(E(Z^r)^{1/r}\)</span>.</p>
+</div>
 
 
+</section>
 </section>
 </section>
 
@@ -1532,6 +1500,18 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
     </div>
   </div>
 </footer>
+<script>
+const tdInitialHash = window.location.hash;
+if (tdInitialHash) {
+  window.addEventListener("load", async () => {
+    // MathJax can change the heights above an exercise after the first jump.
+    await window.MathJax?.startup?.promise?.catch(() => undefined);
+    if (window.location.hash === tdInitialHash) {
+      document.querySelector("main :target")?.scrollIntoView({ behavior: "instant" });
+    }
+  }, { once: true });
+}
+</script>
 
 
 
