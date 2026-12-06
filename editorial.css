@@ -36,6 +36,8 @@
 #quarto-header .navbar-logo {
   width: 2rem;
   height: 2rem;
+  max-height: none;
+  padding: 0;
   object-fit: contain;
   border-radius: .2rem;
 }
@@ -453,8 +455,6 @@ body:has(.editorial-content) {
   #quarto-header .navbar-logo {
     width: 1.875rem;
     height: 1.875rem;
-    max-height: none;
-    padding: 0;
   }
 
   #quarto-header .navbar-toggler,
