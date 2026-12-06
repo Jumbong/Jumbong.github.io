@@ -19,7 +19,7 @@ website:
     #- 1A/VariablesAleaGen/varalegenerale.qmd # Chapitre 3
     - 1A/VariablesAleaContines/varaleacont.qmd # Chapitre 5
     - 1A/VecteursAleatoiresDiscrests/VectAleaDis.qmd # Chapitre 6
-  favicon: "favicon.png"
+  favicon: "favicon-64.png"
   back-to-top-navigation: true
   navbar:
     logo: "flavicon.jpeg"

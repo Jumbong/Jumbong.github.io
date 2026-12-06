@@ -23,7 +23,7 @@ Dans chacune des situations, identifier si $X$ suit une loi binomiale. Si oui, d
 
 - Marie lit un livre de 600 pages. Sur les pages paires, il y a 1% de chances d’avoir une faute d’orthographe. Sur les pages impaires, il y a 2% de chances d’avoir une faute d’orthographe. Soit $X$ le nombre total de fautes d’orthographe dans le livre.
 
-- John lit un livre de 600 pages. Sur chaque page, le nombre de fautes d’orthographe est distribué selon une loi de Bernouilli de paramètre $0.01$. Soit $X$ le nombre total de fautes d’orthographe dans le livre.
+- John lit un livre de 600 pages. Sur chaque page, le nombre de fautes d’orthographe est distribué selon une loi de Bernoulli de paramètre $0{,}01$. Soit $X$ le nombre total de fautes d’orthographe dans le livre.
 
 
 ### Correction Exercice 1
@@ -38,11 +38,11 @@ Avec 7 jours et $p=0{,}25$ chaque jour, il reste une hypothèse : l’indépenda
 
 #### 2. Jessica et les lancers francs
 
-Notons $N$ le nombre de lancers tentés. S’il est aléatoire, on ne dispose pas d’un nombre fixe d’essais pour définir une binomiale. En revanche, sachant $N=n$, on peut écrire $X\mid(N=n)\sim\mathcal B(n,0{,}60)$ si les lancers sont indépendants avec la même probabilité de réussite.
+Notons $N$ le nombre de lancers tentés. Si $N$ est aléatoire, la loi de $X$ dépend de celle de $N$. Sachant $N=n$, on peut écrire $X\mid(N=n)\sim\mathcal B(n,0{,}60)$ sous l’hypothèse que, conditionnellement à ce nombre de tentatives, les réussites sont indépendantes et de probabilité $0{,}60$ chacune.
 
 #### 3. Sam et les carambars
 
-Après avoir prélevé un carambar, il en reste 99 au lieu de 100. La probabilité du prochain succès dépend donc des prélèvements précédents. Pour 10 bonbons tirés sans remise parmi 300, dont 100 carambars, le nombre de carambars suit une loi hypergéométrique.
+Pour un tirage uniforme sans remise, après avoir prélevé un carambar, il en reste 99 parmi 299 bonbons. La probabilité du prochain succès dépend donc du premier tirage. Le nombre de carambars suit une loi hypergéométrique avec une population de taille $300$, dont $100$ carambars, et un échantillon de taille $10$.
 
 #### 4. Marie et les pages paires ou impaires
 
@@ -60,7 +60,9 @@ Chaque page apporte ici 0 ou 1 faute avec la même probabilité $p=0{,}01$. Si l
 
 Soit $X_1, \dots, X_n$ une suite de variables aléatoires indépendantes telles que, pour tout $k = 1, \dots, n$,
 
-$$\mathbb{P}(X = \pm 1) = \frac{1}{2}.$$
+$$
+\mathbb{P}(X_k=1)=\mathbb{P}(X_k=-1)=\frac12.
+$$
 
 Soit
 $$S = \sum_{i=1}^n X_i.$$
@@ -70,11 +72,14 @@ On parle de **marche aléatoire symétrique**, où le point de départ est $0$ a
 
 Nous supposons maintenant que
 
-$$\mathbb{P}(X = 1) = p \quad \text{et} \quad \mathbb{P}(X = -1) = 1 - p.$$
+$$
+\mathbb{P}(X_k=1)=p,\qquad
+\mathbb{P}(X_k=-1)=1-p,\qquad k=1,\ldots,n.
+$$
 
 Si $p > \dfrac{1}{2}$, on parle de **marche aléatoire à dérive positive**.
 
-2. Montrer qu’on peut réécrire $X = aY + b$, avec $Y \sim B(p)$, et $a$ et $b$ deux constantes à déterminer.  
+2. Montrer qu’on peut réécrire chaque pas sous la forme $X_k=aY_k+b$, où $Y_k$ suit une loi de Bernoulli de paramètre $p$ et où $a$ et $b$ sont deux constantes à déterminer.
 3. En déduire $E(S)$ et $V(S)$.
 
 
@@ -83,14 +88,6 @@ Si $p > \dfrac{1}{2}$, on parle de **marche aléatoire à dérive positive**.
 ::: {.td-method}
 Une marche à pas de longueur 1 dessine une trajectoire, mais sa position finale dépend seulement du nombre de pas vers la droite. Écrire chaque pas à partir d’une indicatrice de déplacement à droite ramène l’exercice aux moments d’une Bernoulli.
 :::
-
-On considère une suite de variables aléatoires indépendantes $X_1, \dots, X_n$ telles que
-$$\mathbb{P}(X = \pm 1) = \frac{1}{2}.$$
-
-On pose :
-$$S = \sum_{i=1}^n X_i.$$
-
----
 
 #### 1) Calculer $E(S)$ et $V(S)$ dans le cas symétrique
 
@@ -109,38 +106,15 @@ $$\operatorname{Var}(S) = \sum_{i=1}^n \operatorname{Var}(X_i) = n.$$
 
 ---
 
-Nous supposons maintenant que
-$$\mathbb{P}(X = 1) = p \quad \text{et} \quad \mathbb{P}(X = -1) = 1 - p,$$
-avec $p > \frac{1}{2}$ (marche aléatoire à dérive positive).
+#### 2) Réécrire chaque pas à partir d’une Bernoulli {#montrer-que-lon-peut-réécrire-x-ay-b-avec-y-sim-bp}
 
----
-
-#### 2) Montrer que l’on peut réécrire $X = aY + b$, avec $Y \sim B(p)$
-
-Il faut jouer ici avec le support des variables aléatoires. L'idée est de partir d'une variable de Bernoulli $Y$ qui prend les valeurs $0$ et $1$, et de la transformer linéairement pour obtenir une variable $X$ qui prend les valeurs $-1$ et $1$. Comme $P(X = 1) = p$ et $P(X = -1) = 1 - p$, on peut définir $Y$ comme une variable de Bernoulli telle que $P(Y = 1) = p$ et $P(Y = 0) = 1 - p$.
-
-On cherche $a$ et $b$ tels que :
-- si $Y = 1$, alors $X = 1$,
-- si $Y = 0$, alors $X = -1$.
-
-On résout :
-$$
-\begin{cases}
-a \cdot 1 + b = 1,\\
-a \cdot 0 + b = -1.
-\end{cases}
-$$
-
-D'où $b = -1$ et $a = 2$.
-
-Ainsi :
-$$X = 2Y - 1 \quad \text{avec} \quad Y \sim \text{Bernoulli}(p).$$
+Posons $Y_i=\mathbf{1}_{\{X_i=1\}}$. Alors $Y_i$ vaut 1 avec probabilité $p$ et 0 avec probabilité $1-p$. Comme chaque $Y_i$ est une fonction de $X_i$ seul, les $Y_i$ sont indépendantes. Le cas $Y_i=0$ donne $b=-1$, et le cas $Y_i=1$ donne $a+b=1$. On obtient donc $X_i=2Y_i-1$.
 
 ---
 
 #### 3) En déduire $E(S)$ et $V(S)$ dans le cas général
 
-Comme $S = \sum_{i=1}^n X_i$ et $X_i = 2Y_i - 1$ avec $Y_i \sim B(p)$ indépendantes :
+On utilise $S=\sum_{i=1}^n X_i$ et $X_i=2Y_i-1$, où les $Y_i$ sont des variables de Bernoulli indépendantes de paramètre $p$.
 
 Par linéarité de l’espérance :
 
@@ -181,7 +155,7 @@ $$
 
 ## Exercice 3
 
-Identifier les lois des variables aléatoires suivantes, en se basant sur leur fonction génératrice des moments :
+Identifier les lois des variables aléatoires suivantes à partir de leur fonction génératrice des moments, donnée au voisinage de $0$.
 
 1. $M_X(t) = 0.8 e^t + 0.2$
 
@@ -230,16 +204,16 @@ $$
 \sum_{k=0}^{\infty} r^k = \frac{1}{1-r}.
 $$
 
-Donc
+Pour $0<p<1$ et $t<-\log(1-p)$, on obtient
 $$
 M_Y(t) = \frac{p e^t}{1 - (1-p) e^t}.
 $$
 
 3. **Loi binomiale $\mathcal{B}(n,p)$**
 
-Soit $Z \sim \mathcal{B}(n,p)$. On peut écrire
+Soit $Z\sim\mathcal{B}(n,p)$. La variable $Z$ a la même loi que la somme
 $$
-Z = X_1 + \cdots + X_n,
+X_1 + \cdots + X_n,
 $$
 où les $X_i$ sont indépendantes et suivent toutes une Bernoulli$(p)$.
 
@@ -248,7 +222,7 @@ $$
 M_{X_i}(t) = (1-p) + p e^t.
 $$
 
-Par indépendance,
+L’égalité en loi permet de calculer $M_Z$ à partir de cette somme. Par indépendance,
 $$
 M_Z(t) = \mathbb{E}(e^{tZ})
 = \mathbb{E}\big(e^{t(X_1 + \cdots + X_n)}\big)
@@ -259,6 +233,8 @@ $$
 ---
 
 #### Identification des lois
+
+L’égalité de deux fonctions génératrices sur un voisinage de $0$ implique l’égalité des lois correspondantes.
 
 1. On a
 $$
@@ -331,12 +307,12 @@ $$
 et $Y$ est indépendante de $X$ et de même loi.
 
 
-|       | Y = 1 | Y = 2 | Y = 3 | Y = 4 |
-| ----- | ----- | ----- | ----- | ----- |
-| X = 1 | 2     | 3     | 4     | 5     |
-| X = 2 | 3     | 4     | 5     | 6     |
-| X = 3 | 4     | 5     | 6     | 7     |
-| X = 4 | 5     | 6     | 7     | 8     |
+|         | $Y=1$ | $Y=2$ | $Y=3$ | $Y=4$ |
+| ------- | ----- | ----- | ----- | ----- |
+| $X=1$   | 2     | 3     | 4     | 5     |
+| $X=2$   | 3     | 4     | 5     | 6     |
+| $X=3$   | 4     | 5     | 6     | 7     |
+| $X=4$   | 5     | 6     | 7     | 8     |
 
 
 La variable $S = X + Y$ prend des valeurs entières de $2$ à $8$.
@@ -352,14 +328,14 @@ $$
 $$
 
 $$
-= \sum_{l=1}^{4} \mathbb{P}(Y = k - l \mid Y = l)\,\mathbb{P}(Y = l)
+= \sum_{l=1}^{4} \mathbb{P}(X = k - l \mid Y = l)\,\mathbb{P}(Y = l)
 $$
 
 $$
 = \sum_{l=1}^{4} \mathbb{P}(X = k - l)\,\mathbb{P}(Y = l) \quad \text{car $X$ et $Y$ sont indépendantes.}
 $$
 
-où la somme porte sur les $k$ tels que $1 \le k \le 4$ et $1 \le k- l \le 4$.
+Pour tout $k\in\{2,\ldots,8\}$, seuls les indices $l$ tels que $1\le l\le4$ et $1\le k-l\le4$ contribuent à la somme.
 
 On note
 $$
@@ -372,13 +348,14 @@ On calcule alors, cas par cas :
   $$(X,Y) = (1,1) \quad\Rightarrow\quad \mathbb{P}(S=2) = p_1 p_1 = 0.1\times 0.1 = 0.01.$$
 
 - Pour $k = 3$  
-  $$(X,Y) = (1,2),(2,1)$$
+  $$(X,Y)\in\{(1,2),(2,1)\}$$
   $$
   \mathbb{P}(S=3) = p_1 p_2 + p_2 p_1 = 0.1\times 0.2 + 0.2\times 0.1 = 0.04.
   $$
 
-- Pour $s = 4$  
-  $$(X,Y) = (1,3),(2,2),(3,1)$$
+- Pour $k = 4$
+
+  $$(X,Y)\in\{(1,3),(2,2),(3,1)\}$$
   $$
   \mathbb{P}(S=4) = p_1 p_3 + p_2 p_2 + p_3 p_1
   = 0.1\times 0.3 + 0.2\times 0.2 + 0.3\times 0.1
@@ -386,14 +363,14 @@ On calcule alors, cas par cas :
   $$
 
 - Pour $k = 5$  
-  $$(X,Y) = (1,4),(2,3),(3,2),(4,1)$$
+  $$(X,Y)\in\{(1,4),(2,3),(3,2),(4,1)\}$$
   $$
   \mathbb{P}(S=5) = p_1 p_4 + p_2 p_3 + p_3 p_2 + p_4 p_1
   = 0.04 + 0.06 + 0.06 + 0.04 = 0.20.
   $$
 
 - Pour $k = 6$  
-  $$(X,Y) = (2,4),(3,3),(4,2)$$
+  $$(X,Y)\in\{(2,4),(3,3),(4,2)\}$$
   $$
   \mathbb{P}(S=6) = p_2 p_4 + p_3 p_3 + p_4 p_2
   = 0.2\times 0.4 + 0.3\times 0.3 + 0.4\times 0.2
@@ -401,7 +378,7 @@ On calcule alors, cas par cas :
   $$
 
 - Pour $k = 7$  
-  $$(X,Y) = (3,4),(4,3)$$
+  $$(X,Y)\in\{(3,4),(4,3)\}$$
   $$
   \mathbb{P}(S=7) = p_3 p_4 + p_4 p_3
   = 0.3\times 0.4 + 0.4\times 0.3
@@ -430,7 +407,8 @@ $$
 
 Un statisticien a modélisé le nombre de mots d’une recherche sur internet en utilisant une loi de Poisson. Supposons que la longueur moyenne est de 3 mots, et soit $X$ le nombre de mots d’une recherche. Comme une recherche ne peut pas être vide, nous utilisons une modélisation par une loi de probabilité restreinte définie par
 
-$$\mathbb{P}(X = k) = \mathbb{P}(Y = k \mid Y \neq 0) \quad \text{où } Y \sim \text{Pois}(\lambda).$$
+$$\mathbb{P}(X = k) = \mathbb{P}(Y = k \mid Y \neq 0),\qquad k\ge1,$$
+où $Y\sim\operatorname{Pois}(\lambda)$ avec $\lambda>0$.
 
 1) Trouver la loi de $X$.  
 2) Donner la valeur de $\lambda$ correspondant à une longueur moyenne de 3 mots.  
@@ -484,7 +462,7 @@ L’égalité à $3$ impose donc $2<\lambda<3$. On prend $I=[2,3]$. Le point fix
 
 **Vérification des hypothèses sur $I$.**
 
-- $g$ est croissante, $g(2)=3(1-e^{-2})\approx 2{,}594$ et $g(3)=3(1-e^{-3})\approx 2{,}851$. Ainsi, $g([2,3])\subset[2,3]$.
+- La fonction $g$ est croissante. De plus, $g(2)>2$ puisque $e^2>3$, et $g(3)<3$ puisque $e^{-3}>0$. Ainsi, $g([2,3])\subset[2,3]$.
 - Pour tout $t\in I$, $0<g'(t)=3e^{-t}\le 3e^{-2}<1$. D’après le théorème des accroissements finis, $g$ est contractante sur $I$ avec $q=3e^{-2}$.
 
 Le théorème assure ainsi l’existence et l’unicité du paramètre recherché. Pour le calculer, on part de $\lambda_0=3$ et on répète $\lambda_{n+1}=3(1-e^{-\lambda_n})$.
@@ -537,7 +515,7 @@ $$
 On connaît la probabilité d’un couple $(x,y)$, mais on veut d’abord la probabilité du seul $x$. En additionnant sur les $y$ possibles, on fait apparaître un coefficient binomial qui simplifie la somme et aide à reconnaître les deux lois.
 :::
 
-Avant de résoudre l’exercice, rappelons les formules de pascal :
+On utilise le coefficient binomial et la formule du binôme de Newton.
 
 $$
 \binom{x}{y} = \frac{x!}{y! (x-y)!},
@@ -565,7 +543,7 @@ $$
 $$
 
 - $\Omega$ est l’événement certain.
-- Les événements {Y=0}, \ldots, {Y=x} sont disjoints et forment une partition des valeurs possibles de Y quand X=x.
+- Les événements $\{Y=0\},\ldots,\{Y=x\}$ sont disjoints. Leur union contient l’événement $\{X=x\}$ à un ensemble de probabilité nulle près, puisque la masse jointe s’annule en dehors du support indiqué.
 - La formule générale de probabilité totale dit :
   $$
   \mathbb{P}(A) = \sum_i \mathbb{P}(A \cap B_i)
@@ -587,8 +565,7 @@ $$
 = \frac{1}{e^{2}} \sum_{y=0}^{x} \frac{1}{y! \, (x - y)!}.
 $$
 
-On utilise la formule de pascal pour réécrire la somme :
-On utilise l’identité :
+Pour réécrire la somme, on utilise
 $$
 \binom{x}{y} = \frac{x!}{y! (x-y)!}.
 $$
@@ -608,10 +585,9 @@ Or :
 $$
 \sum_{y=0}^{x} \binom{x}{y} = 2^x,
 $$
-car c’est le développement de \((1+1)^x\).
+car c’est le développement de $(1+1)^x$.
 
-On obtient donc :
-On obtient :
+Il vient
 $$
 \mathbb{P}(X = x)
 = \frac{1}{e^{2}} \cdot \frac{2^x}{x!}
@@ -645,8 +621,7 @@ $$
 = \binom{x}{y} \left(\frac{1}{2}\right)^{y} \left(\frac{1}{2}\right)^{x - y}.
 $$
 
-Nous reconnaissons la densité d’une loi binomiale de paramètres $m = x$ et  
-$p = \frac{1}{2}$.
+On reconnaît la fonction de masse d’une loi binomiale de paramètres $x$ et $1/2$.
 
 Donc :
 $$
@@ -659,7 +634,7 @@ $$
 
 ## Exercice 7
 
-Soient $X_1, \ldots, X_n$ une suite de variables aléatoires i.i.d. suivant une loi $\mathcal{L}$.
+Soient $X_1,\ldots,X_n$ des variables aléatoires indépendantes et de même loi $\mathcal{L}$, et soit $X$ une variable de loi $\mathcal{L}$.
 Nous supposons que les paramètres de la loi $\mathcal{L}$ sont entièrement caractérisés
 par les moments $\mu_1 \equiv \mathbb{E}(X), \ldots, \mu_k \equiv \mathbb{E}(X^k)$.
 La *méthode des moments* consiste à estimer les paramètres de la loi $\mathcal{L}$
@@ -675,8 +650,7 @@ de paramètre $p$.
 1) Exprimer $p$ en fonction du premier moment de $X$.  
 2) En déduire une estimation de $p$ basée sur l’échantillon.
 
-Nous supposons que les variables aléatoires $X_1, \ldots, X_n$ suivent une loi binomiale
-de paramètres $m$ et $p$.
+Nous supposons maintenant que les variables aléatoires $X_1,\ldots,X_n$ suivent une loi binomiale de paramètres $m\ge1$ et $0<p\le1$.
 
 3) Exprimer $m$ et $p$ en fonction des deux premiers moments de $X$.  
 4) En déduire une estimation de $m$ et de $p$ basée sur l’échantillon.
@@ -692,7 +666,7 @@ $$
 p = \mathbb{E}(X) = \mu_1.
 $$
 
-2) Le paramètre \(p\) est donc estimé par
+2) Le paramètre $p$ est donc estimé par
 $$
 \hat{p} = \hat{\mu}_1 = \frac{1}{n} \sum_{i=1}^n X_i.
 $$
@@ -701,14 +675,14 @@ Notons que dans ce cas précis, il s’agit d’un estimateur sans biais.
 
 ---
 
-3) Nous avons, pour une loi binomiale \(\mathcal{B}(m,p)\) :
+3) Nous avons, pour une loi binomiale $\mathcal{B}(m,p)$ :
 $$
 \mathbb{E}(X) = mp
 \qquad\text{et}\qquad
 \operatorname{Var}(X) = \mathbb{E}(X^2) - \{\mathbb{E}(X)\}^2 = mp(1 - p).
 $$
 
-Nous en déduisons que
+Comme $\mu_1=mp>0$, on peut diviser la variance par $\mu_1$ et obtenir
 $$
 1 - p = \frac{\mu_2}{\mu_1} - \mu_1,
 $$
@@ -736,7 +710,7 @@ $$
 \frac{\hat{\mu}_1}{1 - \frac{\hat{\mu}_2}{\hat{\mu}_1} + \hat{\mu}_1}.
 $$
 
-À noter que ces estimateurs n’ont pas de raison particulière d’être sans biais.
+Le calcul de $\hat p$ suppose $\hat{\mu}_1>0$, et celui de $\hat m$ suppose aussi $\hat p\ne0$. Si toutes les observations sont nulles, les moments empiriques ne permettent pas de déterminer $m$. Les valeurs obtenues ne définissent une loi binomiale que si $0<\hat p\le1$ et si $\hat m$ est un entier positif. La résolution des équations empiriques ne garantit pas ces conditions.
 
 ::: {.td-takeaway}
 **À retenir.** Les équations des moments identifient les paramètres au niveau théorique. Leur version empirique donne des estimateurs, avec des conditions à vérifier lorsque les moments observés sont dégénérés.
@@ -744,7 +718,7 @@ $$
 
 ## Exercice 8
 
-Soit $X \sim \text{Pois}(\lambda)$.
+Soit $X\sim\operatorname{Pois}(\lambda)$, où $\lambda\ge0$.
 
 1) Donner la fonction génératrice des moments de $X$ et sa fonction caractéristique.  
 
@@ -757,59 +731,12 @@ Soit $X \sim \text{Pois}(\lambda)$.
 ### Correction — Exercice 8
 
 ::: {.td-method}
-Les séries de la loi de Poisson contiennent déjà les informations demandées. On peut les dériver pour obtenir un moment, garder un terme sur deux pour isoler les valeurs impaires ou utiliser la série exponentielle pour simplifier un calcul.
+La série exponentielle donne les deux fonctions génératrices et permet d’isoler les valeurs impaires. Pour calculer $\mathbb{E}(X!)$, le facteur $k!$ disparaît et il reste une série géométrique.
 :::
 
-Avant de commencer, rappelons que :
+#### 1. Fonction génératrice et fonction caractéristique
 
-{X impair} qui s'écrit en latex $X \text{ impair}$ est l'ensemble des issues où la variable aléatoire $X$ prend des valeurs impaires. Cet ensemble peut être représenté comme l'union des événements disjoints {X = 1}, {X = 3}, {X = 5}, etc.
-
-On peut donc écrire :
-
-L’événement $X$ est impair s’écrit :
-
-$$
-\{X \text{ impair}\}
-= \{\omega \in \Omega : X(\omega) \text{ est impair}\}
-$$
-
-Par définition d’un entier impair :
-
-$$  
-\{X \text{ impair}\}
-= \{\omega : X(\omega) = 1\}
-  \cup \{\omega : X(\omega) = 3\}
-  \cup \{\omega : X(\omega) = 5\}
-  \cup \cdots
-$$
-
-C’est-à-dire :
-
-$$
-\{X \text{ impair}\}
-= \{\omega \in \Omega : \exists\, k \in \mathbb{N}, \; X(\omega) = 2k + 1\}.
-$$
-
-En notation abrégée :
-
-$$
-\{X \text{ impair}\}
-= \{X = 1\} \cup \{X = 3\} \cup \{X = 5\} \cup \cdots
-$$
-
-et de manière compacte :
-
-$$
-\boxed{
-\{X \text{ impair}\}
-= \bigcup_{k=0}^{\infty} \{X = 2k + 1\}.
-}
-$$
-
-
-1) Fonction génératrice des moments et fonction caractéristique
-
-$\textbf{1)}$ Soit $t > 0$. Nous avons
+Pour tout $t\in\mathbb{R}$, la série exponentielle donne
 
 $$
 M_X(t)
@@ -846,7 +773,7 @@ $$
 = \exp\{\lambda(\exp(it) - 1)\}.
 $$
 
-2) Calcul de $\mathbb{E}(X^3)$
+#### 2. Dériver pour obtenir le troisième moment
 
 Nous utilisons la fonction génératrice des moments, qui est ici indéfiniment dérivable.
 
@@ -885,7 +812,7 @@ Nous pouvons maintenant obtenir le troisième moment.
 
 #### Calcul de  $\mathbb{E}(X^3)$
 
-Par définition :
+Les dérivées de la fonction génératrice en $0$ donnent les moments, car cette fonction est finie au voisinage de $0$.
 $$
 \mathbb{E}(X^3) = M_X^{(3)}(0).
 $$
@@ -901,9 +828,9 @@ $$
 \boxed{\mathbb{E}(X^3)=\lambda^3 + 3\lambda^2 + \lambda.}
 $$
 
-3) Calcul de la probabilité que $X$ soit impair
+#### 3. Isoler les termes de rang impair
 
-Nous avons
+L’événement « $X$ est impair » est la réunion disjointe des événements $\{X=2k+1\}$ pour $k\ge0$. Par conséquent,
 
 $$
 \mathbb{P}(X \text{ impair})
@@ -944,18 +871,19 @@ $$
 = \frac{1 - e^{-2\lambda}}{2}.
 $$
 
-4) Nous avons
+#### 4. Calculer l’espérance de la factorielle
 
+En simplifiant le facteur $k!$, on obtient
 $$
-E(X!) = \sum_{k=0}^{+\infty} e^{-\lambda} \frac{\lambda^k}{k!} \times k!
+\mathbb{E}(X!) = \sum_{k=0}^{+\infty} e^{-\lambda} \frac{\lambda^k}{k!} \times k!
 $$
 
 $$
 = e^{-\lambda} \sum_{k=0}^{+\infty} \lambda^k
 = 
 \begin{cases}
-\dfrac{e^{-\lambda}}{1 - \lambda}, & \text{si } |\lambda| < 1, \\[6pt]
-+\infty, & \text{si } |\lambda| \ge 1.
+\dfrac{e^{-\lambda}}{1 - \lambda}, & \text{si } 0\le\lambda<1, \\[6pt]
++\infty, & \text{si } \lambda\ge1.
 \end{cases}
 $$
 
@@ -965,93 +893,36 @@ $$
 
 ## Exercice 9
 
-Soient \(X_1, \ldots, X_n\) une suite de variables aléatoires i.i.d. suivant une loi de Bernoulli de paramètre \(p\).  
-Trouver la loi de \(X_1\) sachant que \(X_1 + \cdots + X_n = k\).
+Soient $X_1,\ldots,X_n$ des variables aléatoires indépendantes et de même loi de Bernoulli de paramètre $p$, avec $n\ge1$. On note $S_n=X_1+\cdots+X_n$.
 
----
+Pour $k\in\{0,\ldots,n\}$ tel que $\mathbb{P}(S_n=k)>0$, déterminer la loi de $X_1$ sachant que $S_n=k$.
 
 ### Correction Exercice 9
 
 ::: {.td-method}
-On sait qu’il y a exactement $k$ succès parmi $n$ positions. Comme les essais sont identiquement distribués, aucune position n’est privilégiée. Le calcul conditionnel permet de retrouver cette intuition.
+Une fois le total des succès fixé, leur emplacement reste aléatoire. Comme les essais sont indépendants et de même loi, permuter leurs positions ne change pas la probabilité d’une configuration.
 :::
 
-Soit \(x \in \{0,1\}\). Nous avons, en utilisant la formule de Bayes :
+Si $k=0$, alors $X_1=0$ avec probabilité 1. Si $k=n$, alors $X_1=1$ avec probabilité 1. Dans les deux cas, on retrouve une loi de Bernoulli de paramètre $k/n$.
 
+Supposons maintenant $1\le k\le n-1$. L’hypothèse $\mathbb{P}(S_n=k)>0$ assure que $0<p<1$. Comme $X_1$ est indépendante de $X_2+\cdots+X_n$, on peut écrire
 $$
-\mathbb{P}(X_1 = x \mid X_1 + \cdots + X_n = k)
-= \frac{\mathbb{P}(X_1 + \cdots + X_n = k \mid X_1 = x)\mathbb{P}(X_1 = x)}
-{\mathbb{P}(X_1 + \cdots + X_n = k)}.
-$$
-
-Or :
-
-$$
-\mathbb{P}(X_1 + \cdots + X_n = k) = \binom{n}{k} p^k (1-p)^{\,n-k},
-$$
-
-puisque \(X_1 + \cdots + X_n \sim \mathcal{B}(n,p)\).
-
----
-
-Ensuite :
-
-$$
-X_2 + \cdots + X_n \sim \mathcal{B}(n-1,p),
+\begin{aligned}
+\mathbb{P}(X_1=1\mid S_n=k)
+&=\frac{p\,\mathbb{P}(X_2+\cdots+X_n=k-1)}
+        {\mathbb{P}(S_n=k)}\\
+&=\frac{\binom{n-1}{k-1}\,p^k(1-p)^{n-k}}
+        {\binom{n}{k}\,p^k(1-p)^{n-k}}\\
+&=\frac{\binom{n-1}{k-1}}{\binom{n}{k}}
+=\frac{k}{n}.
+\end{aligned}
 $$
 
-donc
-
+Ainsi, $\mathbb{P}(X_1=0\mid S_n=k)=1-k/n$. Pour chaque valeur de $k$ pour laquelle le conditionnement est défini, on obtient
 $$
-\mathbb{P}(X_2 + \cdots + X_n = k - x)
-= \binom{n-1}{k-x} p^{\,k-x} (1-p)^{\,n-1-k+x}.
-$$
-
-De plus :
-
-$$
-\mathbb{P}(X_1 = x) = p^x (1-p)^{\,1-x}.
-$$
-
----
-
-Nous obtenons finalement :
-
-$$
-\mathbb{P}(X_1 = x \mid X_1 + \cdots + X_n = k)
-= \frac{\binom{n-1}{k-x} p^{\,k-x}(1-p)^{\,n-1-k+x} \, p^x (1-p)^{\,1-x}}
-{\binom{n}{k} p^k (1-p)^{\,n-k}}.
-$$
-
-En simplifiant, on trouve :
-
-$$
-\mathbb{P}(X_1 = x \mid X_1 + \cdots + X_n = k)
-= \frac{\binom{n-1}{k-x}}{\binom{n}{k}}.
-$$
-
-On calcule les deux cas :
-- Si $x = 0$ :
-  $$
-  \mathbb{P}(X_1 = 0 \mid X_1 + \cdots + X_n = k)
-  = \frac{\binom{n-1}{k}}{\binom{n}{k}}
-  = \frac{(n-1)! \, k! \, (n-k)!}{(n-k)! \, (n)! \, k!}
-  = \frac{n-k}{n}.
-  $$
-- Si $x = 1$ :
-  $$
-  \mathbb{P}(X_1 = 1 \mid X_1 + \cdots + X_n = k)
-  = \frac{\binom{n-1}{k-1}}{\binom{n}{k}}
-  = \frac{(n-1)! \, (k-1)! \, (n-k)!}{(n-k)! \, (n)! \, k!}
-  = \frac{k}{n}.
-  $$
-
-Donc 
-
-$$
-\boxed{X_1 \mid (X_1 + \cdots + X_n = k) \sim \mathcal{B}\left(1, \frac{k}{n}\right)}.
+\boxed{X_1\mid(S_n=k)\sim\mathrm{Bernoulli}\!\left(\frac{k}{n}\right)}.
 $$
 
 ::: {.td-takeaway}
-**À retenir.** Sachant que la somme vaut $k$, la loi de $X_1$ est Bernoulli de paramètre $k/n$. Le paramètre $p$ s’élimine dès que l’on conditionne sur le total des succès.
+**À retenir.** Connaître le total $k$ rend les $n$ positions équivalentes. La probabilité qu’une position donnée contienne un succès vaut $k/n$.
 :::

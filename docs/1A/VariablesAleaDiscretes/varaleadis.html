@@ -64,7 +64,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
-<link href="../../favicon.png" rel="icon" type="image/png">
+<link href="../../favicon-64.png" rel="icon" type="image/png">
 <script src="../../site_libs/quarto-html/quarto.js"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
@@ -231,7 +231,7 @@ window.Quarto = {
 <li><p>Jessica joue au basketball, et elle a 60% de chances de réussir un lancer franc. Soit <span class="math inline">\(X\)</span> le nombre de lancers francs réussis pendant le dernier match.</p></li>
 <li><p>Une boîte contient 300 bonbons, dont 100 carambars et 200 chocolats. Sam prend un échantillon de 10 bonbons dans la boîte. Soit <span class="math inline">\(X\)</span> le nombre de carambars dans son échantillon.</p></li>
 <li><p>Marie lit un livre de 600 pages. Sur les pages paires, il y a 1% de chances d’avoir une faute d’orthographe. Sur les pages impaires, il y a 2% de chances d’avoir une faute d’orthographe. Soit <span class="math inline">\(X\)</span> le nombre total de fautes d’orthographe dans le livre.</p></li>
-<li><p>John lit un livre de 600 pages. Sur chaque page, le nombre de fautes d’orthographe est distribué selon une loi de Bernouilli de paramètre <span class="math inline">\(0.01\)</span>. Soit <span class="math inline">\(X\)</span> le nombre total de fautes d’orthographe dans le livre.</p></li>
+<li><p>John lit un livre de 600 pages. Sur chaque page, le nombre de fautes d’orthographe est distribué selon une loi de Bernoulli de paramètre <span class="math inline">\(0{,}01\)</span>. Soit <span class="math inline">\(X\)</span> le nombre total de fautes d’orthographe dans le livre.</p></li>
 </ul>
 <section id="correction-exercice-1" class="level3">
 <h3 class="anchored" data-anchor-id="correction-exercice-1">Correction Exercice 1</h3>
@@ -244,11 +244,11 @@ window.Quarto = {
 </section>
 <section id="jessica-et-les-lancers-francs" class="level4">
 <h4 class="anchored" data-anchor-id="jessica-et-les-lancers-francs">2. Jessica et les lancers francs</h4>
-<p>Notons <span class="math inline">\(N\)</span> le nombre de lancers tentés. S’il est aléatoire, on ne dispose pas d’un nombre fixe d’essais pour définir une binomiale. En revanche, sachant <span class="math inline">\(N=n\)</span>, on peut écrire <span class="math inline">\(X\mid(N=n)\sim\mathcal B(n,0{,}60)\)</span> si les lancers sont indépendants avec la même probabilité de réussite.</p>
+<p>Notons <span class="math inline">\(N\)</span> le nombre de lancers tentés. Si <span class="math inline">\(N\)</span> est aléatoire, la loi de <span class="math inline">\(X\)</span> dépend de celle de <span class="math inline">\(N\)</span>. Sachant <span class="math inline">\(N=n\)</span>, on peut écrire <span class="math inline">\(X\mid(N=n)\sim\mathcal B(n,0{,}60)\)</span> sous l’hypothèse que, conditionnellement à ce nombre de tentatives, les réussites sont indépendantes et de probabilité <span class="math inline">\(0{,}60\)</span> chacune.</p>
 </section>
 <section id="sam-et-les-carambars" class="level4">
 <h4 class="anchored" data-anchor-id="sam-et-les-carambars">3. Sam et les carambars</h4>
-<p>Après avoir prélevé un carambar, il en reste 99 au lieu de 100. La probabilité du prochain succès dépend donc des prélèvements précédents. Pour 10 bonbons tirés sans remise parmi 300, dont 100 carambars, le nombre de carambars suit une loi hypergéométrique.</p>
+<p>Pour un tirage uniforme sans remise, après avoir prélevé un carambar, il en reste 99 parmi 299 bonbons. La probabilité du prochain succès dépend donc du premier tirage. Le nombre de carambars suit une loi hypergéométrique avec une population de taille <span class="math inline">\(300\)</span>, dont <span class="math inline">\(100\)</span> carambars, et un échantillon de taille <span class="math inline">\(10\)</span>.</p>
 </section>
 <section id="marie-et-les-pages-paires-ou-impaires" class="level4">
 <h4 class="anchored" data-anchor-id="marie-et-les-pages-paires-ou-impaires">4. Marie et les pages paires ou impaires</h4>
@@ -266,17 +266,21 @@ window.Quarto = {
 <section id="exercice-2" class="level2">
 <h2 class="anchored" data-anchor-id="exercice-2">Exercice 2</h2>
 <p>Soit <span class="math inline">\(X_1, \dots, X_n\)</span> une suite de variables aléatoires indépendantes telles que, pour tout <span class="math inline">\(k = 1, \dots, n\)</span>,</p>
-<p><span class="math display">\[\mathbb{P}(X = \pm 1) = \frac{1}{2}.\]</span></p>
+<p><span class="math display">\[
+\mathbb{P}(X_k=1)=\mathbb{P}(X_k=-1)=\frac12.
+\]</span></p>
 <p>Soit <span class="math display">\[S = \sum_{i=1}^n X_i.\]</span> On parle de <strong>marche aléatoire symétrique</strong>, où le point de départ est <span class="math inline">\(0\)</span> avec un déplacement aléatoire à gauche ou à droite à chaque temps.</p>
 <ol type="1">
 <li>Calculer <span class="math inline">\(E(S)\)</span> et <span class="math inline">\(V(S)\)</span>.</li>
 </ol>
 <p>Nous supposons maintenant que</p>
-<p><span class="math display">\[\mathbb{P}(X = 1) = p \quad \text{et} \quad \mathbb{P}(X = -1) = 1 - p.\]</span></p>
+<p><span class="math display">\[
+\mathbb{P}(X_k=1)=p,\qquad
+\mathbb{P}(X_k=-1)=1-p,\qquad k=1,\ldots,n.
+\]</span></p>
 <p>Si <span class="math inline">\(p &gt; \dfrac{1}{2}\)</span>, on parle de <strong>marche aléatoire à dérive positive</strong>.</p>
 <ol start="2" type="1">
-<li>Montrer qu’on peut réécrire <span class="math inline">\(X = aY + b\)</span>, avec <span class="math inline">\(Y \sim B(p)\)</span>, et <span class="math inline">\(a\)</span> et <span class="math inline">\(b\)</span> deux constantes à déterminer.<br>
-</li>
+<li>Montrer qu’on peut réécrire chaque pas sous la forme <span class="math inline">\(X_k=aY_k+b\)</span>, où <span class="math inline">\(Y_k\)</span> suit une loi de Bernoulli de paramètre <span class="math inline">\(p\)</span> et où <span class="math inline">\(a\)</span> et <span class="math inline">\(b\)</span> sont deux constantes à déterminer.</li>
 <li>En déduire <span class="math inline">\(E(S)\)</span> et <span class="math inline">\(V(S)\)</span>.</li>
 </ol>
 <section id="correction-exercice-2" class="level3">
@@ -284,9 +288,6 @@ window.Quarto = {
 <div class="td-method">
 <p>Une marche à pas de longueur 1 dessine une trajectoire, mais sa position finale dépend seulement du nombre de pas vers la droite. Écrire chaque pas à partir d’une indicatrice de déplacement à droite ramène l’exercice aux moments d’une Bernoulli.</p>
 </div>
-<p>On considère une suite de variables aléatoires indépendantes <span class="math inline">\(X_1, \dots, X_n\)</span> telles que <span class="math display">\[\mathbb{P}(X = \pm 1) = \frac{1}{2}.\]</span></p>
-<p>On pose : <span class="math display">\[S = \sum_{i=1}^n X_i.\]</span></p>
-<hr>
 <section id="calculer-es-et-vs-dans-le-cas-symétrique" class="level4">
 <h4 class="anchored" data-anchor-id="calculer-es-et-vs-dans-le-cas-symétrique">1) Calculer <span class="math inline">\(E(S)\)</span> et <span class="math inline">\(V(S)\)</span> dans le cas symétrique</h4>
 <p>Pour chaque <span class="math inline">\(X_i\)</span> :</p>
@@ -297,26 +298,15 @@ window.Quarto = {
 <p>Par linéarité de l’espérance : <span class="math display">\[\mathbb{E}(S) = \sum_{i=1}^n \mathbb{E}(X_i) = 0,\]</span></p>
 <p>Comme les <span class="math inline">\(X_i\)</span> sont indépendantes : <span class="math display">\[\operatorname{Var}(S) = \sum_{i=1}^n \operatorname{Var}(X_i) = n.\]</span></p>
 <hr>
-<p>Nous supposons maintenant que <span class="math display">\[\mathbb{P}(X = 1) = p \quad \text{et} \quad \mathbb{P}(X = -1) = 1 - p,\]</span> avec <span class="math inline">\(p &gt; \frac{1}{2}\)</span> (marche aléatoire à dérive positive).</p>
-<hr>
 </section>
 <section id="montrer-que-lon-peut-réécrire-x-ay-b-avec-y-sim-bp" class="level4">
-<h4 class="anchored" data-anchor-id="montrer-que-lon-peut-réécrire-x-ay-b-avec-y-sim-bp">2) Montrer que l’on peut réécrire <span class="math inline">\(X = aY + b\)</span>, avec <span class="math inline">\(Y \sim B(p)\)</span></h4>
-<p>Il faut jouer ici avec le support des variables aléatoires. L’idée est de partir d’une variable de Bernoulli <span class="math inline">\(Y\)</span> qui prend les valeurs <span class="math inline">\(0\)</span> et <span class="math inline">\(1\)</span>, et de la transformer linéairement pour obtenir une variable <span class="math inline">\(X\)</span> qui prend les valeurs <span class="math inline">\(-1\)</span> et <span class="math inline">\(1\)</span>. Comme <span class="math inline">\(P(X = 1) = p\)</span> et <span class="math inline">\(P(X = -1) = 1 - p\)</span>, on peut définir <span class="math inline">\(Y\)</span> comme une variable de Bernoulli telle que <span class="math inline">\(P(Y = 1) = p\)</span> et <span class="math inline">\(P(Y = 0) = 1 - p\)</span>.</p>
-<p>On cherche <span class="math inline">\(a\)</span> et <span class="math inline">\(b\)</span> tels que : - si <span class="math inline">\(Y = 1\)</span>, alors <span class="math inline">\(X = 1\)</span>, - si <span class="math inline">\(Y = 0\)</span>, alors <span class="math inline">\(X = -1\)</span>.</p>
-<p>On résout : <span class="math display">\[
-\begin{cases}
-a \cdot 1 + b = 1,\\
-a \cdot 0 + b = -1.
-\end{cases}
-\]</span></p>
-<p>D’où <span class="math inline">\(b = -1\)</span> et <span class="math inline">\(a = 2\)</span>.</p>
-<p>Ainsi : <span class="math display">\[X = 2Y - 1 \quad \text{avec} \quad Y \sim \text{Bernoulli}(p).\]</span></p>
+<h4 class="anchored" data-anchor-id="montrer-que-lon-peut-réécrire-x-ay-b-avec-y-sim-bp">2) Réécrire chaque pas à partir d’une Bernoulli</h4>
+<p>Posons <span class="math inline">\(Y_i=\mathbf{1}_{\{X_i=1\}}\)</span>. Alors <span class="math inline">\(Y_i\)</span> vaut 1 avec probabilité <span class="math inline">\(p\)</span> et 0 avec probabilité <span class="math inline">\(1-p\)</span>. Comme chaque <span class="math inline">\(Y_i\)</span> est une fonction de <span class="math inline">\(X_i\)</span> seul, les <span class="math inline">\(Y_i\)</span> sont indépendantes. Le cas <span class="math inline">\(Y_i=0\)</span> donne <span class="math inline">\(b=-1\)</span>, et le cas <span class="math inline">\(Y_i=1\)</span> donne <span class="math inline">\(a+b=1\)</span>. On obtient donc <span class="math inline">\(X_i=2Y_i-1\)</span>.</p>
 <hr>
 </section>
 <section id="en-déduire-es-et-vs-dans-le-cas-général" class="level4">
 <h4 class="anchored" data-anchor-id="en-déduire-es-et-vs-dans-le-cas-général">3) En déduire <span class="math inline">\(E(S)\)</span> et <span class="math inline">\(V(S)\)</span> dans le cas général</h4>
-<p>Comme <span class="math inline">\(S = \sum_{i=1}^n X_i\)</span> et <span class="math inline">\(X_i = 2Y_i - 1\)</span> avec <span class="math inline">\(Y_i \sim B(p)\)</span> indépendantes :</p>
+<p>On utilise <span class="math inline">\(S=\sum_{i=1}^n X_i\)</span> et <span class="math inline">\(X_i=2Y_i-1\)</span>, où les <span class="math inline">\(Y_i\)</span> sont des variables de Bernoulli indépendantes de paramètre <span class="math inline">\(p\)</span>.</p>
 <p>Par linéarité de l’espérance :</p>
 <p><span class="math display">\[
 \mathbb{E}(X_i) = \mathbb{E}{(2Y_i - 1)} =
@@ -366,7 +356,7 @@ a \cdot 0 + b = -1.
 </section>
 <section id="exercice-3" class="level2">
 <h2 class="anchored" data-anchor-id="exercice-3">Exercice 3</h2>
-<p>Identifier les lois des variables aléatoires suivantes, en se basant sur leur fonction génératrice des moments :</p>
+<p>Identifier les lois des variables aléatoires suivantes à partir de leur fonction génératrice des moments, donnée au voisinage de <span class="math inline">\(0\)</span>.</p>
 <ol type="1">
 <li><p><span class="math inline">\(M_X(t) = 0.8 e^t + 0.2\)</span></p></li>
 <li><p><span class="math inline">\(M_Y(t) = \dfrac{0.1 e^t}{1 - 0.9 e^t}\)</span></p></li>
@@ -404,19 +394,19 @@ M_Y(t) = \mathbb{E}(e^{tY})
 <p>Pour <span class="math inline">\(| (1-p)e^t | &lt; 1\)</span>, c’est une série géométrique : <span class="math display">\[
 \sum_{k=0}^{\infty} r^k = \frac{1}{1-r}.
 \]</span></p>
-<p>Donc <span class="math display">\[
+<p>Pour <span class="math inline">\(0&lt;p&lt;1\)</span> et <span class="math inline">\(t&lt;-\log(1-p)\)</span>, on obtient <span class="math display">\[
 M_Y(t) = \frac{p e^t}{1 - (1-p) e^t}.
 \]</span></p>
 <ol start="3" type="1">
 <li><strong>Loi binomiale <span class="math inline">\(\mathcal{B}(n,p)\)</span></strong></li>
 </ol>
-<p>Soit <span class="math inline">\(Z \sim \mathcal{B}(n,p)\)</span>. On peut écrire <span class="math display">\[
-Z = X_1 + \cdots + X_n,
+<p>Soit <span class="math inline">\(Z\sim\mathcal{B}(n,p)\)</span>. La variable <span class="math inline">\(Z\)</span> a la même loi que la somme <span class="math display">\[
+X_1 + \cdots + X_n,
 \]</span> où les <span class="math inline">\(X_i\)</span> sont indépendantes et suivent toutes une Bernoulli<span class="math inline">\((p)\)</span>.</p>
 <p>On sait que, pour une Bernoulli<span class="math inline">\((p)\)</span>, <span class="math display">\[
 M_{X_i}(t) = (1-p) + p e^t.
 \]</span></p>
-<p>Par indépendance, <span class="math display">\[
+<p>L’égalité en loi permet de calculer <span class="math inline">\(M_Z\)</span> à partir de cette somme. Par indépendance, <span class="math display">\[
 M_Z(t) = \mathbb{E}(e^{tZ})
 = \mathbb{E}\big(e^{t(X_1 + \cdots + X_n)}\big)
 = \prod_{i=1}^n \mathbb{E}(e^{tX_i})
@@ -426,6 +416,7 @@ M_Z(t) = \mathbb{E}(e^{tZ})
 </section>
 <section id="identification-des-lois" class="level4">
 <h4 class="anchored" data-anchor-id="identification-des-lois">Identification des lois</h4>
+<p>L’égalité de deux fonctions génératrices sur un voisinage de <span class="math inline">\(0\)</span> implique l’égalité des lois correspondantes.</p>
 <ol type="1">
 <li>On a <span class="math display">\[
 M_X(t) = 0.8 e^t + 0.2 = 0.2 + 0.8 e^t.
@@ -487,36 +478,36 @@ Z \sim \mathcal{B}(n = 14, p = 0.3).
 <thead>
 <tr class="header">
 <th></th>
-<th>Y = 1</th>
-<th>Y = 2</th>
-<th>Y = 3</th>
-<th>Y = 4</th>
+<th><span class="math inline">\(Y=1\)</span></th>
+<th><span class="math inline">\(Y=2\)</span></th>
+<th><span class="math inline">\(Y=3\)</span></th>
+<th><span class="math inline">\(Y=4\)</span></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>X = 1</td>
+<td><span class="math inline">\(X=1\)</span></td>
 <td>2</td>
 <td>3</td>
 <td>4</td>
 <td>5</td>
 </tr>
 <tr class="even">
-<td>X = 2</td>
+<td><span class="math inline">\(X=2\)</span></td>
 <td>3</td>
 <td>4</td>
 <td>5</td>
 <td>6</td>
 </tr>
 <tr class="odd">
-<td>X = 3</td>
+<td><span class="math inline">\(X=3\)</span></td>
 <td>4</td>
 <td>5</td>
 <td>6</td>
 <td>7</td>
 </tr>
 <tr class="even">
-<td>X = 4</td>
+<td><span class="math inline">\(X=4\)</span></td>
 <td>5</td>
 <td>6</td>
 <td>7</td>
@@ -532,12 +523,12 @@ Z \sim \mathcal{B}(n = 14, p = 0.3).
 = \sum_{l=1}^{4} \mathbb{P}(X + Y = k \mid Y = l)\,\mathbb{P}(Y = l)
 \]</span></p>
 <p><span class="math display">\[
-= \sum_{l=1}^{4} \mathbb{P}(Y = k - l \mid Y = l)\,\mathbb{P}(Y = l)
+= \sum_{l=1}^{4} \mathbb{P}(X = k - l \mid Y = l)\,\mathbb{P}(Y = l)
 \]</span></p>
 <p><span class="math display">\[
 = \sum_{l=1}^{4} \mathbb{P}(X = k - l)\,\mathbb{P}(Y = l) \quad \text{car $X$ et $Y$ sont indépendantes.}
 \]</span></p>
-<p>où la somme porte sur les <span class="math inline">\(k\)</span> tels que <span class="math inline">\(1 \le k \le 4\)</span> et <span class="math inline">\(1 \le k- l \le 4\)</span>.</p>
+<p>Pour tout <span class="math inline">\(k\in\{2,\ldots,8\}\)</span>, seuls les indices <span class="math inline">\(l\)</span> tels que <span class="math inline">\(1\le l\le4\)</span> et <span class="math inline">\(1\le k-l\le4\)</span> contribuent à la somme.</p>
 <p>On note <span class="math display">\[
 p_1 = 0.1,\quad p_2 = 0.2,\quad p_3 = 0.3,\quad p_4 = 0.4.
 \]</span></p>
@@ -546,28 +537,28 @@ p_1 = 0.1,\quad p_2 = 0.2,\quad p_3 = 0.3,\quad p_4 = 0.4.
 <li><p>Pour <span class="math inline">\(k = 2\)</span><br>
 <span class="math display">\[(X,Y) = (1,1) \quad\Rightarrow\quad \mathbb{P}(S=2) = p_1 p_1 = 0.1\times 0.1 = 0.01.\]</span></p></li>
 <li><p>Pour <span class="math inline">\(k = 3\)</span><br>
-<span class="math display">\[(X,Y) = (1,2),(2,1)\]</span> <span class="math display">\[
+<span class="math display">\[(X,Y)\in\{(1,2),(2,1)\}\]</span> <span class="math display">\[
 \mathbb{P}(S=3) = p_1 p_2 + p_2 p_1 = 0.1\times 0.2 + 0.2\times 0.1 = 0.04.
 \]</span></p></li>
-<li><p>Pour <span class="math inline">\(s = 4\)</span><br>
-<span class="math display">\[(X,Y) = (1,3),(2,2),(3,1)\]</span> <span class="math display">\[
+<li><p>Pour <span class="math inline">\(k = 4\)</span></p>
+<p><span class="math display">\[(X,Y)\in\{(1,3),(2,2),(3,1)\}\]</span> <span class="math display">\[
 \mathbb{P}(S=4) = p_1 p_3 + p_2 p_2 + p_3 p_1
 = 0.1\times 0.3 + 0.2\times 0.2 + 0.3\times 0.1
 = 0.10.
 \]</span></p></li>
 <li><p>Pour <span class="math inline">\(k = 5\)</span><br>
-<span class="math display">\[(X,Y) = (1,4),(2,3),(3,2),(4,1)\]</span> <span class="math display">\[
+<span class="math display">\[(X,Y)\in\{(1,4),(2,3),(3,2),(4,1)\}\]</span> <span class="math display">\[
 \mathbb{P}(S=5) = p_1 p_4 + p_2 p_3 + p_3 p_2 + p_4 p_1
 = 0.04 + 0.06 + 0.06 + 0.04 = 0.20.
 \]</span></p></li>
 <li><p>Pour <span class="math inline">\(k = 6\)</span><br>
-<span class="math display">\[(X,Y) = (2,4),(3,3),(4,2)\]</span> <span class="math display">\[
+<span class="math display">\[(X,Y)\in\{(2,4),(3,3),(4,2)\}\]</span> <span class="math display">\[
 \mathbb{P}(S=6) = p_2 p_4 + p_3 p_3 + p_4 p_2
 = 0.2\times 0.4 + 0.3\times 0.3 + 0.4\times 0.2
 = 0.08 + 0.09 + 0.08 = 0.25.
 \]</span></p></li>
 <li><p>Pour <span class="math inline">\(k = 7\)</span><br>
-<span class="math display">\[(X,Y) = (3,4),(4,3)\]</span> <span class="math display">\[
+<span class="math display">\[(X,Y)\in\{(3,4),(4,3)\}\]</span> <span class="math display">\[
 \mathbb{P}(S=7) = p_3 p_4 + p_4 p_3
 = 0.3\times 0.4 + 0.4\times 0.3
 = 0.24.
@@ -591,7 +582,7 @@ s      &amp; 2    &amp; 3    &amp; 4    &amp; 5    &amp; 6    &amp; 7    &amp; 8
 <section id="exercice-5" class="level2">
 <h2 class="anchored" data-anchor-id="exercice-5">Exercice 5</h2>
 <p>Un statisticien a modélisé le nombre de mots d’une recherche sur internet en utilisant une loi de Poisson. Supposons que la longueur moyenne est de 3 mots, et soit <span class="math inline">\(X\)</span> le nombre de mots d’une recherche. Comme une recherche ne peut pas être vide, nous utilisons une modélisation par une loi de probabilité restreinte définie par</p>
-<p><span class="math display">\[\mathbb{P}(X = k) = \mathbb{P}(Y = k \mid Y \neq 0) \quad \text{où } Y \sim \text{Pois}(\lambda).\]</span></p>
+<p><span class="math display">\[\mathbb{P}(X = k) = \mathbb{P}(Y = k \mid Y \neq 0),\qquad k\ge1,\]</span> où <span class="math inline">\(Y\sim\operatorname{Pois}(\lambda)\)</span> avec <span class="math inline">\(\lambda&gt;0\)</span>.</p>
 <ol type="1">
 <li>Trouver la loi de <span class="math inline">\(X\)</span>.<br>
 </li>
@@ -642,11 +633,11 @@ Théorème du point fixe (Banach)
 \]</span> L’égalité à <span class="math inline">\(3\)</span> impose donc <span class="math inline">\(2&lt;\lambda&lt;3\)</span>. On prend <span class="math inline">\(I=[2,3]\)</span>. Le point fixe <span class="math inline">\(0\)</span> de <span class="math inline">\(g\)</span> est exclu du problème, car le conditionnement par <span class="math inline">\(Y\ne 0\)</span> exige <span class="math inline">\(\lambda&gt;0\)</span>.</p>
 <p><strong>Vérification des hypothèses sur <span class="math inline">\(I\)</span>.</strong></p>
 <ul>
-<li><span class="math inline">\(g\)</span> est croissante, <span class="math inline">\(g(2)=3(1-e^{-2})\approx 2{,}594\)</span> et <span class="math inline">\(g(3)=3(1-e^{-3})\approx 2{,}851\)</span>. Ainsi, <span class="math inline">\(g([2,3])\subset[2,3]\)</span>.</li>
+<li>La fonction <span class="math inline">\(g\)</span> est croissante. De plus, <span class="math inline">\(g(2)&gt;2\)</span> puisque <span class="math inline">\(e^2&gt;3\)</span>, et <span class="math inline">\(g(3)&lt;3\)</span> puisque <span class="math inline">\(e^{-3}&gt;0\)</span>. Ainsi, <span class="math inline">\(g([2,3])\subset[2,3]\)</span>.</li>
 <li>Pour tout <span class="math inline">\(t\in I\)</span>, <span class="math inline">\(0&lt;g'(t)=3e^{-t}\le 3e^{-2}&lt;1\)</span>. D’après le théorème des accroissements finis, <span class="math inline">\(g\)</span> est contractante sur <span class="math inline">\(I\)</span> avec <span class="math inline">\(q=3e^{-2}\)</span>.</li>
 </ul>
 <p>Le théorème assure ainsi l’existence et l’unicité du paramètre recherché. Pour le calculer, on part de <span class="math inline">\(\lambda_0=3\)</span> et on répète <span class="math inline">\(\lambda_{n+1}=3(1-e^{-\lambda_n})\)</span>.</p>
-<div id="7e68e316" class="cell" data-execution_count="2">
+<div id="32f4a091" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Voir le code</summary>
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> exp</span>
@@ -696,7 +687,7 @@ P(X\ge 6)
 <div class="td-method">
 <p>On connaît la probabilité d’un couple <span class="math inline">\((x,y)\)</span>, mais on veut d’abord la probabilité du seul <span class="math inline">\(x\)</span>. En additionnant sur les <span class="math inline">\(y\)</span> possibles, on fait apparaître un coefficient binomial qui simplifie la somme et aide à reconnaître les deux lois.</p>
 </div>
-<p>Avant de résoudre l’exercice, rappelons les formules de pascal :</p>
+<p>On utilise le coefficient binomial et la formule du binôme de Newton.</p>
 <p><span class="math display">\[
 \binom{x}{y} = \frac{x!}{y! (x-y)!},
 \]</span> et <span class="math display">\[
@@ -717,7 +708,7 @@ P(X\ge 6)
 \]</span></p>
 <ul>
 <li><span class="math inline">\(\Omega\)</span> est l’événement certain.</li>
-<li>Les événements {Y=0}, , {Y=x} sont disjoints et forment une partition des valeurs possibles de Y quand X=x.</li>
+<li>Les événements <span class="math inline">\(\{Y=0\},\ldots,\{Y=x\}\)</span> sont disjoints. Leur union contient l’événement <span class="math inline">\(\{X=x\}\)</span> à un ensemble de probabilité nulle près, puisque la masse jointe s’annule en dehors du support indiqué.</li>
 <li>La formule générale de probabilité totale dit : <span class="math display">\[
 \mathbb{P}(A) = \sum_i \mathbb{P}(A \cap B_i)
 \quad \text{si les } B_i \text{ forment une partition}.
@@ -732,7 +723,7 @@ P(X\ge 6)
 \mathbb{P}(X = x)
 = \frac{1}{e^{2}} \sum_{y=0}^{x} \frac{1}{y! \, (x - y)!}.
 \]</span></p>
-<p>On utilise la formule de pascal pour réécrire la somme : On utilise l’identité : <span class="math display">\[
+<p>Pour réécrire la somme, on utilise <span class="math display">\[
 \binom{x}{y} = \frac{x!}{y! (x-y)!}.
 \]</span></p>
 <p>D’où : <span class="math display">\[
@@ -744,8 +735,8 @@ P(X\ge 6)
 \]</span></p>
 <p>Or : <span class="math display">\[
 \sum_{y=0}^{x} \binom{x}{y} = 2^x,
-\]</span> car c’est le développement de ((1+1)^x).</p>
-<p>On obtient donc : On obtient : <span class="math display">\[
+\]</span> car c’est le développement de <span class="math inline">\((1+1)^x\)</span>.</p>
+<p>Il vient <span class="math display">\[
 \mathbb{P}(X = x)
 = \frac{1}{e^{2}} \cdot \frac{2^x}{x!}
 = e^{-2} \frac{2^x}{x!}.
@@ -770,8 +761,7 @@ Si <span class="math inline">\(y \le x\)</span>, nous avons :</p>
 <p><span class="math display">\[
 = \binom{x}{y} \left(\frac{1}{2}\right)^{y} \left(\frac{1}{2}\right)^{x - y}.
 \]</span></p>
-<p>Nous reconnaissons la densité d’une loi binomiale de paramètres <span class="math inline">\(m = x\)</span> et<br>
-<span class="math inline">\(p = \frac{1}{2}\)</span>.</p>
+<p>On reconnaît la fonction de masse d’une loi binomiale de paramètres <span class="math inline">\(x\)</span> et <span class="math inline">\(1/2\)</span>.</p>
 <p>Donc : <span class="math display">\[
 \boxed{Y \mid X = x \sim \mathcal{B}\left(x, \frac{1}{2}\right)}.
 \]</span></p>
@@ -782,7 +772,7 @@ Si <span class="math inline">\(y \le x\)</span>, nous avons :</p>
 </section>
 <section id="exercice-7" class="level2">
 <h2 class="anchored" data-anchor-id="exercice-7">Exercice 7</h2>
-<p>Soient <span class="math inline">\(X_1, \ldots, X_n\)</span> une suite de variables aléatoires i.i.d. suivant une loi <span class="math inline">\(\mathcal{L}\)</span>. Nous supposons que les paramètres de la loi <span class="math inline">\(\mathcal{L}\)</span> sont entièrement caractérisés par les moments <span class="math inline">\(\mu_1 \equiv \mathbb{E}(X), \ldots, \mu_k \equiv \mathbb{E}(X^k)\)</span>. La <em>méthode des moments</em> consiste à estimer les paramètres de la loi <span class="math inline">\(\mathcal{L}\)</span> en remplaçant les moments inconnus par leur estimateur empirique</p>
+<p>Soient <span class="math inline">\(X_1,\ldots,X_n\)</span> des variables aléatoires indépendantes et de même loi <span class="math inline">\(\mathcal{L}\)</span>, et soit <span class="math inline">\(X\)</span> une variable de loi <span class="math inline">\(\mathcal{L}\)</span>. Nous supposons que les paramètres de la loi <span class="math inline">\(\mathcal{L}\)</span> sont entièrement caractérisés par les moments <span class="math inline">\(\mu_1 \equiv \mathbb{E}(X), \ldots, \mu_k \equiv \mathbb{E}(X^k)\)</span>. La <em>méthode des moments</em> consiste à estimer les paramètres de la loi <span class="math inline">\(\mathcal{L}\)</span> en remplaçant les moments inconnus par leur estimateur empirique</p>
 <p><span class="math display">\[
 \hat{\mu}_k = \frac{1}{n} \sum_{i=1}^n (X_i)^k.
 \]</span></p>
@@ -792,7 +782,7 @@ Si <span class="math inline">\(y \le x\)</span>, nous avons :</p>
 </li>
 <li>En déduire une estimation de <span class="math inline">\(p\)</span> basée sur l’échantillon.</li>
 </ol>
-<p>Nous supposons que les variables aléatoires <span class="math inline">\(X_1, \ldots, X_n\)</span> suivent une loi binomiale de paramètres <span class="math inline">\(m\)</span> et <span class="math inline">\(p\)</span>.</p>
+<p>Nous supposons maintenant que les variables aléatoires <span class="math inline">\(X_1,\ldots,X_n\)</span> suivent une loi binomiale de paramètres <span class="math inline">\(m\ge1\)</span> et <span class="math inline">\(0&lt;p\le1\)</span>.</p>
 <ol start="3" type="1">
 <li>Exprimer <span class="math inline">\(m\)</span> et <span class="math inline">\(p\)</span> en fonction des deux premiers moments de <span class="math inline">\(X\)</span>.<br>
 </li>
@@ -808,20 +798,20 @@ Si <span class="math inline">\(y \le x\)</span>, nous avons :</p>
 <span class="math display">\[
 p = \mathbb{E}(X) = \mu_1.
 \]</span></p></li>
-<li><p>Le paramètre (p) est donc estimé par <span class="math display">\[
+<li><p>Le paramètre <span class="math inline">\(p\)</span> est donc estimé par <span class="math display">\[
 \hat{p} = \hat{\mu}_1 = \frac{1}{n} \sum_{i=1}^n X_i.
 \]</span></p></li>
 </ol>
 <p>Notons que dans ce cas précis, il s’agit d’un estimateur sans biais.</p>
 <hr>
 <ol start="3" type="1">
-<li>Nous avons, pour une loi binomiale ((m,p)) : <span class="math display">\[
+<li>Nous avons, pour une loi binomiale <span class="math inline">\(\mathcal{B}(m,p)\)</span> : <span class="math display">\[
 \mathbb{E}(X) = mp
 \qquad\text{et}\qquad
 \operatorname{Var}(X) = \mathbb{E}(X^2) - \{\mathbb{E}(X)\}^2 = mp(1 - p).
 \]</span></li>
 </ol>
-<p>Nous en déduisons que <span class="math display">\[
+<p>Comme <span class="math inline">\(\mu_1=mp&gt;0\)</span>, on peut diviser la variance par <span class="math inline">\(\mu_1\)</span> et obtenir <span class="math display">\[
 1 - p = \frac{\mu_2}{\mu_1} - \mu_1,
 \]</span></p>
 <p>puis <span class="math display">\[
@@ -841,7 +831,7 @@ m = \frac{\mu_1}{1 - \frac{\mu_2}{\mu_1} + \mu_1}.
 \hat{m} =
 \frac{\hat{\mu}_1}{1 - \frac{\hat{\mu}_2}{\hat{\mu}_1} + \hat{\mu}_1}.
 \]</span></p>
-<p>À noter que ces estimateurs n’ont pas de raison particulière d’être sans biais.</p>
+<p>Le calcul de <span class="math inline">\(\hat p\)</span> suppose <span class="math inline">\(\hat{\mu}_1&gt;0\)</span>, et celui de <span class="math inline">\(\hat m\)</span> suppose aussi <span class="math inline">\(\hat p\ne0\)</span>. Si toutes les observations sont nulles, les moments empiriques ne permettent pas de déterminer <span class="math inline">\(m\)</span>. Les valeurs obtenues ne définissent une loi binomiale que si <span class="math inline">\(0&lt;\hat p\le1\)</span> et si <span class="math inline">\(\hat m\)</span> est un entier positif. La résolution des équations empiriques ne garantit pas ces conditions.</p>
 <div class="td-takeaway">
 <p><strong>À retenir.</strong> Les équations des moments identifient les paramètres au niveau théorique. Leur version empirique donne des estimateurs, avec des conditions à vérifier lorsque les moments observés sont dégénérés.</p>
 </div>
@@ -849,7 +839,7 @@ m = \frac{\mu_1}{1 - \frac{\mu_2}{\mu_1} + \mu_1}.
 </section>
 <section id="exercice-8" class="level2">
 <h2 class="anchored" data-anchor-id="exercice-8">Exercice 8</h2>
-<p>Soit <span class="math inline">\(X \sim \text{Pois}(\lambda)\)</span>.</p>
+<p>Soit <span class="math inline">\(X\sim\operatorname{Pois}(\lambda)\)</span>, où <span class="math inline">\(\lambda\ge0\)</span>.</p>
 <ol type="1">
 <li><p>Donner la fonction génératrice des moments de <span class="math inline">\(X\)</span> et sa fonction caractéristique.</p></li>
 <li><p>Calculer <span class="math inline">\(\mathbb{E}(X^3)\)</span>.<br>
@@ -861,45 +851,11 @@ Utiliser un développement en série entière de <span class="math inline">\(e^\
 <section id="correction-exercice-8" class="level3">
 <h3 class="anchored" data-anchor-id="correction-exercice-8">Correction — Exercice 8</h3>
 <div class="td-method">
-<p>Les séries de la loi de Poisson contiennent déjà les informations demandées. On peut les dériver pour obtenir un moment, garder un terme sur deux pour isoler les valeurs impaires ou utiliser la série exponentielle pour simplifier un calcul.</p>
+<p>La série exponentielle donne les deux fonctions génératrices et permet d’isoler les valeurs impaires. Pour calculer <span class="math inline">\(\mathbb{E}(X!)\)</span>, le facteur <span class="math inline">\(k!\)</span> disparaît et il reste une série géométrique.</p>
 </div>
-<p>Avant de commencer, rappelons que :</p>
-<p>{X impair} qui s’écrit en latex <span class="math inline">\(X \text{ impair}\)</span> est l’ensemble des issues où la variable aléatoire <span class="math inline">\(X\)</span> prend des valeurs impaires. Cet ensemble peut être représenté comme l’union des événements disjoints {X = 1}, {X = 3}, {X = 5}, etc.</p>
-<p>On peut donc écrire :</p>
-<p>L’événement <span class="math inline">\(X\)</span> est impair s’écrit :</p>
-<p><span class="math display">\[
-\{X \text{ impair}\}
-= \{\omega \in \Omega : X(\omega) \text{ est impair}\}
-\]</span></p>
-<p>Par définition d’un entier impair :</p>
-<p><span class="math display">\[  
-\{X \text{ impair}\}
-= \{\omega : X(\omega) = 1\}
-  \cup \{\omega : X(\omega) = 3\}
-  \cup \{\omega : X(\omega) = 5\}
-  \cup \cdots
-\]</span></p>
-<p>C’est-à-dire :</p>
-<p><span class="math display">\[
-\{X \text{ impair}\}
-= \{\omega \in \Omega : \exists\, k \in \mathbb{N}, \; X(\omega) = 2k + 1\}.
-\]</span></p>
-<p>En notation abrégée :</p>
-<p><span class="math display">\[
-\{X \text{ impair}\}
-= \{X = 1\} \cup \{X = 3\} \cup \{X = 5\} \cup \cdots
-\]</span></p>
-<p>et de manière compacte :</p>
-<p><span class="math display">\[
-\boxed{
-\{X \text{ impair}\}
-= \bigcup_{k=0}^{\infty} \{X = 2k + 1\}.
-}
-\]</span></p>
-<ol type="1">
-<li>Fonction génératrice des moments et fonction caractéristique</li>
-</ol>
-<p><span class="math inline">\(\textbf{1)}\)</span> Soit <span class="math inline">\(t &gt; 0\)</span>. Nous avons</p>
+<section id="fonction-génératrice-et-fonction-caractéristique" class="level4">
+<h4 class="anchored" data-anchor-id="fonction-génératrice-et-fonction-caractéristique">1. Fonction génératrice et fonction caractéristique</h4>
+<p>Pour tout <span class="math inline">\(t\in\mathbb{R}\)</span>, la série exponentielle donne</p>
 <p><span class="math display">\[
 M_X(t)
 = \mathbb{E}\{\exp(tX)\}
@@ -926,14 +882,15 @@ M_X(t)
 <p><span class="math display">\[
 = \exp\{\lambda(\exp(it) - 1)\}.
 \]</span></p>
-<ol start="2" type="1">
-<li>Calcul de <span class="math inline">\(\mathbb{E}(X^3)\)</span></li>
-</ol>
+</section>
+<section id="dériver-pour-obtenir-le-troisième-moment" class="level4">
+<h4 class="anchored" data-anchor-id="dériver-pour-obtenir-le-troisième-moment">2. Dériver pour obtenir le troisième moment</h4>
 <p>Nous utilisons la fonction génératrice des moments, qui est ici indéfiniment dérivable.</p>
 <p>Rappel : <span class="math display">\[
 M_X(t) = \exp\{\lambda(e^t - 1)\}.
 \]</span></p>
 <p>Nous calculons ses dérivées successives.</p>
+</section>
 <section id="première-dérivée" class="level4">
 <h4 class="anchored" data-anchor-id="première-dérivée">Première dérivée</h4>
 <p><span class="math display">\[
@@ -960,7 +917,7 @@ M_X^{(3)}(t)
 </section>
 <section id="calcul-de-mathbbex3" class="level4">
 <h4 class="anchored" data-anchor-id="calcul-de-mathbbex3">Calcul de <span class="math inline">\(\mathbb{E}(X^3)\)</span></h4>
-<p>Par définition : <span class="math display">\[
+<p>Les dérivées de la fonction génératrice en <span class="math inline">\(0\)</span> donnent les moments, car cette fonction est finie au voisinage de <span class="math inline">\(0\)</span>. <span class="math display">\[
 \mathbb{E}(X^3) = M_X^{(3)}(0).
 \]</span></p>
 <p>Comme <span class="math inline">\(e^{0}=1\)</span>, nous obtenons : <span class="math display">\[
@@ -971,10 +928,10 @@ M_X^{(3)}(0)
 <p><span class="math display">\[
 \boxed{\mathbb{E}(X^3)=\lambda^3 + 3\lambda^2 + \lambda.}
 \]</span></p>
-<ol start="3" type="1">
-<li>Calcul de la probabilité que <span class="math inline">\(X\)</span> soit impair</li>
-</ol>
-<p>Nous avons</p>
+</section>
+<section id="isoler-les-termes-de-rang-impair" class="level4">
+<h4 class="anchored" data-anchor-id="isoler-les-termes-de-rang-impair">3. Isoler les termes de rang impair</h4>
+<p>L’événement « <span class="math inline">\(X\)</span> est impair » est la réunion disjointe des événements <span class="math inline">\(\{X=2k+1\}\)</span> pour <span class="math inline">\(k\ge0\)</span>. Par conséquent,</p>
 <p><span class="math display">\[
 \mathbb{P}(X \text{ impair})
 = \mathbb{P}\left(\bigcup_{k=0}^{\infty} \{X = 2k + 1\}\right)
@@ -1003,18 +960,18 @@ e^\lambda - e^{-\lambda}
 = \frac{e^{-\lambda}(e^\lambda - e^{-\lambda})}{2}
 = \frac{1 - e^{-2\lambda}}{2}.
 \]</span></p>
-<ol start="4" type="1">
-<li>Nous avons</li>
-</ol>
-<p><span class="math display">\[
-E(X!) = \sum_{k=0}^{+\infty} e^{-\lambda} \frac{\lambda^k}{k!} \times k!
+</section>
+<section id="calculer-lespérance-de-la-factorielle" class="level4">
+<h4 class="anchored" data-anchor-id="calculer-lespérance-de-la-factorielle">4. Calculer l’espérance de la factorielle</h4>
+<p>En simplifiant le facteur <span class="math inline">\(k!\)</span>, on obtient <span class="math display">\[
+\mathbb{E}(X!) = \sum_{k=0}^{+\infty} e^{-\lambda} \frac{\lambda^k}{k!} \times k!
 \]</span></p>
 <p><span class="math display">\[
 = e^{-\lambda} \sum_{k=0}^{+\infty} \lambda^k
 =
 \begin{cases}
-\dfrac{e^{-\lambda}}{1 - \lambda}, &amp; \text{si } |\lambda| &lt; 1, \\[6pt]
-+\infty, &amp; \text{si } |\lambda| \ge 1.
+\dfrac{e^{-\lambda}}{1 - \lambda}, &amp; \text{si } 0\le\lambda&lt;1, \\[6pt]
++\infty, &amp; \text{si } \lambda\ge1.
 \end{cases}
 \]</span></p>
 <div class="td-takeaway">
@@ -1025,68 +982,30 @@ E(X!) = \sum_{k=0}^{+\infty} e^{-\lambda} \frac{\lambda^k}{k!} \times k!
 </section>
 <section id="exercice-9" class="level2">
 <h2 class="anchored" data-anchor-id="exercice-9">Exercice 9</h2>
-<p>Soient (X_1, , X_n) une suite de variables aléatoires i.i.d. suivant une loi de Bernoulli de paramètre (p).<br>
-Trouver la loi de (X_1) sachant que (X_1 + + X_n = k).</p>
-<hr>
+<p>Soient <span class="math inline">\(X_1,\ldots,X_n\)</span> des variables aléatoires indépendantes et de même loi de Bernoulli de paramètre <span class="math inline">\(p\)</span>, avec <span class="math inline">\(n\ge1\)</span>. On note <span class="math inline">\(S_n=X_1+\cdots+X_n\)</span>.</p>
+<p>Pour <span class="math inline">\(k\in\{0,\ldots,n\}\)</span> tel que <span class="math inline">\(\mathbb{P}(S_n=k)&gt;0\)</span>, déterminer la loi de <span class="math inline">\(X_1\)</span> sachant que <span class="math inline">\(S_n=k\)</span>.</p>
 <section id="correction-exercice-9" class="level3">
 <h3 class="anchored" data-anchor-id="correction-exercice-9">Correction Exercice 9</h3>
 <div class="td-method">
-<p>On sait qu’il y a exactement <span class="math inline">\(k\)</span> succès parmi <span class="math inline">\(n\)</span> positions. Comme les essais sont identiquement distribués, aucune position n’est privilégiée. Le calcul conditionnel permet de retrouver cette intuition.</p>
+<p>Une fois le total des succès fixé, leur emplacement reste aléatoire. Comme les essais sont indépendants et de même loi, permuter leurs positions ne change pas la probabilité d’une configuration.</p>
 </div>
-<p>Soit (x {0,1}). Nous avons, en utilisant la formule de Bayes :</p>
-<p><span class="math display">\[
-\mathbb{P}(X_1 = x \mid X_1 + \cdots + X_n = k)
-= \frac{\mathbb{P}(X_1 + \cdots + X_n = k \mid X_1 = x)\mathbb{P}(X_1 = x)}
-{\mathbb{P}(X_1 + \cdots + X_n = k)}.
+<p>Si <span class="math inline">\(k=0\)</span>, alors <span class="math inline">\(X_1=0\)</span> avec probabilité 1. Si <span class="math inline">\(k=n\)</span>, alors <span class="math inline">\(X_1=1\)</span> avec probabilité 1. Dans les deux cas, on retrouve une loi de Bernoulli de paramètre <span class="math inline">\(k/n\)</span>.</p>
+<p>Supposons maintenant <span class="math inline">\(1\le k\le n-1\)</span>. L’hypothèse <span class="math inline">\(\mathbb{P}(S_n=k)&gt;0\)</span> assure que <span class="math inline">\(0&lt;p&lt;1\)</span>. Comme <span class="math inline">\(X_1\)</span> est indépendante de <span class="math inline">\(X_2+\cdots+X_n\)</span>, on peut écrire <span class="math display">\[
+\begin{aligned}
+\mathbb{P}(X_1=1\mid S_n=k)
+&amp;=\frac{p\,\mathbb{P}(X_2+\cdots+X_n=k-1)}
+        {\mathbb{P}(S_n=k)}\\
+&amp;=\frac{\binom{n-1}{k-1}\,p^k(1-p)^{n-k}}
+        {\binom{n}{k}\,p^k(1-p)^{n-k}}\\
+&amp;=\frac{\binom{n-1}{k-1}}{\binom{n}{k}}
+=\frac{k}{n}.
+\end{aligned}
 \]</span></p>
-<p>Or :</p>
-<p><span class="math display">\[
-\mathbb{P}(X_1 + \cdots + X_n = k) = \binom{n}{k} p^k (1-p)^{\,n-k},
-\]</span></p>
-<p>puisque (X_1 + + X_n (n,p)).</p>
-<hr>
-<p>Ensuite :</p>
-<p><span class="math display">\[
-X_2 + \cdots + X_n \sim \mathcal{B}(n-1,p),
-\]</span></p>
-<p>donc</p>
-<p><span class="math display">\[
-\mathbb{P}(X_2 + \cdots + X_n = k - x)
-= \binom{n-1}{k-x} p^{\,k-x} (1-p)^{\,n-1-k+x}.
-\]</span></p>
-<p>De plus :</p>
-<p><span class="math display">\[
-\mathbb{P}(X_1 = x) = p^x (1-p)^{\,1-x}.
-\]</span></p>
-<hr>
-<p>Nous obtenons finalement :</p>
-<p><span class="math display">\[
-\mathbb{P}(X_1 = x \mid X_1 + \cdots + X_n = k)
-= \frac{\binom{n-1}{k-x} p^{\,k-x}(1-p)^{\,n-1-k+x} \, p^x (1-p)^{\,1-x}}
-{\binom{n}{k} p^k (1-p)^{\,n-k}}.
-\]</span></p>
-<p>En simplifiant, on trouve :</p>
-<p><span class="math display">\[
-\mathbb{P}(X_1 = x \mid X_1 + \cdots + X_n = k)
-= \frac{\binom{n-1}{k-x}}{\binom{n}{k}}.
-\]</span></p>
-<p>On calcule les deux cas : - Si <span class="math inline">\(x = 0\)</span> : <span class="math display">\[
-  \mathbb{P}(X_1 = 0 \mid X_1 + \cdots + X_n = k)
-  = \frac{\binom{n-1}{k}}{\binom{n}{k}}
-  = \frac{(n-1)! \, k! \, (n-k)!}{(n-k)! \, (n)! \, k!}
-  = \frac{n-k}{n}.
-  \]</span> - Si <span class="math inline">\(x = 1\)</span> : <span class="math display">\[
-  \mathbb{P}(X_1 = 1 \mid X_1 + \cdots + X_n = k)
-  = \frac{\binom{n-1}{k-1}}{\binom{n}{k}}
-  = \frac{(n-1)! \, (k-1)! \, (n-k)!}{(n-k)! \, (n)! \, k!}
-  = \frac{k}{n}.
-  \]</span></p>
-<p>Donc</p>
-<p><span class="math display">\[
-\boxed{X_1 \mid (X_1 + \cdots + X_n = k) \sim \mathcal{B}\left(1, \frac{k}{n}\right)}.
+<p>Ainsi, <span class="math inline">\(\mathbb{P}(X_1=0\mid S_n=k)=1-k/n\)</span>. Pour chaque valeur de <span class="math inline">\(k\)</span> pour laquelle le conditionnement est défini, on obtient <span class="math display">\[
+\boxed{X_1\mid(S_n=k)\sim\mathrm{Bernoulli}\!\left(\frac{k}{n}\right)}.
 \]</span></p>
 <div class="td-takeaway">
-<p><strong>À retenir.</strong> Sachant que la somme vaut <span class="math inline">\(k\)</span>, la loi de <span class="math inline">\(X_1\)</span> est Bernoulli de paramètre <span class="math inline">\(k/n\)</span>. Le paramètre <span class="math inline">\(p\)</span> s’élimine dès que l’on conditionne sur le total des succès.</p>
+<p><strong>À retenir.</strong> Connaître le total <span class="math inline">\(k\)</span> rend les <span class="math inline">\(n\)</span> positions équivalentes. La probabilité qu’une position donnée contienne un succès vaut <span class="math inline">\(k/n\)</span>.</p>
 </div>
 
 
