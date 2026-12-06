@@ -34,10 +34,10 @@
 }
 
 #quarto-header .navbar-logo {
-  height: 1.65rem;
-  width: 1.65rem;
-  object-fit: cover;
-  border-radius: 50%;
+  width: 2rem;
+  height: 2rem;
+  object-fit: contain;
+  border-radius: .2rem;
 }
 
 #quarto-header .navbar-nav {
@@ -451,8 +451,8 @@ body:has(.editorial-content) {
   }
 
   #quarto-header .navbar-logo {
-    width: 1.5rem;
-    height: 1.5rem;
+    width: 1.875rem;
+    height: 1.875rem;
     max-height: none;
     padding: 0;
   }

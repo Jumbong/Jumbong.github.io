@@ -22,7 +22,7 @@ website:
   favicon: "favicon-64.png"
   back-to-top-navigation: true
   navbar:
-    logo: "flavicon.jpeg"
+    logo: "favicon-64.png"
     left:
       - href: index.qmd
         text: Accueil
