@@ -1,4 +1,10 @@
 # Catalogue du profil Towards Data Science. Les dates correspondent à l’édition originale.
+- title: Build a 7-Grade Shadow Rating Model With Ordinal Logistic Regression
+  published: "2026-12-08"
+  topic: Risque de crédit
+  summary: Construire et valider un modèle de notation des grandes entreprises en sept classes à partir des notes de S&P, avec une régression logistique ordinale en Python.
+  href: https://towardsdatascience.com/build-a-7-grade-shadow-rating-model-with-ordinal-logistic-regression/
+  cover: https://assets.insightmediagroup.io/media/1795975823359_m7rtxu.jpg
 - title: How to Prepare for a Credit Risk Internship Interview in Nine Steps
   published: "2026-11-20"
   topic: Risque de crédit
