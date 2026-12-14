@@ -1,15 +1,214 @@
 ---
-title: "Variables aléatoires continues"
+pagetitle: "Variables aléatoires continues"
 ---
 
-# 5 Variables aléatoires continues
+[Enseignement · ENSAI 1re année](../../ensai1A.qmd){.td-course-link}
+
+# 5. Variables aléatoires continues
+
+::: {.td-preface}
+Une densité donne des probabilités par intégration. Pour transformer une variable ou localiser un quantile, on commence par déterminer son support, puis on choisit la fonction de répartition, un changement de variable ou le calcul direct d’un moment.
+:::
+
+
+## Rappels
+
+### Qu’est-ce qu’une variable aléatoire réelle ?
+
+Dans cette partie, on travaille avec des variables aléatoires réelles. Rappelons qu’une variable aléatoire est une application mesurable. Elle associe à chaque issue $\omega$ de $\Omega$ une valeur dans son ensemble d’arrivée. Quand cet ensemble est $\mathbb R$, on dit que la variable est réelle. On écrit
+
+$$
+\begin{aligned}
+X\colon (\Omega,\mathcal F)&\longrightarrow(\mathbb R,\mathcal B(\mathbb R)),\\
+\omega&\longmapsto X(\omega).
+\end{aligned}
+$$
+
+Par exemple, pour une issue $\omega$, on peut avoir $X(\omega)=3{,}17$. Bref, $X(\omega)$ est un nombre réel. Dans cette notation, $\mathcal F$ est la tribu des événements et $\mathcal B(\mathbb R)$ est la tribu des boréliens de $\mathbb R$.
+
+Que veut dire « mesurable » ? Prends un borélien $A$ de $\mathbb R$. Regarde toutes les issues qui donnent une valeur dans $A$. Cet ensemble s’appelle l’**image réciproque** de $A$ par $X$. On peut l’écrire de trois façons.
+
+$$
+\begin{aligned}
+X^{-1}(A)&=\{X\in A\}\\
+         &=\{\omega\in\Omega\mid X(\omega)\in A\}.
+\end{aligned}
+$$
+
+Dire que $X$ est mesurable, c’est dire que $X^{-1}(A)$ est un événement pour tout borélien $A$. On l’écrit aussi $X^{-1}\bigl(\mathcal B(\mathbb R)\bigr)\subseteq\mathcal F$.
+
+En pratique, prends un seuil $t\in\mathbb R$. Regarde l’image réciproque de $]-\infty,t]$.
+
+$$
+\begin{aligned}
+X^{-1}(]-\infty,t])&=\{X\le t\}\\
+                   &=\{\omega\in\Omega\mid X(\omega)\le t\}.
+\end{aligned}
+$$
+
+Il suffit de vérifier que cet ensemble appartient à $\mathcal F$ pour chaque $t$. Pourquoi ? Parce que les intervalles $]-\infty,t]$ engendrent $\mathcal B(\mathbb R)$.
+
+### La loi de $X$
+
+Dès qu’on a défini la variable, on veut la caractériser. On commence par sa loi, notée $\mathbb P_X$. Pour la définir, on part d’une probabilité $\mathbb P$ sur $(\Omega,\mathcal F)$. Elle associe à chaque événement $B\in\mathcal F$ un nombre $\mathbb P(B)$ dans $[0,1]$.
+
+Que fait la loi de $X$ ? Elle attribue une probabilité aux boréliens de $\mathbb R$, là où $X$ prend ses valeurs. Pour un borélien $A$, on revient aux issues qui donnent une valeur dans $A$. Puis on mesure leur probabilité avec $\mathbb P$.
+
+$$
+\begin{aligned}
+\mathbb P_X\colon \mathcal B(\mathbb R)&\longrightarrow[0,1],\\
+A&\longmapsto\mathbb P_X(A).
+\end{aligned}
+$$
+
+$$
+\mathbb P_X(A)=\mathbb P(X\in A)=\mathbb P\bigl(X^{-1}(A)\bigr).
+$$
+
+### La fonction de répartition de $X$
+
+Pour connaître la loi, on peut regarder une seule fonction. Pour chaque seuil $x$, demande-toi quelle est la probabilité que $X$ soit au plus égal à $x$. C’est la **fonction de répartition** $F_X\colon\mathbb R\to[0,1]$.
+
+$$
+\begin{aligned}
+F_X(x)&=\mathbb P(X\le x)\\
+      &=\mathbb P_X(]-\infty,x])\\
+      &=\mathbb P\bigl(X^{-1}(]-\infty,x])\bigr).
+\end{aligned}
+$$
+
+Toute variable aléatoire réelle a une fonction de répartition. Cette fonction est croissante au sens large et continue à droite. Elle détermine la loi de $X$. Par exemple, pour $a<b$, on a $\mathbb P(a<X\le b)=F_X(b)-F_X(a)$.
+
+### Quand $X$ possède une densité
+
+Certaines variables aléatoires réelles possèdent une densité. On dit alors que leur loi est **absolument continue** par rapport à la mesure de Lebesgue. Il existe dans ce cas une fonction mesurable $f_X\ge 0$ telle que, pour tout borélien $A$,
+
+$$
+\mathbb P_X(A)=\int_A f_X\,\mathrm d\lambda
+              =\int_A f_X(t)\,\mathrm dt,
+$$
+
+où $\lambda$ désigne la mesure de Lebesgue. Dans les exercices, quand on te propose une fonction $f$, vérifie qu’elle est mesurable, qu’elle est positive ou nulle et que son intégrale sur $\mathbb R$ vaut $1$. Ces conditions suffisent pour que $f$ soit une densité de probabilité.
+
+Et comment retrouve-t-on $F_X$ à partir de $f_X$ ? On prend $A=]-\infty,x]$ et on intègre.
+
+$$
+F_X(x)=\int_{-\infty}^{x}f_X(t)\,\mathrm dt.
+$$
+
+Cette formule donne une fonction de répartition continue. Et si on regarde la probabilité d’une valeur exacte ? Pour toute variable aléatoire réelle, cette probabilité est la hauteur du saut de $F_X$ au point $x$.
+
+$$
+\mathbb P(X=x)=F_X(x)-F_X(x^-),
+\qquad F_X(x^-)=\lim_{t\uparrow x}F_X(t).
+$$
+
+Ainsi, $\mathbb P(X=x)=0$ exactement quand $F_X$ est continue en $x$. Si $X$ a une densité, c’est vrai pour tout $x$. Pour reconnaître une loi à densité, ce qu’on cherche est l’écriture de $F_X$ sous la forme de l’intégrale ci-dessus.
+
+### Le théorème de transfert
+
+Après ça, on peut calculer des espérances et des moments. Pour cela, on utilise le **théorème de transfert**. Son idée est vraiment simple. Tu connais la loi de $X$ et tu veux calculer l’espérance de $h(X)$. Tu peux te servir directement de la loi de $X$.
+
+Supposons que $X$ ait une densité $f_X$ et que $h\colon\mathbb R\to\mathbb R$ soit mesurable. Vérifie d’abord que
+
+$$
+\int_{\mathbb R}|h(x)|f_X(x)\,\mathrm dx<+\infty.
+$$
+
+C’est important. Cette condition garantit que l’espérance est finie. Tu peux alors écrire
+
+$$
+\mathbb E[h(X)]=\int_{\mathbb R}h(x)f_X(x)\,\mathrm dx.
+$$
+
+Si $h$ est positive ou nulle, cette égalité vaut aussi lorsque les deux membres valent $+\infty$.
+
+#### Calculer les moments et la variance
+
+Pour un entier $p\ge 1$, prends $h(x)=x^p$. Vérifie d’abord que
+
+$$
+\mathbb E[|X|^p]=\int_{\mathbb R}|x|^p f_X(x)\,\mathrm dx<+\infty.
+$$
+
+Ensuite, tu peux calculer le moment d’ordre $p$.
+
+$$
+\mathbb E[X^p]=\int_{\mathbb R}x^p f_X(x)\,\mathrm dx.
+$$
+
+Pour la variance, vérifie que $\int_{\mathbb R} x^2f_X(x)\,\mathrm dx<+\infty$. Cela garantit aussi que $\mathbb E[|X|]$ est finie. Puis calcule
+
+$$
+\operatorname{Var}(X)=\mathbb E[X^2]-\bigl(\mathbb E[X]\bigr)^2.
+$$
+
+### Comment trouver la loi de $Y=h(X)$ ?
+
+Après ça, on change de question. On connaît la loi de $X$, par sa fonction de répartition ou par sa densité. On cherche la loi de $Y=h(X)$. On peut commencer par écrire $F_Y(y)=\mathbb P(h(X)\le y)$. Il faut alors trouver les valeurs de $X$ qui vérifient l’inégalité.
+
+#### Faire un changement de variable
+
+Supposons que $X$ ait une densité $f_X$ et que $\mathbb P(X\in I)=1$, avec $I=]a,b[$. Pour définir $Y$ sur tout $\Omega$, on peut prolonger $h$ par $0$ en dehors de $I$.
+
+Sur $I$, on suppose que $h$ est strictement monotone, de classe $C^1$, et que $h'(x)\ne 0$ pour tout $x\in I$. Sa réciproque $h^{-1}$ est alors de classe $C^1$ sur $J=h(I)$.
+
+Pour $y\in J$, on obtient une densité de $Y$ en calculant
+
+$$
+f_Y(y)=f_X\bigl(h^{-1}(y)\bigr)\,\bigl|(h^{-1})'(y)\bigr|.
+$$
+
+On pose $f_Y(y)=0$ en dehors de $J$. Pourquoi la valeur absolue ? Si $h$ décroît, elle inverse l’ordre des bornes. La longueur de l’intervalle reste positive.
+
+#### Calculer la dérivée de la réciproque
+
+Pour utiliser cette formule, il faut trouver la réciproque et savoir dériver une composée. Supposons que $v$ soit dérivable en $x$ et que $u$ soit dérivable en $v(x)$. On applique d’abord $v$, puis $u$. La règle de la chaîne (*chain rule*) donne
+
+$$
+(u\circ v)'(x)=u'(v(x))\,v'(x).
+$$
+
+Au premier ordre, la première pente dit comment change $v(x)$. La seconde dit comment cette variation change $u(v(x))$. Les deux pentes se multiplient.
+
+Comment s’en servir pour dériver $h^{-1}$ ? On part de $h(h^{-1}(y))=y$. On dérive des deux côtés pour obtenir
+
+$$
+h'\bigl(h^{-1}(y)\bigr)(h^{-1})'(y)=1.
+$$
+
+Comme $h'$ ne s’annule pas sur $I$, on peut diviser par $h'\bigl(h^{-1}(y)\bigr)$. On trouve
+
+$$
+(h^{-1})'(y)=\frac{1}{h'\bigl(h^{-1}(y)\bigr)}.
+$$
+
+#### La méthode de la fonction muette
+
+Voici une dernière façon de déterminer la densité de $Y$. Prends une fonction $\varphi\colon\mathbb R\to\mathbb R$ continue et bornée. On calcule d’abord l’espérance avec le théorème de transfert.
+
+$$
+\begin{aligned}
+\mathbb E[\varphi(Y)]
+&=\mathbb E[\varphi(h(X))]\\
+&=\int_I \varphi(h(x))\,f_X(x)\,\mathrm dx.
+\end{aligned}
+$$
+
+Ensuite, on fait le changement de variable $y=h(x)$. Cherche une même fonction mesurable $g\ge 0$ qui permette d’écrire, pour toute fonction $\varphi$ continue et bornée,
+
+$$
+\mathbb E[\varphi(Y)]=\int_{\mathbb R}\varphi(y)\,g(y)\,\mathrm dy.
+$$
+
+En prenant $\varphi=1$, tu retrouves que l’intégrale de $g$ vaut $1$. Les intégrales contre toutes les fonctions continues et bornées déterminent la loi de $Y$. Donc $g$ est une densité de $Y$. Quel beau théorème !
 
 ## Exercice 1
 
 Une variable aléatoire $X$ possède la fonction de densité
 
 $$
-f(x) = c x \quad \text{pour } 0 < x < 1.
+f(x) = c x \quad \text{pour } 0 < x < 1, \quad \text{et } f(x)=0 \text{ ailleurs}.
 $$
 
 1. Trouver la valeur de $c$.  
@@ -17,7 +216,11 @@ $$
 3. Calculer $\mathbb{E}(X)$.  
 4. Calculer la fonction génératrice des moments de $X$.
 
-## Correction — Exercice 1
+### Correction — Exercice 1
+
+::: {.td-method}
+La constante $c$ fixe l’aire totale sous la courbe. Une fois la densité normalisée, les autres questions se ramènent à intégrer sur le support, en ajoutant le facteur correspondant à la probabilité, au moment ou à la fonction génératrice.
+:::
 
 On considère la densité
 
@@ -75,7 +278,7 @@ $$
 3. Calcul de $\mathbb{E}(X)$
 
 $$
-\mathbb{E}(X) = 
+\mathbb{E}(X)
 = \int_{-\infty}^{+\infty} x \, f(x) \, dx
 = \int_0^1 x \cdot 2x \, dx
 = \int_0^1 2x^2 \, dx.
@@ -175,6 +378,10 @@ M_X(t) =
 }
 $$
 
+::: {.td-takeaway}
+**À retenir.** La densité vaut $2x$ sur $]0,1[$. Une probabilité est l’aire de cette densité, et l’espérance pondère cette aire par $x$.
+:::
+
 ## Exercice 2
 
 Soit la fonction définie par  
@@ -185,7 +392,11 @@ pour $x \in [0,1]$, et $0$ sinon.
 
 2. Déterminer la fonction de répartition de cette loi et sa médiane.
 
-## Exercice 2 — Correction
+### Exercice 2 — Correction
+
+::: {.td-method}
+L’aire totale fixe $c$. L’aire accumulée de 0 à $x$ donne ensuite $F(x)$. Pour trouver le point qui coupe cette aire en deux, on peut exploiter la symétrie autour de $\tfrac12$.
+:::
 
 On considère la fonction :
 
@@ -257,54 +468,14 @@ $$
 
 ---
 
-Médiane
+#### Retrouver la médiane par symétrie
 
-La médiane $m$ vérifie :
-
+Sur $[0,1]$, la densité normalisée vérifie $f(1-x)=6(1-x)x=f(x)$. Les deux demi-intervalles $[0,1/2]$ et $[1/2,1]$ ont donc la même masse. Comme la densité est strictement positive sur $]0,1[$, la fonction de répartition y est strictement croissante et la médiane est unique.
 $$
-F(m) = 0.5.
-$$
-
-Donc :
-
-$$
-3m^2 - 2m^3 = \frac12.
+m=\frac12,\qquad F(m)=\frac12.
 $$
 
-Soit :
-
-$$
-2m^3 - 3m^2 + \frac12 = 0.
-$$
-
-Ceci est équivalent à :
-
-$$
-4m^3 - 6m^2 + 1 = 0.
-$$
-
-C'est une équation polynomiale du troisième degré.
-Une racine m de cette équation se trouve dans l'intervalle [0,1].
-
-Etant donné une telle équation, les racines s'écrivent comme le rapport des diviseurs du terme constant sur les diviseurs du coefficient dominant, qui est 4 dans ce cas.
-Les diviseurs de 1 sont $\pm 1$, et les diviseurs de 4 sont $\pm 1, \pm 2, \pm 4$.
-Donc les racines rationnelles possibles sont $\pm 1, \pm \frac{1}{2}, \pm \frac{1}{4}$.
-
-On doit choisir parmi ces valeurs celles qui sont dans l'intervalle [0,1], c'est-à-dire $1, \frac{1}{2}, \frac{1}{4}$.
-
-En testant ces valeurs dans l'équation, on trouve que la racine dans l'intervalle [0,1] est :
-$$
-m = \frac{1}{2}
-$$
-
-Donc la médiane est :
-$$
-\boxed{m = \frac{1}{2}}.
-$$
-
-Une autre méthode pour déterminer la médiane consiste à remarquer que la fonction de densité admet la droite d'équation $x = \frac{1}{2}$ comme axe de symétrie.
-
-Pour ce faire, on peut soit tracer la fonction de densité : 
+Le graphique montre les deux moitiés de la densité et leur axe de symétrie.
 
 ```{python}
 
@@ -331,10 +502,9 @@ plt.show()
 
 ```
 
-Lorsque que la droite d'équation $x = a$, est un axe de symétrie pour une fonction $f$, dérivable, alors $f'(a) = 0$.
-
-Et dans notre cas, on trouve bien $f'(\frac{1}{2}) = 0$.
-Et $a = \frac{1}{2}$ est la médiane recherchée.
+::: {.td-takeaway}
+**À retenir.** La symétrie répartit la masse en deux moitiés de part et d’autre de $1/2$. La positivité de la densité à l’intérieur du support rend cette médiane unique.
+:::
 
 ## Exercice 3
 
@@ -354,7 +524,11 @@ $$
 
 3) Donner une densité de $X$.
 
-## Correction Exercice 3
+### Correction Exercice 3
+
+::: {.td-method}
+La fonction proposée décrit la proportion d’individus pour lesquels l’événement s’est déjà produit au temps $x$. On vérifie d’abord qu’une telle lecture est possible, puis on passe de la fonction de répartition aux probabilités et à la densité.
+:::
 
 1) La fonction $F$ est croissante, continue sur $\mathbb{R}$, avec  
 $\displaystyle \lim_{x \to -\infty} F(x) = 0$  
@@ -370,7 +544,7 @@ C’est donc bien une fonction de répartition.
 $$
 \mathbb{P}(X \ge 12)
 = 1 - F(12)
-= 55.3\%.
+\approx 55{,}3\,\%.
 $$
 
 ---
@@ -381,9 +555,13 @@ $$
 f(x) =
 \begin{cases}
 0, & x \le 0, \\[6pt]
-0.03\, x^{0.2} e^{-0.03 x^{1.2}}, & x > 0.
+0.036\, x^{0.2} e^{-0.03 x^{1.2}}, & x > 0.
 \end{cases}
 $$
+
+::: {.td-takeaway}
+**À retenir.** La fonction de répartition donne la probabilité cumulée jusqu’à un temps donné. Sa dérivée donne la densité sur la partie continue du support.
+:::
 
 ## Exercice 4
 
@@ -395,7 +573,11 @@ Soit la fonction $F$ définie par $F(x) = 1 - \exp(-x/2)$ pour $x > 0$, et $0$ s
 
 ---
 
-## Correction Exercice 4
+### Correction Exercice 4
+
+::: {.td-method}
+Une fois $F$ identifiée comme fonction de répartition, la même formule se lit dans deux sens. On fixe une probabilité pour trouver un quantile, ou on fixe deux bornes pour calculer la probabilité entre elles.
+:::
 
 1)  
 Une fonction de répartition doit être croissante, cadlag (continue à droite, limites à gauche), avec
@@ -457,14 +639,18 @@ Par définition de la fonction de répartition,
 $$
 \mathbb{P}(1 < X \le 2)
 = F(2) - F(1)
-= \exp\left(-\frac{1}{2}\right) - \exp(-1).
-= 0.238.
+= \exp\left(-\frac{1}{2}\right) - \exp(-1)
+\approx 0{,}239.
 $$
+
+::: {.td-takeaway}
+**À retenir.** Un quantile se calcule en résolvant $F(x)=p$ ici, tandis que la masse de $]a,b]$ se calcule en soustrayant $F(a)$ à $F(b)$.
+:::
 
 ## Exercice 5
 
 Soient $Y$ et $Z$ deux variables aléatoires réelles.  
-Soit $U$ une variable aléatoire indépendante de $Y$ et de $Z$, suivant une loi de Bernoulli de paramètre $\alpha > 0$.
+Soit $U$ une variable aléatoire indépendante de $Y$ et de $Z$, suivant une loi de Bernoulli de paramètre $\alpha\in]0,1[$.
 
 Soit $X$ la variable aléatoire définie par
 
@@ -476,7 +662,7 @@ Z & \text{si } U = 0.
 \end{cases}
 $$
 
-Autrement dit, $X = Y$ avec probabilité $\alpha$ et $X = Z$ avec probabilité $1 - \alpha$.  
+$U$ sélectionne la composante $Y$ avec probabilité $\alpha$ et la composante $Z$ avec probabilité $1-\alpha$.
 On dit que la loi de $X$ est un *mélange de deux distributions*, ce que l’on note
 
 $$
@@ -523,11 +709,15 @@ et $\mathbb{P}_{\text{cont}}$ est une loi de probabilité continue, qu’on dét
 
 ### Correction Exercice 5
 
+::: {.td-method}
+La Bernoulli $U$ choisit quelle loi on observe. Conditionner sur la valeur de $U$ revient à calculer la probabilité dans chaque branche, puis à pondérer ces deux contributions.
+:::
+
 1) Montrons que $F_X(x) = \alpha F_Y(x) + (1 - \alpha)F_Z(x)$.
 
 Nous savons que si $U = 1$, alors $X = Y$, et si $U = 0$, alors $X = Z$. De ce fait, pour exprimer la fonction de répartition de $X$, en fonction de celles de $Y$ et $Z$, nous devons parvenir à conditionner la variable aléatoire $X$ en fonction de la variable aléatoire $U$. 
 
-Pour cela, nous utilisons la formule des probabilités totales, suivi par la formule de Bayes.
+On décompose l’événement selon les deux valeurs de $U$.
 
 $$
 F_X(x) = \mathbb{P}(X \le x)
@@ -535,7 +725,7 @@ F_X(x) = \mathbb{P}(X \le x)
 = \mathbb{P}(X \le x \cap \{U = 1\}) + \mathbb{P}(X \le x \cap \{U = 0\}).
 $$
 
-Nous utilisons ensuite la formule de Bayes pour chaque terme :
+Pour chaque intersection, on utilise la définition de la probabilité conditionnelle.
 
 $$
 F_X(x) = \mathbb{P}(X \le x \mid U = 1) \mathbb{P}(U = 1)
@@ -702,10 +892,10 @@ $$
 \mathbb{P_{dis}(X = 0)} + \mathbb{P_{dis}(X = 1)} + \mathbb{P_{dis}(X = 5)} = 1.
 $$
 
-Dans ce cas, nous obtenons :
+On obtient donc
 
 $$
-\alpha = \mathbb{P_X(X = 0)} + \mathbb{P_X(X = 1)} + \mathbb{P_X(X = 5)}.
+\alpha = \mathbb P(X=0)+\mathbb P(X=1)+\mathbb P(X=5).
 $$
 
 Calculons les probabilités aux points de discontinuité à l'aide de la fonction de répartition $F_X$.
@@ -722,7 +912,7 @@ $$
 \mathbb{P_X(X = 5)} = F_X(5) - F_X(5^-) = 1 - \frac{3}{4} = \frac{1}{4}.
 $$
 
-Et nous obtenons la loi de $P_{dis}$ :
+Les trois masses donnent $\alpha=1/8+3/8+1/4=3/4$. En divisant chaque masse par $\alpha$, on obtient la loi discrète.
 
 $$
 \mathbb{P_{dis}(X = 0)} = \frac{\frac{1}{8}}{\alpha} = \frac{1}{6},
@@ -768,7 +958,7 @@ x - 1 & \text{si } x \in [1,2[,\\[8pt]
 \end{cases}
 $$
 
-On peut vérifier que cette fonction est bien une fonction de répartition (croissante, continue, avec des limites 0 et 1 aux extrémités). Elle est dérivable sur $\mathbb{R}$ avec une densité associée donnée par :
+Cette fonction de répartition s’obtient en intégrant la densité suivante.
 
 $$
 f_{\text{cont}}(x) =
@@ -783,9 +973,13 @@ Ce qui correspond à la densité d'une variable aléatoire uniformément distrib
 
 ---
 
+::: {.td-takeaway}
+**À retenir.** Un mélange pondère des fonctions de répartition entières. Quand les deux composantes ont des densités, leurs densités s’additionnent avec les mêmes poids.
+:::
+
 ## Exercice 6
 
-Soit $X$ une variable aléatoire suivant une loi uniforme sur $[0,1]$, et soit
+Soit $X$ une variable aléatoire suivant une loi uniforme sur $[0,1]$. Comme $X<1$ presque sûrement, on peut poser
 
 $$
 Y = -\theta \ln(1 - X)
@@ -794,7 +988,11 @@ $$
 avec $\theta > 0$.  
 Déterminer la fonction de répartition et la densité de $Y$.
 
-## Correction Exercice 6
+### Correction Exercice 6
+
+::: {.td-method}
+La transformation étire l’intervalle $[0,1[$ sur la demi-droite positive. Comme elle est croissante, on peut revenir à $X$ en inversant l’inégalité $Y\le y$. Les autres méthodes de changement de variable donnent le même résultat.
+:::
 
 L’objectif de l’exercice est que vous soyez capables de maîtriser les différentes techniques de calcul de la densité pour une fonction d’une v.a.  
 
@@ -898,13 +1096,6 @@ Soit $\varphi$ une fonction continue bornée. Alors :
 $$
 \mathbb{E}\{\varphi(Y)\}
 = \mathbb{E}\{\varphi(-\theta\ln(1-X))\}
-= \int_{\mathbb{R}} \varphi(-\theta\ln(1-x)) f_X(x)\, dx.
-$$
-
-Comme $X\sim \text{Unif}(0,1)$ :
-
-$$
-\mathbb{E}\{\varphi(Y)\}
 = \int_0^1 \varphi(-\theta\ln(1-x))\, dx.
 $$
 
@@ -932,6 +1123,9 @@ $$
 f_Y(y) = \frac{1}{\theta} e^{-y/\theta},\qquad y\ge 0.
 $$
 
+::: {.td-takeaway}
+**À retenir.** La transformation $-\theta\ln(1-X)$ convertit une uniforme en une exponentielle de moyenne $\theta$. C’est un exemple de simulation par inversion.
+:::
 
 ## Exercice 7
 
@@ -941,7 +1135,11 @@ Soit $X$ une variable aléatoire de densité $f_X(x) = 2x$ pour $x \in [0,1]$ et
 
 2. Déterminer la fonction de répartition et la densité de $Z = \ln(1/X)$.
 
-## Correction Exercice 7
+### Correction Exercice 7
+
+::: {.td-method}
+L’inverse transforme l’ordre et envoie les petites valeurs de $X$ vers de grandes valeurs de $Y$. Le logarithme change à nouveau le support. Les extrémités possibles de chaque variable guident la lecture de sa fonction de répartition.
+:::
 
 1. Fonction de répartition et densité de $Y = 1/X$
 
@@ -955,7 +1153,7 @@ Calculons la fonction de répartition de $Y$.
 
 La fonction de répartition se calcule toujours sur l'ensemble $\mathbb{R}$.
 
-soit $y \in \mathbb{R}$,
+Pour $y<1$, on a $F_Y(y)=0$ puisque $Y\ge 1$ presque sûrement. Pour $y\ge 1$, on peut prendre l’inverse de chaque côté de l’inégalité.
 
 $$
 F_Y(y) = \mathbb{P}(Y \le y)
@@ -970,11 +1168,7 @@ $$
 
 Donc :
 
-si $y < 1$, alors $\frac{1}{y} > 1$ et donc $F_X\left(\frac{1}{y}\right) = 1$, donc
-$$
-F_Y(y) = 0.
-$$
-si $y \ge 1$, alors $\frac{1}{y} \in [0,1]$ et donc
+Comme $\frac{1}{y}\in]0,1]$, on a
 $$
 F_X\left(\frac{1}{y}\right) = \left(\frac{1}{y}\right)^2 = \frac{1}{y^2},
 $$
@@ -994,7 +1188,7 @@ $$
 
 Calculons la densité de $Y$.
 Pour $y < 1$, $F_Y(y) = 0$, donc $f_Y(y) = 0$.
-Pour $y \ge 1$,
+Pour $y > 1$,
 $$
 f_Y(y) = \frac{d}{dy} F_Y(y)
 = \frac{d}{dy} \left(1 - \frac{1}{y^2}\right)
@@ -1014,11 +1208,6 @@ Soit $\varphi$ une fonction continue bornée. Alors :
 $$
 \mathbb{E}\{\varphi(Y)\}
 = \mathbb{E}\{\varphi(1/X)\}
-= \int_{\mathbb{R}} \varphi(1/x) f_X(x)\, dx.
-$$
-Comme $X$ a pour densité $f_X(x) = 2x$ pour $x \in [0,1]$ et $0$ sinon, on a :
-$$
-\mathbb{E}\{\varphi(Y)\}
 = \int_0^1 \varphi(1/x) 2x\, dx.
 $$
 Avec le changement de variable :
@@ -1032,7 +1221,7 @@ $$
 on obtient :
 $$
 \mathbb{E}\{\varphi(Y)\}
-= \int_1^{+\infty} \varphi(y) 2 \cdot \frac{1}{y} \cdot \left(-\frac{1}{y^2}\right) dy
+= \int_{+\infty}^{1} \varphi(y) 2 \cdot \frac{1}{y} \cdot \left(-\frac{1}{y^2}\right) dy
 = \int_1^{+\infty} \varphi(y) \frac{2}{y^3}\, dy
 = \int_{\mathbb{R}} \varphi(y) f_Y(y)\, dy,
 $$
@@ -1096,7 +1285,7 @@ $$
 
 Calculons la densité de $Z$.
 Pour $z < 0$, $F_Z(z) = 0$, donc $f_Z(z) = 0$.
-Pour $z \ge 0$,
+Pour $z > 0$,
 $$
 f_Z(z) = \frac{d}{dz} F_Z(z)
 = \frac{d}{dz} \left(1 - e^{-2z}\right)
@@ -1118,11 +1307,6 @@ Soit $\varphi$ une fonction continue bornée. Alors :
 $$
 \mathbb{E}\{\varphi(Z)\}
 = \mathbb{E}\{\varphi(\ln(1/X))\}
-= \int_{\mathbb{R}} \varphi(\ln(1/x)) f_X(x)\, dx.
-$$
-Comme $X$ a pour densité $f_X(x) = 2x$ pour $x \in [0,1]$ et $0$ sinon, on a :
-$$
-\mathbb{E}\{\varphi(Z)\}
 = \int_0^1 \varphi(\ln(1/x)) 2x\, dx.
 $$
 Avec le changement de variable :
@@ -1136,7 +1320,7 @@ $$
 on obtient :
 $$
 \mathbb{E}\{\varphi(Z)\}
-= \int_0^{+\infty} \varphi(z) 2 \cdot e^{-z} \cdot \left(-e^{-z}\right) dz
+= \int_{+\infty}^{0} \varphi(z) 2 \cdot e^{-z} \cdot \left(-e^{-z}\right) dz
 = \int_0^{+\infty} \varphi(z) 2 e^{-2z}\, dz
 = \int_{\mathbb{R}} \varphi(z) f_Z(z)\, dz,
 $$
@@ -1149,12 +1333,20 @@ f_Z(z) =
 \end{cases}
 $$
 
+::: {.td-takeaway}
+**À retenir.** Avec l’inverse, la borne inférieure devient 1. Après le logarithme, elle devient 0. Ces bornes déterminent où les densités peuvent être non nulles.
+:::
+
 ## Exercice 8
 
 Soit $X$ une variable aléatoire suivant une loi normale centrée réduite.  
 Déterminer la loi, l’espérance et la variance des variables aléatoires $|X|$, $X^2$ et $e^X$.
 
-## Correction Exercice 8
+### Correction Exercice 8
+
+::: {.td-method}
+La valeur absolue et le carré regroupent des valeurs opposées de $X$, tandis que l’exponentielle conserve l’ordre et n’a qu’un antécédent. Cette différence indique comment construire chaque densité. Les moments se déduisent ensuite de la loi normale.
+:::
 
 1) Loi, espérance et variance de $|X|$
 
@@ -1169,7 +1361,7 @@ Soit $\varphi$ une fonction continue bornée. Alors :
 
 $$
 \mathbb{E}\{\varphi(|X|)\}
-= \int_{\mathbb{R}} \varphi(|x|) f_X(x)\, dx.
+= \int_{\mathbb{R}} \varphi(|x|) f_X(x)\, dx
 = \int_{-\infty}^0 \varphi(-x) f_X(x)\, dx + \int_0^{+\infty} \varphi(x) f_X(x)\, dx.
 $$
 
@@ -1244,8 +1436,8 @@ On en déduit que la densité de $X^2$ est donnée par :
 $$
 f_{X^2}(y) =
 \begin{cases}
-\frac{1}{\sqrt{2\pi y}} e^{-y/2}, & y \ge 0, \\[6pt]
-0, & y < 0.
+\frac{1}{\sqrt{2\pi y}} e^{-y/2}, & y > 0, \\[6pt]
+0, & y \le 0.
 \end{cases}
 $$
 
@@ -1351,7 +1543,7 @@ $$
 = e^{t^2/2} \cdot \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{+\infty} e^{-\frac{1}{2}(x - t)^2}\, dx.
 $$
 
-La dernière intégrale est égale à $1$ car c’est l’intégrale de la densité d’une loi normale centrée réduite. Donc,
+Avec la substitution $s=x-t$, l’intégrale multipliée par $1/\sqrt{2\pi}$ vaut $1$. On intègre en effet la densité normale centrée réduite sur $\mathbb R$. Donc,
 $$
 M_X(t) = e^{t^2/2}.
 $$
@@ -1368,6 +1560,9 @@ $$
 = e^{2} - e^{1} = e(e - 1).
 $$
 
+::: {.td-takeaway}
+**À retenir.** Les transformations donnent une loi demi-normale, une loi du khi-deux à un degré de liberté et une loi log-normale. La symétrie de $X$ explique les deux antécédents dans les deux premiers cas.
+:::
 
 ## Exercice 9
 
@@ -1407,9 +1602,13 @@ Montrer que, pour tout entier $p \ge 1$, $X$ admet un moment d’ordre $p$, et d
 
 4) En déduire l’espérance et la variance de $X$.
 
-## Correction Exercice 9
+### Correction Exercice 9
 
- 1) Loi de $U$ et de $U^2$
+::: {.td-method}
+La famille bêta apparaît déjà quand on met au carré une uniforme. Pour aller des densités aux moments, on compare les intégrales de normalisation dont un paramètre a été augmenté.
+:::
+
+1) Loi de $U$ et de $U^2$
 
 La variable aléatoire $U$ suit une loi uniforme sur $[0,1]$.  
 Sa densité vaut donc :
@@ -1441,7 +1640,11 @@ $$
 Ainsi, la densité de $Y = U^2$ est :
 
 $$
-f_Y(y) = \frac{1}{2\sqrt{y}} \, 1_{]0,1]}(y).
+f_Y(y)=
+\begin{cases}
+\dfrac{1}{2\sqrt y}, & 0<y<1,\\[6pt]
+0, & \text{ailleurs}.
+\end{cases}
 $$
 
 On reconnaît une loi Beta de paramètres :
@@ -1548,7 +1751,7 @@ Pour $p \ge 1$, on a :
 $$
 \mathbb{E}(X^p)
 = \int_0^1 x^p f_X(x)\, dx
-= \frac{\int_0^1 x^{a+p-1}(1-t)^{b-1} dt}{\int_0^1 t^{a-1}(1-t)^{b-1} dt}
+= \frac{\int_0^1 t^{a+p-1}(1-t)^{b-1} dt}{\int_0^1 t^{a-1}(1-t)^{b-1} dt}
 $$
 
 soit :
@@ -1562,14 +1765,14 @@ En utilisant l’identité montrée précédemment :
 
 $$
 \frac{B(a+p,b)}{B(a,b)}
-= \frac{(a+p-1)!}{(a-1)!} \times \frac{(a+b-1)!}{(a+b+p-1)!}.
+= \prod_{j=0}^{p-1}\frac{a+j}{a+b+j}.
 $$
 
 ---
 
-### 4) Espérance et variance
+#### 4) Espérance et variance
 
-#### Espérance
+##### Espérance
 
 $$
 \mathbb{E}(X)
@@ -1577,7 +1780,7 @@ $$
 = \frac{a}{a+b}.
 $$
 
-#### Moment d’ordre 2
+##### Moment d’ordre 2
 
 $$
 \mathbb{E}(X^2)
@@ -1585,7 +1788,7 @@ $$
 = \frac{a(a+1)}{(a+b)(a+b+1)}.
 $$
 
-#### Variance
+##### Variance
 
 $$  
 \begin{aligned}
@@ -1603,6 +1806,9 @@ $$
 = \frac{ab}{(a+b)^2 (a+b+1)}.
 $$
 
+::: {.td-takeaway}
+**À retenir.** Normaliser la densité au paramètre $a+p$ revient à intégrer le terme $x^p$ sous la densité au paramètre $a$. Les moments s’écrivent donc comme des rapports d’intégrales bêta.
+:::
 
 ## Exercice 10
 
@@ -1641,7 +1847,11 @@ Déterminer l’expression de $h_X(x)$.
 
 4. En déduire l’espérance et la variance de $X$.
 
-## Correction Exercice 10
+### Correction Exercice 10
+
+::: {.td-method}
+Dans un modèle de durée de vie, la probabilité de survivre jusqu’à $x$ et le risque instantané à cet instant répondent à deux questions différentes. La substitution $u=\alpha x^\beta$ relie ensuite les moments de la durée à la fonction Gamma.
+:::
 
 1) Fonction de répartition
 
@@ -1674,8 +1884,9 @@ $$
 
 2) Fonction de défaillance (hazard rate)
 
-Pour $x < 0$, $h_X(x) = 0$.  
-Pour $x \ge 0$ :
+Pour $x \le 0$, $h_X(x) = 0$ avec la densité choisie dans l’énoncé.
+
+Pour $x > 0$ :
 
 $$
 h_X(x)
@@ -1686,7 +1897,7 @@ $$
 
 ---
 
-3) Moment d’ordre \(p\)
+3) Moment d’ordre $p$
 
 On veut montrer que :
 
@@ -1696,7 +1907,7 @@ $$
 = \alpha \beta \int_0^{+\infty} x^{p + \beta - 1} e^{-\alpha x^\beta} \, dx.
 $$
 
-La fonction est intégrable pour tout $p \ge 1$ car :
+Pour $p\ge 1$, on a $p+\beta-1>-1$, ce qui assure l’intégrabilité près de $0$. À l’infini, on utilise
 
 $$
 e^{-\alpha x^\beta} = o\!\left( \frac{1}{x^{p+\beta+1}} \right),
@@ -1720,7 +1931,7 @@ Alors :
 $$
 \mathbb{E}(X^p)
 = \alpha \beta \int_0^{+\infty}
-\left( \frac{y}{\alpha} \right)^{\frac{p+\beta}{\beta}}
+\left( \frac{y}{\alpha} \right)^{\frac{p+\beta-1}{\beta}}
 e^{-y}
 \cdot \frac{1}{\beta} \alpha^{-1/\beta} y^{1/\beta - 1}
 \, dy.
@@ -1770,6 +1981,10 @@ $$
 \Gamma^2\!\left( 1 + \frac{1}{\beta} \right).
 $$
 
+::: {.td-takeaway}
+**À retenir.** Le taux de défaillance $h(x)=\alpha\beta x^{\beta-1}$ croît pour $\beta>1$, décroît pour $\beta<1$ et reste constant pour $\beta=1$.
+:::
+
 ## Exercice 11
 
 Soient $\theta > 0$ et $X$ une variable aléatoire à densité $f_\theta$ définie par
@@ -1798,7 +2013,11 @@ Soit également $n \ge 2$ et $X_1, \ldots, X_n$ des variables aléatoires indép
 
 5. Calculer $\mathbb{E}(M_n)$ et $V(M_n)$.
 
-## Correction Exercice 11
+### Correction Exercice 11
+
+::: {.td-method}
+La moyenne utilise toutes les observations, tandis que le maximum ne retient que la plus grande. Pour le maximum, l’événement $M_n\le x$ se produit exactement quand toutes les observations sont au plus égales à $x$.
+:::
 
 1) Constante de normalisation et loi de $X$
 
@@ -1909,7 +2128,7 @@ On dérive la fonction de répartition :
 $$
 f_{M_n}(x)
 = \frac{d}{dx} \left( \frac{x^{2n}}{\theta^{2n}} \right)
-= \frac{2n \, x^{2n-1}}{\theta^{2n}}, \qquad x \in [0,\theta].
+= \frac{2n \, x^{2n-1}}{\theta^{2n}}, \qquad x \in ]0,\theta[.
 $$
 
 Sinon, $f_{M_n}(x) = 0$.
@@ -1935,7 +2154,7 @@ $$
 = \frac{2n}{2n+1} \theta.
 $$
 
-Calcul de \(\mathbb{E}(M_n^2)\) :
+Calculons $\mathbb{E}(M_n^2)$.
 
 $$
 \mathbb{E}(M_n^2)
@@ -1963,6 +2182,9 @@ V(M_n)
 - \left( \frac{2n}{2n+1} \right)^2 \right).
 $$
 
+::: {.td-takeaway}
+**À retenir.** L’indépendance transforme l’événement définissant le maximum en $F_X(x)^n$. Une dérivation suffit ensuite pour obtenir sa densité.
+:::
 
 ## Exercice 15
 
@@ -1979,126 +2201,39 @@ $$
 
 3. En déduire que $Z = \max(X, 0)$ admet un moment d’ordre 2 et calculer son espérance et sa variance.
 
-## Correction Exercice 15
+### Correction Exercice 15
+
+::: {.td-method}
+Prendre le minimum entre $X$ et 0 laisse les valeurs négatives en place et rassemble toutes les valeurs positives en 0. On lit la loi en distinguant cette masse ponctuelle de la partie continue, puis on exploite la symétrie pour traiter le maximum.
+:::
 
 1) Loi de $Y = \min(X, 0)$
 
-Nous utilisons la méthode de la fonction muette pour déterminer la densité de $Y$.
-
-Soit $\varphi$ une fonction continue bornée. Alors :
+Utilisons la méthode de la fonction muette. Pour toute fonction $\varphi$ continue et bornée, on décompose l’intégrale en deux parties.
 
 $$
-\mathbb{E}\{\varphi(Y)\}
-= \int_{\mathbb{R}} \varphi(\min(x, 0)) f_X(x)\, dx.
-$$
-On décompose l’intégrale en deux parties :
-
-$$
-\mathbb{E}\{\varphi(Y)\}
-= \int_{-\infty}^0 \varphi(x) f_X(x)\, dx
-+ \int_0^{+\infty} \varphi(0) f
-_X(x)\, dx.
+\begin{aligned}
+\mathbb E[\varphi(Y)]
+&=\int_{-\infty}^{0}\varphi(x)f_X(x)\,\mathrm dx
+  +\varphi(0)\int_{0}^{+\infty}f_X(x)\,\mathrm dx\\
+&=\int_{-\infty}^{0}\varphi(x)f_X(x)\,\mathrm dx
+  +\tfrac12\varphi(0).
+\end{aligned}
 $$
 
-Donc,
-$$
-\mathbb{E}\{\varphi(Y)\}
-= \int_{-\infty}^0 \varphi(y) f_X(y)\, dy
-+ \varphi(0) \int_0^{+\infty} f_X(x)\, dx.
-$$
+Par symétrie de la loi normale, la probabilité que $X\ge 0$ vaut $1/2$. La loi de $Y$ a donc une partie continue, de densité $f_X$ sur $]-\infty,0[$, et un atome de masse $1/2$ en $0$. C’est une loi mixte.
 
-Nous savons que $X$ suit une loi normale centrée réduite, donc :
-$$
-\int_0^{+\infty} f_X(x)\, dx = \frac{1}{2}.
-$$
+On peut aussi lire cette loi dans la fonction de répartition. Si $y<0$, l’événement $\{Y\le y\}$ est égal à $\{X\le y\}$. Si $y\ge 0$, on a $Y\le y$ presque sûrement. Ainsi,
 
-Ainsi,
 $$
-\mathbb{E}\{\varphi(Y)\}
-= \int_{-\infty}^0 \varphi(y) f_X(y)\, dy
-+ \frac{1}{2} \varphi(0).
-$$
-On en déduit que la densité de $Y$ est donnée par :
-$$
-f_Y(y) =
+F_Y(y)=
 \begin{cases}
-f_X(y), & y < 0, \\[6pt]
-\frac{1}{2}, & y = 0, \\[6pt]
-0, & y > 0.
+F_X(y), & y<0,\\[6pt]
+1, & y\ge 0.
 \end{cases}
 $$
 
-On aurait aussi pu écrire la fonction de répartition de $Y$ :
-
-On sait que le support de $Y$ est $(-\infty, 0]$.
-
-Pour $y < 0$,
-$$
-F_Y(y)
-= P(Y \le y)
-= P(\min(X, 0) \le y)
-= P(X \le y). 
-= F_X(y).
-$$
-
-Car lorsque $y < 0$, l’événement $\{\min(X, 0) \le y\}$ est équivalent à l’événement $\{X \le y\}$.
-
-On peut aussi le voir ainsi :
-$$
-= P(\min(X, 0) \le y | X \le 0) P(X \le 0) + P(\min(X, 0) \le y | X > 0) P(X > 0)
-$$
-
-$$
-= P(X \le y | X \le 0) \cdot \frac{1}{2} + 0 \cdot \frac{1}{2}
-$$
-
-$$
-= \frac{1}{2} P(X \le y | X \le 0)
-= \frac{1}{2} \cdot \frac{P(X \le y)}{P(X \le 0)}
-= P(X \le y).
-$$
-
-Et
-
-pour $y >= 0$,
-$$
-F_Y(y)
-= P(Y \le y)
-= P(\min(X, 0) \le y)
-= 1.
-$$
-
-Donc la fonction de répartition de $Y$ est donnée par :
-$$
-F_Y(y) =
-\begin{cases}
-F_X(y), & y < 0, \\[6pt]
-1, & y \ge 0.
-\end{cases}
-$$
-
-Et la densité de $Y$ est la dérivée de $F_Y$ :
-$$
-f_Y(y) =
-\begin{cases}
-f_X(y), & y < 0, \\[6pt]
-0, & y > 0.
-\end{cases}
-$$
-
-Pour $y = 0$, 
-on a $P(Y = 0) = P(X > 0) = \frac{1}{2}$.
-
-Donc la densité de $Y$ est bien :
-
-$$
-f_Y(y) =
-\begin{cases}
-f_X(y), & y < 0, \\[6pt]
-\frac{1}{2}, & y = 0, \\[6pt]
-0, & y > 0.
-\end{cases}
-$$
+Le saut en $0$ donne bien $\mathbb P(Y=0)=1-F_X(0)=1/2$.
 
 2) Montrer que $Y$ admet un moment d’ordre 2, et calculer l’espérance et la variance de $Y$.
 
@@ -2204,3 +2339,7 @@ $$
 = \frac{1}{2} - \left(\frac{1}{\sqrt{2\pi}}\right)^2
 = \frac{1}{2} - \frac{1}{2\pi}.
 $$
+
+::: {.td-takeaway}
+**À retenir.** L’atome en 0 compte dans la loi avec une masse $1/2$. Il ne contribue ni à $E(Y)$ ni à $E(Y^2)$, parce que la valeur de $Y$ y est nulle.
+:::
