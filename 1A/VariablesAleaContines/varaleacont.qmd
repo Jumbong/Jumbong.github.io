@@ -2096,6 +2096,183 @@ V(M_n)
 - \left( \frac{2n}{2n+1} \right)^2 \right).
 $$
 
+## Exercice 12
+
+Déterminer la fonction caractéristique de chacune des lois suivantes.
+
+1. La loi $Q=\tfrac12(\delta_a+\delta_b)$, où $a,b\in\mathbb R$ sont distincts et $\delta_a$ est la mesure de Dirac au point $a$.
+2. La loi de Poisson de paramètre $\lambda>0$.
+3. La loi de densité $f(x)=1-|x|$ pour $x\in[-1,1]$, et $f(x)=0$ ailleurs.
+4. La loi exponentielle de paramètre $\lambda>0$.
+
+### Correction Exercice 12
+
+::: {.td-method}
+**Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions.
+:::
+
+**Pour déterminer la fonction caractéristique d’une loi, prends une variable aléatoire $X$ qui suit cette loi.** Commence par préciser les valeurs qu’elle peut prendre. Puis repère les probabilités associées si $X$ est discrète, ou sa densité si elle en possède une. Pour tout $t\in\mathbb R$, on calcule
+
+$$
+\varphi_X(t)=\mathbb E[e^{itX}],
+$$
+
+où $i^2=-1$. Cette espérance dépend seulement de la loi de $X$. Elle existe toujours, car $|e^{itX}|=1$.
+
+#### 1. Mélange de deux lois de Dirac
+
+Commençons par la loi de Dirac. La mesure $\delta_a$ attribue la masse $1$ à tout borélien $A$ qui contient $a$, et la masse $0$ aux autres. Une variable $U$ de loi $\delta_a$ vaut donc $a$ presque sûrement. Sa fonction caractéristique est
+
+$$
+\varphi_U(t)=\mathbb E[e^{itU}]=e^{ita}.
+$$
+
+De même, la fonction caractéristique de $\delta_b$ vaut $e^{itb}$. Prenons maintenant $X$ de loi $Q$. Elle prend les deux valeurs $a$ et $b$, avec $\mathbb P(X=a)=\mathbb P(X=b)=\tfrac12$. On pondère les deux contributions par leurs probabilités.
+
+$$
+\varphi_X(t)=\frac{e^{ita}+e^{itb}}{2}.
+$$
+
+#### 2. Loi de Poisson
+
+Prenons $X$ de loi de Poisson de paramètre $\lambda$. Ses valeurs sont $0,1,2,\ldots$, avec $\mathbb P(X=k)=e^{-\lambda}\lambda^k/k!$. La série du calcul converge absolument, car $|e^{itk}|=1$ et la somme des probabilités vaut $1$.
+
+$$
+\begin{aligned}
+\varphi_X(t)
+&=e^{-\lambda}\sum_{k=0}^{+\infty}\frac{(\lambda e^{it})^k}{k!}\\
+&=e^{-\lambda}e^{\lambda e^{it}}
+=\exp\bigl(\lambda(e^{it}-1)\bigr).
+\end{aligned}
+$$
+
+#### 3. Loi de densité triangulaire
+
+Ici, $X$ prend ses valeurs dans $[-1,1]$ presque sûrement. L’intégrande $(1-|x|)e^{itx}$ est borné en valeur absolue par $1$ sur cet intervalle de longueur finie. On peut donc intégrer. La densité est paire et le sinus est impair, donc la partie imaginaire de l’intégrale s’annule.
+
+$$
+\begin{aligned}
+\varphi_X(t)
+&=\int_{-1}^{1}(1-|x|)e^{itx}\,\mathrm dx\\
+&=2\int_0^1(1-x)\cos(tx)\,\mathrm dx.
+\end{aligned}
+$$
+
+Pour $t\ne 0$, on intègre par parties sur $[0,1]$. Le terme de bord est nul aux deux extrémités.
+
+$$
+\begin{aligned}
+\int_0^1(1-x)\cos(tx)\,\mathrm dx
+&=\left[(1-x)\frac{\sin(tx)}{t}\right]_0^1
+  +\frac1t\int_0^1\sin(tx)\,\mathrm dx\\
+&=\frac{1-\cos t}{t^2}.
+\end{aligned}
+$$
+
+En $t=0$, on a directement $\varphi_X(0)=\mathbb E[1]=1$. Finalement,
+
+$$
+\varphi_X(t)=
+\begin{cases}
+\dfrac{2(1-\cos t)}{t^2}, & t\ne 0,\\[6pt]
+1, & t=0.
+\end{cases}
+$$
+
+#### 4. Loi exponentielle
+
+Prenons $X$ de loi exponentielle de paramètre $\lambda$. Ses valeurs sont positives ou nulles presque sûrement. Sa densité vaut $\lambda e^{-\lambda x}$ pour $x\ge 0$, et $0$ ailleurs. Le module de $\lambda e^{(it-\lambda)x}$ vaut $\lambda e^{-\lambda x}$. Cette fonction est intégrable sur $[0,+\infty[$ puisque $\lambda>0$.
+
+$$
+\begin{aligned}
+\varphi_X(t)
+&=\lambda\int_0^{+\infty}e^{(it-\lambda)x}\,\mathrm dx\\
+&=\lambda\left[\frac{e^{(it-\lambda)x}}{it-\lambda}\right]_0^{+\infty}\\
+&=\frac{\lambda}{\lambda-it}.
+\end{aligned}
+$$
+
+La valeur du terme de bord à l’infini est nulle, car le module de $e^{(it-\lambda)x}$ tend vers zéro.
+
+## Exercice 13
+
+Soit $X$ une variable aléatoire suivant la loi de Laplace de densité
+
+$$
+f(x)=\frac12 e^{-|x|},\qquad x\in\mathbb R.
+$$
+
+1. Déterminer le domaine où $M_X(t)=\mathbb E[e^{tX}]$ est finie. Montrer que $M_X(t)=(1-t^2)^{-1}$ sur ce domaine.
+2. En déduire la variance et le moment d’ordre $4$ de $X$.
+
+### Correction Exercice 13
+
+::: {.td-method}
+**Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions.
+:::
+
+#### 1. Fonction génératrice des moments
+
+Vérifions d’abord pour quelles valeurs de $t$ l’intégrande $e^{tx}f(x)$ est intégrable. Sur $x<0$, il vaut $\tfrac12 e^{(t+1)x}$. Son intégrale sur cette demi-droite est finie exactement quand $t+1>0$. Sur $x>0$, il vaut $\tfrac12 e^{-(1-t)x}$. Son intégrale est finie exactement quand $1-t>0$.
+
+Il faut donc $-1<t<1$. Si $|t|\ge 1$, au moins l’un des deux termes est constant ou croissant quand on s’éloigne de $0$. Comme l’intégrande est positif, $M_X(t)=+\infty$.
+
+Pour $|t|<1$, les deux intégrales convergent et on peut calculer
+
+$$
+\begin{aligned}
+M_X(t)
+&=\frac12\int_{-\infty}^0 e^{(t+1)x}\,\mathrm dx
+ +\frac12\int_0^{+\infty}e^{-(1-t)x}\,\mathrm dx\\
+&=\frac12\left(\frac1{1+t}+\frac1{1-t}\right)\\
+&=\frac1{1-t^2}.
+\end{aligned}
+$$
+
+#### 2. Variance et moment d’ordre $4$
+
+Puisque $M_X$ est finie dans un voisinage de $0$, tous les moments de $X$ existent. Le coefficient de $t^j$ dans son développement en série entière vaut $\mathbb E[X^j]/j!$. Or, pour $|t|<1$,
+
+$$
+M_X(t)=\sum_{k=0}^{+\infty}t^{2k}=1+t^2+t^4+\cdots.
+$$
+
+Le coefficient de $t$ est nul, et ceux de $t^2$ et de $t^4$ valent $1$. Ainsi,
+
+$$
+\mathbb E[X]=0,\qquad
+\mathbb E[X^2]=2!=2,\qquad
+\mathbb E[X^4]=4!=24.
+$$
+
+On obtient donc $\operatorname{Var}(X)=2$.
+
+## Exercice 14
+
+Soit $X$ une variable aléatoire de loi exponentielle de paramètre $\lambda>0$. Déterminer la loi de $Y=\lfloor X\rfloor$, où $\lfloor X\rfloor$ désigne la partie entière de $X$.
+
+### Correction Exercice 14
+
+::: {.td-method}
+**Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions.
+:::
+
+Comme $X\ge 0$ presque sûrement, $Y$ prend ses valeurs dans $\{0,1,2,\ldots\}$. Pour un entier $k\ge 0$, avoir $Y=k$ signifie exactement que $k\le X<k+1$.
+
+Sur $[k,k+1]$, la densité $\lambda e^{-\lambda x}$ est continue et majorée par $\lambda$. Elle est donc intégrable sur cet intervalle.
+
+$$
+\begin{aligned}
+\mathbb P(Y=k)
+&=\mathbb P(k\le X<k+1)\\
+&=\int_k^{k+1}\lambda e^{-\lambda x}\,\mathrm dx\\
+&=\bigl[-e^{-\lambda x}\bigr]_k^{k+1}\\
+&=(1-e^{-\lambda})e^{-\lambda k}.
+\end{aligned}
+$$
+
+On reconnaît la loi géométrique de paramètre $p=1-e^{-\lambda}$ sur $\{0,1,2,\ldots\}$. Avec cette convention, $\mathbb P(Y=k)=p(1-p)^k$.
+
 ## Exercice 15
 
 Soit $X$ une variable aléatoire suivant une loi normale centrée réduite.  

@@ -71,6 +71,9 @@ Exercices corrigés des travaux dirigés. Les corrections sont mises en ligne ap
 - [Exercice 9](1A/VariablesAleaContines/varaleacont.qmd#exercice-9)
 - [Exercice 10](1A/VariablesAleaContines/varaleacont.qmd#exercice-10)
 - [Exercice 11](1A/VariablesAleaContines/varaleacont.qmd#exercice-11)
+- [Exercice 12](1A/VariablesAleaContines/varaleacont.qmd#exercice-12)
+- [Exercice 13](1A/VariablesAleaContines/varaleacont.qmd#exercice-13)
+- [Exercice 14](1A/VariablesAleaContines/varaleacont.qmd#exercice-14)
 - [Exercice 15](1A/VariablesAleaContines/varaleacont.qmd#exercice-15)
 :::
 
