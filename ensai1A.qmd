@@ -78,16 +78,14 @@ Exercices corrigés des travaux dirigés. Les corrections sont mises en ligne ap
 :::
 
 ::: {.teaching-chapter}
-## 6. Vecteurs Aléatoires Discrets et continus
-- [Exercice 1](1A/VecteursAleatoiresDiscrests/VectAleaDis.qmd#exercice-1)
-- [Exercice 2](1A/VecteursAleatoiresDiscrests/VectAleaDis.qmd#exercice-2)
-- [Exercice 3](1A/VecteursAleatoiresDiscrests/VectAleaDis.qmd#exercice-3)
-- [Exercice 4](1A/VecteursAleatoiresDiscrests/VectAleaDis.qmd#exercice-4)
-- [Exercice 5](1A/VecteursAleatoiresDiscrests/VectAleaDis.qmd#exercice-5)
-- [Exercice 6](1A/VecteursAleatoiresDiscrests/VectAleaDis.qmd#exercice-6)
-- [Exercice 7](1A/VecteursAleatoiresDiscrests/VectAleaDis.qmd#exercice-7)
-- [Exercice 8](1A/VecteursAleatoiresDiscrests/VectAleaDis.qmd#exercice-8)
-- [Exercice 9](1A/VecteursAleatoiresDiscrests/VectAleaDis.qmd#exercice-9)
+## 6. Vecteurs aléatoires discrets et continus
+
+- [Exercice 1](1A/VecteursAleatoiresDiscrests/VectAleaDis-1-4.qmd#exercice-1)
+- [Exercice 2](1A/VecteursAleatoiresDiscrests/VectAleaDis-1-4.qmd#exercice-2)
+- [Exercice 3](1A/VecteursAleatoiresDiscrests/VectAleaDis-1-4.qmd#exercice-3)
+- [Exercice 4](1A/VecteursAleatoiresDiscrests/VectAleaDis-1-4.qmd#exercice-4)
+
+[Exercices 5 à 9 à paraître après le TD.]{.chapter-status}
 
 :::
 ::::
