@@ -202,22 +202,17 @@ window.Quarto = {
 <p><strong>Valeurs possibles.</strong> <span class="math inline">\(X\)</span> prend deux valeurs et <span class="math inline">\(Y\)</span> en prend quatre. Les huit couples de <span class="math inline">\(\{0,1\}\times\{0,1,2,3\}\)</span> ont tous une probabilité strictement positive.</p>
 <section id="indépendance" class="level4">
 <h4 class="anchored" data-anchor-id="indépendance">1. Indépendance</h4>
-<p>Définissons deux fonctions sur <span class="math inline">\(\mathbb R\)</span>.</p>
-<ul>
-<li>Pour <span class="math inline">\(x\in\{0,1\}\)</span>, on pose <span class="math inline">\(f_1(x)=(x+1)/3\)</span>. Pour les autres réels <span class="math inline">\(x\)</span>, on pose <span class="math inline">\(f_1(x)=0\)</span>.</li>
-<li>Pour <span class="math inline">\(y\in\{0,1,2,3\}\)</span>, on pose <span class="math inline">\(f_2(y)=1/4\)</span>. Pour les autres réels <span class="math inline">\(y\)</span>, on pose <span class="math inline">\(f_2(y)=0\)</span>.</li>
-</ul>
-<p>Ce sont deux fonctions de masse. Elles sont positives ou nulles et leurs masses respectives valent <span class="math inline">\(1/3+2/3=1\)</span> et <span class="math inline">\(4\times(1/4)=1\)</span>.</p>
-<p>Soient <span class="math inline">\(x\in\{0,1\}\)</span> et <span class="math inline">\(y\in\{0,1,2,3\}\)</span>. La fonction de masse jointe se factorise.</p>
+<p>On part de la fonction de masse jointe donnée dans l’énoncé. On cherche un facteur pour chaque coordonnée du couple.</p>
+<p>Soient <span class="math inline">\(x\in\{0,1\}\)</span> et <span class="math inline">\(y\in\{0,1,2,3\}\)</span>. Posons <span class="math inline">\(f_1(x)=(x+1)/3\)</span> et <span class="math inline">\(f_2(y)=1/4\)</span> sur ces ensembles. On prolonge chaque fonction par zéro ailleurs. On obtient</p>
 <p><span class="math display">\[
 \mathbb P(X=x,Y=y)=\frac{x+1}{12}
 =\frac{x+1}{3}\cdot\frac14=f_1(x)f_2(y).
 \]</span></p>
-<p>Pour les autres couples de réels, la probabilité jointe et le produit <span class="math inline">\(f_1(x)f_2(y)\)</span> valent zéro. La loi jointe se factorise donc en deux fonctions de masse sur tout <span class="math inline">\(\mathbb R^2\)</span>. Ainsi, <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span> sont indépendantes.</p>
+<p>La factorisation vaut aussi pour les autres couples de réels, où les deux membres valent zéro. Les facteurs sont positifs ou nuls. La somme des valeurs de <span class="math inline">\(f_1\)</span> vaut <span class="math inline">\(1/3+2/3=1\)</span>, et celle de <span class="math inline">\(f_2\)</span> vaut <span class="math inline">\(4\times(1/4)=1\)</span>. On a donc factorisé la loi jointe en deux fonctions de masse, ce qui établit l’indépendance de <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span>.</p>
 </section>
 <section id="lois-marginales" class="level4">
 <h4 class="anchored" data-anchor-id="lois-marginales">2. Lois marginales</h4>
-<p>Soit <span class="math inline">\(x\in\{0,1\}\)</span>. On fixe cette valeur et on somme sur <span class="math inline">\(y\in\{0,1,2,3\}\)</span>.</p>
+<p>Calculons maintenant les lois marginales. Soit <span class="math inline">\(x\in\{0,1\}\)</span>. On fixe cette valeur et on somme sur <span class="math inline">\(y\in\{0,1,2,3\}\)</span>.</p>
 <p><span class="math display">\[
 \mathbb P(X=x)
 =\sum_{y=0}^{3}\mathbb P(X=x,Y=y)
