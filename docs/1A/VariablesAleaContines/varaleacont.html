@@ -303,6 +303,7 @@ F_X(x)=\int_{-\infty}^{x}f_X(t)\,\mathrm dt.
 </section>
 <section id="le-théorème-de-transfert" class="level3">
 <h3 class="anchored" data-anchor-id="le-théorème-de-transfert">Le théorème de transfert</h3>
+<p>Avant de calculer une intégrale, justifie que l’intégrande est intégrable. Par exemple, une fonction mesurable et bornée, nulle en dehors d’un intervalle de longueur finie, est intégrable.</p>
 <p>Après ça, on peut calculer des espérances et des moments. Pour cela, on utilise le <strong>théorème de transfert</strong>. Son idée est vraiment simple. Tu connais la loi de <span class="math inline">\(X\)</span> et tu veux calculer l’espérance de <span class="math inline">\(h(X)\)</span>. Tu peux te servir directement de la loi de <span class="math inline">\(X\)</span>.</p>
 <p>Supposons que <span class="math inline">\(X\)</span> ait une densité <span class="math inline">\(f_X\)</span> et que <span class="math inline">\(h\colon\mathbb R\to\mathbb R\)</span> soit mesurable. Vérifie d’abord que</p>
 <p><span class="math display">\[
@@ -360,7 +361,7 @@ h'\bigl(h^{-1}(y)\bigr)(h^{-1})'(y)=1.
 </section>
 <section id="la-méthode-de-la-fonction-muette" class="level4">
 <h4 class="anchored" data-anchor-id="la-méthode-de-la-fonction-muette">La méthode de la fonction muette</h4>
-<p>Voici une dernière façon de déterminer la densité de <span class="math inline">\(Y\)</span>. Prends une fonction <span class="math inline">\(\varphi\colon\mathbb R\to\mathbb R\)</span> continue et bornée. On calcule d’abord l’espérance avec le théorème de transfert.</p>
+<p>Voici une dernière façon de déterminer la densité de <span class="math inline">\(Y\)</span>. Prends une fonction <span class="math inline">\(\varphi\colon\mathbb R\to\mathbb R\)</span> continue et bornée par <span class="math inline">\(M\)</span> en valeur absolue. On a <span class="math inline">\(|\varphi(h(x))| f_X(x)\le M f_X(x)\)</span>. Comme <span class="math inline">\(f_X\)</span> est intégrable, on peut appliquer le théorème de transfert.</p>
 <p><span class="math display">\[
 \begin{aligned}
 \mathbb E[\varphi(Y)]
@@ -394,27 +395,12 @@ f(x) = c x \quad \text{pour } 0 &lt; x &lt; 1, \quad \text{et } f(x)=0 \text{ ai
 <section id="correction-exercice-1" class="level3">
 <h3 class="anchored" data-anchor-id="correction-exercice-1">Correction — Exercice 1</h3>
 <div class="td-method">
-<p>La constante <span class="math inline">\(c\)</span> fixe l’aire totale sous la courbe. Une fois la densité normalisée, les autres questions se ramènent à intégrer sur le support, en ajoutant le facteur correspondant à la probabilité, au moment ou à la fonction génératrice.</p>
+<p><strong>Avant de résoudre l’exercice.</strong> Lis l’énoncé en entier pour relever les données, puis lis toutes les questions.</p>
 </div>
-<p>On considère la densité</p>
-<p><span class="math display">\[
-f(x) = c x \quad \text{pour } 0 &lt; x &lt; 1.
-\]</span></p>
-<hr>
 <ol type="1">
 <li>Détermination de <span class="math inline">\(c\)</span></li>
 </ol>
-<p><span class="math inline">\(f\)</span> est une densité si et seulement si elle vérifie les deux conditions suivantes :</p>
-<ol type="1">
-<li><span class="math inline">\(f(x) \ge 0\)</span> pour tout <span class="math inline">\(x \in \mathbb{R}\)</span>.<br>
-C’est le cas ici si <span class="math inline">\(c \ge 0\)</span>.</li>
-<li>L’intégrale de <span class="math inline">\(f\)</span> sur <span class="math inline">\(\mathbb{R}\)</span> vaut 1.<br>
-Ici, cela revient à :</li>
-</ol>
-<p><span class="math display">\[
-\int_{-\infty}^{+\infty} f(x) \, dx = 1.
-\]</span></p>
-<p>Calcul :</p>
+<p>La positivité de <span class="math inline">\(f\)</span> impose <span class="math inline">\(c\ge 0\)</span>. Sur <span class="math inline">\(]0,1[\)</span>, on a alors <strong><span class="math inline">\(0\le f(x)=cx\le c\)</span></strong>. Ailleurs, <span class="math inline">\(f\)</span> vaut zéro. Elle est mesurable, majorée par <span class="math inline">\(c\)</span> et nulle hors d’un intervalle de longueur finie. Elle est donc intégrable. Pour avoir une densité, il reste à imposer que son intégrale vaille <span class="math inline">\(1\)</span>.</p>
 <p><span class="math display">\[
 \int_{-\infty}^{+\infty} f(x) \, dx
 = \int_0^1 c x \, dx
@@ -429,6 +415,7 @@ Ici, cela revient à :</li>
 <ol start="2" type="1">
 <li>Calcul de <span class="math inline">\(\mathbb{P}(X &lt; 0.5)\)</span></li>
 </ol>
+<p>La restriction d’une densité à un intervalle reste intégrable.</p>
 <p><span class="math display">\[
 \mathbb{P}(X &lt; 0.5) = \int_{-\infty}^{0.5} f(x) \, dx
 = \int_0^{0.5} 2x \, dx.
@@ -441,6 +428,7 @@ Ici, cela revient à :</li>
 <ol start="3" type="1">
 <li>Calcul de <span class="math inline">\(\mathbb{E}(X)\)</span></li>
 </ol>
+<p>Sur le support de <span class="math inline">\(f\)</span>, on a <span class="math inline">\(|x|\le 1\)</span>. Donc <span class="math inline">\(|x f(x)|\le f(x)\)</span> et l’intégrande est intégrable.</p>
 <p><span class="math display">\[
 \mathbb{E}(X)
 = \int_{-\infty}^{+\infty} x \, f(x) \, dx
@@ -458,20 +446,18 @@ Ici, cela revient à :</li>
 <ol start="4" type="1">
 <li>Fonction génératrice des moments (MGF)</li>
 </ol>
-<p>La fonction génératrice des moments est :</p>
-<p>soit <span class="math inline">\(t \in \mathbb{R}\)</span>, <span class="math display">\[
+<p>Soit <span class="math inline">\(t\in\mathbb R\)</span>. Sur le support de <span class="math inline">\(f\)</span>, on a <span class="math inline">\(e^{tx}\le e^{|t|}\)</span>. Ainsi, <span class="math inline">\(e^{tx}f(x)\)</span> est majorée par la fonction intégrable <span class="math inline">\(e^{|t|}f(x)\)</span>. La fonction génératrice des moments est donc définie pour tout <span class="math inline">\(t\in\mathbb R\)</span>.</p>
+<p><span class="math display">\[
 M_X(t) = \mathbb{E}(e^{tX})
 = \int_{-\infty}^{+\infty} e^{tx} \, f(x) \, dx
 = \int_0^1 2x e^{tx} \, dx.
 \]</span></p>
-<p>On calcule l’intégrale par parties.</p>
-<p>Posons :</p>
+<p>Pour <span class="math inline">\(t\ne 0\)</span>, on calcule l’intégrale par parties. Les fonctions utilisées sont de classe <span class="math inline">\(C^1\)</span> sur <span class="math inline">\([0,1]\)</span>.</p>
 <ul>
 <li><span class="math inline">\(u = x\)</span> donc <span class="math inline">\(du = dx\)</span></li>
 <li><span class="math inline">\(dv = e^{tx} dx\)</span> donc <span class="math inline">\(v = \frac{e^{tx}}{t}\)</span></li>
 </ul>
-<p>Alors :</p>
-<p>Si <span class="math inline">\(t \neq 0\)</span>, <span class="math display">\[
+<p><span class="math display">\[
 \int_0^1 x e^{tx} dx
 = \left[ \frac{x e^{tx}}{t} \right]_0^1
 - \int_0^1 \frac{e^{tx}}{t} dx.
@@ -518,9 +504,6 @@ M_X(t) =
 \end{cases}
 }
 \]</span></p>
-<div class="td-takeaway">
-<p><strong>À retenir.</strong> La densité vaut <span class="math inline">\(2x\)</span> sur <span class="math inline">\(]0,1[\)</span>. Une probabilité est l’aire de cette densité, et l’espérance pondère cette aire par <span class="math inline">\(x\)</span>.</p>
-</div>
 </section>
 </section>
 <section id="exercice-2" class="level2">
@@ -535,7 +518,7 @@ pour <span class="math inline">\(x \in [0,1]\)</span>, et <span class="math inli
 <section id="exercice-2-correction" class="level3">
 <h3 class="anchored" data-anchor-id="exercice-2-correction">Exercice 2 — Correction</h3>
 <div class="td-method">
-<p>L’aire totale fixe <span class="math inline">\(c\)</span>. L’aire accumulée de 0 à <span class="math inline">\(x\)</span> donne ensuite <span class="math inline">\(F(x)\)</span>. Pour trouver le point qui coupe cette aire en deux, on peut exploiter la symétrie autour de <span class="math inline">\(\tfrac12\)</span>.</p>
+<p><strong>Avant de résoudre l’exercice.</strong> Lis l’énoncé en entier pour relever les données, puis lis toutes les questions.</p>
 </div>
 <p>On considère la fonction :</p>
 <p><span class="math display">\[
@@ -546,7 +529,7 @@ f(x) = c\,x(1-x), \quad x \in [0,1],
 <ol type="1">
 <li>Pour quelle valeur de <span class="math inline">\(c\)</span> est-ce une densité ?</li>
 </ol>
-<p>Pour que <span class="math inline">\(f\)</span> soit une densité, il faut :</p>
+<p>La positivité de <span class="math inline">\(f\)</span> impose <span class="math inline">\(c\ge 0\)</span>. Comme <span class="math inline">\(0\le x(1-x)\le 1\)</span> sur <span class="math inline">\([0,1]\)</span>, on a <strong><span class="math inline">\(0\le f(x)\le c\)</span></strong>. La fonction est mesurable et nulle hors de <span class="math inline">\([0,1]\)</span>. Elle est donc intégrable. Pour avoir une densité, il reste à imposer</p>
 <p><span class="math display">\[
 \int_0^1 c\,x(1-x)\,dx = 1.
 \]</span></p>
@@ -567,6 +550,7 @@ c \cdot \frac{1}{6} = 1
 <ol start="2" type="1">
 <li>Fonction de répartition <span class="math inline">\(F(x)\)</span></li>
 </ol>
+<p>Puisque <span class="math inline">\(f\)</span> est une densité, elle est intégrable sur chaque intervalle.</p>
 <p>Pour <span class="math inline">\(x &lt; 0\)</span> : <span class="math display">\[
 F(x) = 0.
 \]</span></p>
@@ -589,11 +573,16 @@ F(x) = 1.
 <hr>
 <section id="retrouver-la-médiane-par-symétrie" class="level4">
 <h4 class="anchored" data-anchor-id="retrouver-la-médiane-par-symétrie">Retrouver la médiane par symétrie</h4>
-<p>Sur <span class="math inline">\([0,1]\)</span>, la densité normalisée vérifie <span class="math inline">\(f(1-x)=6(1-x)x=f(x)\)</span>. Les deux demi-intervalles <span class="math inline">\([0,1/2]\)</span> et <span class="math inline">\([1/2,1]\)</span> ont donc la même masse. Comme la densité est strictement positive sur <span class="math inline">\(]0,1[\)</span>, la fonction de répartition y est strictement croissante et la médiane est unique. <span class="math display">\[
+<p>Un centre de symétrie de la densité est une médiane. Ici, toute médiane se trouve dans <span class="math inline">\(]0,1[\)</span>, puisque <span class="math inline">\(F(0)=0\)</span> et <span class="math inline">\(F(1)=1\)</span>. La densité est dérivable sur <span class="math inline">\(\mathbb R\setminus\{0,1\}\)</span>. En <span class="math inline">\(0\)</span>, par exemple, la pente à gauche vaut <span class="math inline">\(0\)</span> et celle à droite vaut <span class="math inline">\(6\)</span>.</p>
+<p>Cherchons un centre de symétrie <span class="math inline">\(m\)</span>. Il doit vérifier <span class="math inline">\(f(m-x)=f(m+x)\)</span> pour tout <span class="math inline">\(x\in\mathbb R\)</span>. Si <span class="math inline">\(f\)</span> est dérivable en <span class="math inline">\(m\)</span>, on peut dériver cette égalité en <span class="math inline">\(x=0\)</span>. On obtient <span class="math inline">\(-f'(m)=f'(m)\)</span>, donc <span class="math inline">\(f'(m)=0\)</span>.</p>
+<p>Sur <span class="math inline">\(]0,1[\)</span>, on a <span class="math inline">\(f'(t)=6(1-2t)\)</span>. Le seul candidat est donc <span class="math inline">\(m=\frac12\)</span>. Vérifions la symétrie. Si <span class="math inline">\(|x|\le\frac12\)</span>, les deux valeurs <span class="math inline">\(f(\frac12-x)\)</span> et <span class="math inline">\(f(\frac12+x)\)</span> valent <span class="math inline">\(6(\frac14-x^2)\)</span>. Si <span class="math inline">\(|x|&gt;\frac12\)</span>, elles valent toutes les deux zéro.</p>
+<p>Le point <span class="math inline">\(m=\frac12\)</span> est donc le centre de symétrie. On vérifie directement qu’il est médian avec la fonction de répartition calculée plus haut.</p>
+<p><span class="math display">\[
 m=\frac12,\qquad F(m)=\frac12.
 \]</span></p>
+<p>La fonction <span class="math inline">\(F\)</span> est strictement croissante sur <span class="math inline">\(]0,1[\)</span>. La médiane est donc unique.</p>
 <p>Le graphique montre les deux moitiés de la densité et leur axe de symétrie.</p>
-<div id="30e28cd2" class="cell" data-execution_count="1">
+<div id="83c140e0" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Voir le code</summary>
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -625,9 +614,7 @@ m=\frac12,\qquad F(m)=\frac12.
 </div>
 </div>
 </div>
-<div class="td-takeaway">
-<p><strong>À retenir.</strong> La symétrie répartit la masse en deux moitiés de part et d’autre de <span class="math inline">\(1/2\)</span>. La positivité de la densité à l’intérieur du support rend cette médiane unique.</p>
-</div>
+<!-- Sépare la sortie de la cellule du titre suivant pour conserver son ancre. -->
 </section>
 </section>
 </section>
@@ -649,7 +636,7 @@ F(x) =
 <section id="correction-exercice-3" class="level3">
 <h3 class="anchored" data-anchor-id="correction-exercice-3">Correction Exercice 3</h3>
 <div class="td-method">
-<p>La fonction proposée décrit la proportion d’individus pour lesquels l’événement s’est déjà produit au temps <span class="math inline">\(x\)</span>. On vérifie d’abord qu’une telle lecture est possible, puis on passe de la fonction de répartition aux probabilités et à la densité.</p>
+<p><strong>Avant de résoudre l’exercice.</strong> Lis l’énoncé en entier pour relever les données, puis lis toutes les questions.</p>
 </div>
 <ol type="1">
 <li>La fonction <span class="math inline">\(F\)</span> est croissante, continue sur <span class="math inline">\(\mathbb{R}\)</span>, avec<br>
@@ -669,7 +656,7 @@ et<br>
 \]</span></p>
 <hr>
 <ol start="3" type="1">
-<li>Une densité, obtenue par dérivation, vaut</li>
+<li>En dérivant <span class="math inline">\(F\)</span>, on obtient</li>
 </ol>
 <p><span class="math display">\[
 f(x) =
@@ -678,9 +665,7 @@ f(x) =
 0.036\, x^{0.2} e^{-0.03 x^{1.2}}, &amp; x &gt; 0.
 \end{cases}
 \]</span></p>
-<div class="td-takeaway">
-<p><strong>À retenir.</strong> La fonction de répartition donne la probabilité cumulée jusqu’à un temps donné. Sa dérivée donne la densité sur la partie continue du support.</p>
-</div>
+<p>La fonction <span class="math inline">\(f\)</span> est continue et positive ou nulle. Elle est intégrable sur chaque intervalle borné. Pour tout <span class="math inline">\(b&gt;0\)</span>, son intégrale sur <span class="math inline">\([0,b]\)</span> vaut <span class="math inline">\(F(b)-F(0)\le 1\)</span>. En faisant tendre <span class="math inline">\(b\)</span> vers <span class="math inline">\(+\infty\)</span>, on obtient <span class="math inline">\(\int_{\mathbb R} f(x)\,\mathrm dx=1\)</span>. C’est bien une densité de <span class="math inline">\(X\)</span>.</p>
 </section>
 </section>
 <section id="exercice-4" class="level2">
@@ -697,7 +682,7 @@ f(x) =
 <section id="correction-exercice-4" class="level3">
 <h3 class="anchored" data-anchor-id="correction-exercice-4">Correction Exercice 4</h3>
 <div class="td-method">
-<p>Une fois <span class="math inline">\(F\)</span> identifiée comme fonction de répartition, la même formule se lit dans deux sens. On fixe une probabilité pour trouver un quantile, ou on fixe deux bornes pour calculer la probabilité entre elles.</p>
+<p><strong>Avant de résoudre l’exercice.</strong> Lis l’énoncé en entier pour relever les données, puis lis toutes les questions.</p>
 </div>
 <ol type="1">
 <li>Une fonction de répartition doit être croissante, cadlag (continue à droite, limites à gauche), avec</li>
@@ -751,9 +736,6 @@ x = -2 \ln\left(\frac14\right).
 = \exp\left(-\frac{1}{2}\right) - \exp(-1)
 \approx 0{,}239.
 \]</span></p>
-<div class="td-takeaway">
-<p><strong>À retenir.</strong> Un quantile se calcule en résolvant <span class="math inline">\(F(x)=p\)</span> ici, tandis que la masse de <span class="math inline">\(]a,b]\)</span> se calcule en soustrayant <span class="math inline">\(F(a)\)</span> à <span class="math inline">\(F(b)\)</span>.</p>
-</div>
 </section>
 </section>
 <section id="exercice-5" class="level2">
@@ -808,7 +790,7 @@ et <span class="math inline">\(\mathbb{P}_{\text{cont}}\)</span> est une loi de 
 <section id="correction-exercice-5" class="level3">
 <h3 class="anchored" data-anchor-id="correction-exercice-5">Correction Exercice 5</h3>
 <div class="td-method">
-<p>La Bernoulli <span class="math inline">\(U\)</span> choisit quelle loi on observe. Conditionner sur la valeur de <span class="math inline">\(U\)</span> revient à calculer la probabilité dans chaque branche, puis à pondérer ces deux contributions.</p>
+<p><strong>Avant de résoudre l’exercice.</strong> Lis l’énoncé en entier pour relever les données, puis lis toutes les questions.</p>
 </div>
 <ol type="1">
 <li>Montrons que <span class="math inline">\(F_X(x) = \alpha F_Y(x) + (1 - \alpha)F_Z(x)\)</span>.</li>
@@ -854,7 +836,7 @@ F_X(x) = \alpha F_Y(x) + (1 - \alpha) F_Z(x).
 <ol start="2" type="1">
 <li>Représentation graphique de la fonction <span class="math inline">\(F_X\)</span>.</li>
 </ol>
-<div id="8a68a4b7" class="cell" data-execution_count="2">
+<div id="410fb3bb" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Voir le code</summary>
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -1018,7 +1000,7 @@ x - 1 &amp; \text{si } x \in [1,2[,\\[8pt]
 1 &amp; \text{si } x \ge 2.
 \end{cases}
 \]</span></p>
-<p>Cette fonction de répartition s’obtient en intégrant la densité suivante.</p>
+<p>La fonction ci-dessous est intégrable, car elle est bornée et nulle hors de <span class="math inline">\([1,2]\)</span>. Son intégrale cumulée donne <span class="math inline">\(F_{\text{cont}}\)</span>.</p>
 <p><span class="math display">\[
 f_{\text{cont}}(x) =
 \begin{cases}
@@ -1028,10 +1010,6 @@ f_{\text{cont}}(x) =
 \end{cases}
 \]</span></p>
 <p>Ce qui correspond à la densité d’une variable aléatoire uniformément distribuée sur l’intervalle <span class="math inline">\([1,2]\)</span>.</p>
-<hr>
-<div class="td-takeaway">
-<p><strong>À retenir.</strong> Un mélange pondère des fonctions de répartition entières. Quand les deux composantes ont des densités, leurs densités s’additionnent avec les mêmes poids.</p>
-</div>
 </section>
 </section>
 <section id="exercice-6" class="level2">
@@ -1045,7 +1023,7 @@ Déterminer la fonction de répartition et la densité de <span class="math inli
 <section id="correction-exercice-6" class="level3">
 <h3 class="anchored" data-anchor-id="correction-exercice-6">Correction Exercice 6</h3>
 <div class="td-method">
-<p>La transformation étire l’intervalle <span class="math inline">\([0,1[\)</span> sur la demi-droite positive. Comme elle est croissante, on peut revenir à <span class="math inline">\(X\)</span> en inversant l’inégalité <span class="math inline">\(Y\le y\)</span>. Les autres méthodes de changement de variable donnent le même résultat.</p>
+<p><strong>Avant de résoudre l’exercice.</strong> Lis l’énoncé en entier pour relever les données, puis lis toutes les questions.</p>
 </div>
 <p>L’objectif de l’exercice est que vous soyez capables de maîtriser les différentes techniques de calcul de la densité pour une fonction d’une v.a.</p>
 <p>Notons tout d’abord que la fonction</p>
@@ -1115,13 +1093,13 @@ f_Y(y)
 \]</span></p>
 <hr>
 <p>Par la méthode de la fonction muette</p>
-<p>Soit <span class="math inline">\(\varphi\)</span> une fonction continue bornée. Alors :</p>
+<p>Soit <span class="math inline">\(\varphi\)</span> une fonction continue et bornée. Comme <span class="math inline">\(\varphi(-\theta\ln(1-x))\)</span> est bornée sur <span class="math inline">\(]0,1[\)</span>, elle est intégrable sur cet intervalle.</p>
 <p><span class="math display">\[
 \mathbb{E}\{\varphi(Y)\}
 = \mathbb{E}\{\varphi(-\theta\ln(1-X))\}
 = \int_0^1 \varphi(-\theta\ln(1-x))\, dx.
 \]</span></p>
-<p>Avec le changement de variable :</p>
+<p>Le changement de variable donne un intégrande majoré en valeur absolue par un multiple de <span class="math inline">\(e^{-y/\theta}\)</span>, intégrable sur <span class="math inline">\([0,+\infty[\)</span> puisque <span class="math inline">\(\theta&gt;0\)</span>.</p>
 <p><span class="math display">\[
 y = -\theta\ln(1-x)
 \quad\Longleftrightarrow\quad
@@ -1139,9 +1117,6 @@ dx = \frac{1}{\theta} e^{-y/\theta}\, dy,
 <p><span class="math display">\[
 f_Y(y) = \frac{1}{\theta} e^{-y/\theta},\qquad y\ge 0.
 \]</span></p>
-<div class="td-takeaway">
-<p><strong>À retenir.</strong> La transformation <span class="math inline">\(-\theta\ln(1-X)\)</span> convertit une uniforme en une exponentielle de moyenne <span class="math inline">\(\theta\)</span>. C’est un exemple de simulation par inversion.</p>
-</div>
 </section>
 </section>
 <section id="exercice-7" class="level2">
@@ -1154,15 +1129,12 @@ f_Y(y) = \frac{1}{\theta} e^{-y/\theta},\qquad y\ge 0.
 <section id="correction-exercice-7" class="level3">
 <h3 class="anchored" data-anchor-id="correction-exercice-7">Correction Exercice 7</h3>
 <div class="td-method">
-<p>L’inverse transforme l’ordre et envoie les petites valeurs de <span class="math inline">\(X\)</span> vers de grandes valeurs de <span class="math inline">\(Y\)</span>. Le logarithme change à nouveau le support. Les extrémités possibles de chaque variable guident la lecture de sa fonction de répartition.</p>
+<p><strong>Avant de résoudre l’exercice.</strong> Lis l’énoncé en entier pour relever les données, puis lis toutes les questions.</p>
 </div>
 <ol type="1">
 <li>Fonction de répartition et densité de <span class="math inline">\(Y = 1/X\)</span></li>
 </ol>
-<p>Avant de déteminer la fonction de répartition de <span class="math inline">\(Y\)</span>, prenons une minute pour déterminer l’ensemble des valeurs que peut prendre <span class="math inline">\(Y\)</span> ou le <em>support</em> de <span class="math inline">\(Y\)</span>.</p>
-<p>Comme le support de <span class="math inline">\(X\)</span> est <span class="math inline">\([0,1]\)</span>, et que <span class="math inline">\(Y = 1/X\)</span>, on a : - lorsque <span class="math inline">\(X\)</span> tend vers <span class="math inline">\(0\)</span> par valeurs positives, <span class="math inline">\(Y\)</span> tend vers <span class="math inline">\(+\infty\)</span>, - lorsque <span class="math inline">\(X = 1\)</span>, <span class="math inline">\(Y = 1\)</span>. Donc le support de <span class="math inline">\(Y\)</span> est <span class="math inline">\([1, +\infty[\)</span>.<br>
-Calculons la fonction de répartition de <span class="math inline">\(Y\)</span>.</p>
-<p>La fonction de répartition se calcule toujours sur l’ensemble <span class="math inline">\(\mathbb{R}\)</span>.</p>
+<p>On a <span class="math inline">\(0&lt;X\le 1\)</span> presque sûrement. La transformation <span class="math inline">\(x\mapsto 1/x\)</span> envoie <span class="math inline">\(]0,1]\)</span> sur <span class="math inline">\([1,+\infty[\)</span>, qui est le support de <span class="math inline">\(Y\)</span>.</p>
 <p>Pour <span class="math inline">\(y&lt;1\)</span>, on a <span class="math inline">\(F_Y(y)=0\)</span> puisque <span class="math inline">\(Y\ge 1\)</span> presque sûrement. Pour <span class="math inline">\(y\ge 1\)</span>, on peut prendre l’inverse de chaque côté de l’inégalité.</p>
 <p><span class="math display">\[
 F_Y(y) = \mathbb{P}(Y \le y)
@@ -1198,11 +1170,11 @@ f_Y(y) =
 \frac{2}{y^3}, &amp; y \ge 1.
 \end{cases}
 \]</span></p>
-<p>Nous pouvons vérifier que <span class="math inline">\(f_Y\)</span> est bien une densité, en appliquant la méthode de la fonction muette : Soit <span class="math inline">\(\varphi\)</span> une fonction continue bornée. Alors : <span class="math display">\[
+<p>Retrouvons cette densité avec la méthode de la fonction muette. Soit <span class="math inline">\(\varphi\)</span> une fonction continue et bornée par <span class="math inline">\(M\)</span> en valeur absolue. Sur <span class="math inline">\(]0,1[\)</span>, on a <span class="math inline">\(|\varphi(1/x)|\,2x\le M\,2x\)</span>. L’intégrande est donc intégrable. <span class="math display">\[
 \mathbb{E}\{\varphi(Y)\}
 = \mathbb{E}\{\varphi(1/X)\}
 = \int_0^1 \varphi(1/x) 2x\, dx.
-\]</span> Avec le changement de variable : <span class="math display">\[
+\]</span> Après le changement de variable, on pourra majorer l’intégrande en valeur absolue par <span class="math inline">\(2M/y^3\)</span>, intégrable sur <span class="math inline">\([1,+\infty[\)</span>. <span class="math display">\[
 y = 1/x
 \quad\Longleftrightarrow\quad
 x = 1/y,
@@ -1224,10 +1196,7 @@ f_Y(y) =
 <ol start="2" type="1">
 <li>Fonction de répartition et densité de <span class="math inline">\(Z = \ln(1/X)\)</span></li>
 </ol>
-<p>Avant de déteminer la fonction de répartition de <span class="math inline">\(Z\)</span>, prenons une autre minute pour déterminer l’ensemble des valeurs que peut prendre <span class="math inline">\(Z\)</span> ou le <em>support</em> de <span class="math inline">\(Z\)</span>.</p>
-<p>Comme le support de <span class="math inline">\(X\)</span> est <span class="math inline">\([0,1]\)</span>, et que <span class="math inline">\(Z = \ln(1/X)\)</span>, on a : - lorsque <span class="math inline">\(X\)</span> tend vers <span class="math inline">\(0\)</span> par valeurs positives, <span class="math inline">\(1/X\)</span> tend vers <span class="math inline">\(+\infty\)</span>, donc <span class="math inline">\(Z\)</span> tend vers <span class="math inline">\(+\infty\)</span>, - lorsque <span class="math inline">\(X = 1\)</span>, <span class="math inline">\(1/X = 1\)</span>, donc <span class="math inline">\(Z = \ln(1) = 0\)</span>. Donc le support de <span class="math inline">\(Z\)</span> est <span class="math inline">\([0, +\infty[\)</span>.</p>
-<p>Calculons la fonction de répartition de <span class="math inline">\(Z\)</span>.</p>
-<p>La fonction de répartition se calcule toujours sur l’ensemble <span class="math inline">\(\mathbb{R}\)</span>. soit <span class="math inline">\(z \in \mathbb{R}\)</span>,</p>
+<p>Comme <span class="math inline">\(Z=\ln Y\)</span>, son support est <span class="math inline">\([0,+\infty[\)</span>. Pour tout <span class="math inline">\(z\in\mathbb R\)</span>, on a</p>
 <p><span class="math display">\[
 F_Z(z) = \mathbb{P}(Z \le z)
 = \mathbb{P}(\ln(1/X) \le z)
@@ -1264,11 +1233,11 @@ f_Z(z) =
 \end{cases}
 \]</span></p>
 <p>Donc <span class="math inline">\(Z\)</span> suit une loi exponentielle de paramètre <span class="math inline">\(2\)</span>.</p>
-<p>Nous pouvons confirmer que <span class="math inline">\(f_Z\)</span> est bien une densité, en appliquant la méthode de la fonction muette : Soit <span class="math inline">\(\varphi\)</span> une fonction continue bornée. Alors : <span class="math display">\[
+<p>Retrouvons cette densité avec la méthode de la fonction muette. Si <span class="math inline">\(\varphi\)</span> est continue et bornée par <span class="math inline">\(M\)</span> en valeur absolue, on a <span class="math inline">\(|\varphi(\ln(1/x))|\,2x\le M\,2x\)</span> sur <span class="math inline">\(]0,1[\)</span>. L’intégrande est donc intégrable. <span class="math display">\[
 \mathbb{E}\{\varphi(Z)\}
 = \mathbb{E}\{\varphi(\ln(1/X))\}
 = \int_0^1 \varphi(\ln(1/x)) 2x\, dx.
-\]</span> Avec le changement de variable : <span class="math display">\[
+\]</span> Après le changement de variable, on pourra majorer l’intégrande en valeur absolue par <span class="math inline">\(2Me^{-2z}\)</span>, intégrable sur <span class="math inline">\([0,+\infty[\)</span>. <span class="math display">\[
 z = \ln(1/x)
 \quad\Longleftrightarrow\quad
 x = e^{-z},
@@ -1286,9 +1255,6 @@ f_Z(z) =
 2 e^{-2z}, &amp; z \ge 0.
 \end{cases}
 \]</span></p>
-<div class="td-takeaway">
-<p><strong>À retenir.</strong> Avec l’inverse, la borne inférieure devient 1. Après le logarithme, elle devient 0. Ces bornes déterminent où les densités peuvent être non nulles.</p>
-</div>
 </section>
 </section>
 <section id="exercice-8" class="level2">
@@ -1298,7 +1264,7 @@ Déterminer la loi, l’espérance et la variance des variables aléatoires <spa
 <section id="correction-exercice-8" class="level3">
 <h3 class="anchored" data-anchor-id="correction-exercice-8">Correction Exercice 8</h3>
 <div class="td-method">
-<p>La valeur absolue et le carré regroupent des valeurs opposées de <span class="math inline">\(X\)</span>, tandis que l’exponentielle conserve l’ordre et n’a qu’un antécédent. Cette différence indique comment construire chaque densité. Les moments se déduisent ensuite de la loi normale.</p>
+<p><strong>Avant de résoudre l’exercice.</strong> Lis l’énoncé en entier pour relever les données, puis lis toutes les questions.</p>
 </div>
 <ol type="1">
 <li>Loi, espérance et variance de <span class="math inline">\(|X|\)</span></li>
@@ -1306,8 +1272,7 @@ Déterminer la loi, l’espérance et la variance des variables aléatoires <spa
 <p>Nous savons que la densité de <span class="math inline">\(X\)</span> est donnée par : <span class="math display">\[
 f_X(x) = \frac{1}{\sqrt{2\pi}} e^{-x^2/2}, \quad x \in \mathbb{R}.
 \]</span></p>
-<p>La densité de <span class="math inline">\(|X|\)</span> caractérise la loi de <span class="math inline">\(|X|\)</span>. Nous pouvons la déterminer en utilisant la méthode de la fonction muette.</p>
-<p>Soit <span class="math inline">\(\varphi\)</span> une fonction continue bornée. Alors :</p>
+<p>Pour la méthode de la fonction muette, on prend une fonction <span class="math inline">\(\varphi\)</span> continue et bornée par <span class="math inline">\(M\)</span> en valeur absolue. Dans les trois transformations <span class="math inline">\(g(x)=|x|\)</span>, <span class="math inline">\(x^2\)</span> et <span class="math inline">\(e^x\)</span>, on a <span class="math inline">\(|\varphi(g(x))| f_X(x)\le M f_X(x)\)</span>. Les intégrandes sont donc intégrables. Commençons par <span class="math inline">\(|X|\)</span>.</p>
 <p><span class="math display">\[
 \mathbb{E}\{\varphi(|X|)\}
 = \int_{\mathbb{R}} \varphi(|x|) f_X(x)\, dx
@@ -1328,7 +1293,9 @@ f_{|X|}(t) =
 2 f_X(t) = \frac{2}{\sqrt{2\pi}} e^{-t^2/2}, &amp; t \ge 0, \\[6pt]
 0, &amp; t &lt; 0.
 \end{cases}
-\]</span> Calculons l’espérance de <span class="math inline">\(|X|\)</span> : <span class="math display">\[
+\]</span></p>
+<p>C’est la densité de la loi demi-normale.</p>
+<p>Comme <span class="math inline">\(X\)</span> a un moment d’ordre <span class="math inline">\(2\)</span>, <span class="math inline">\(|X|\)</span> est intégrable par l’inégalité de Cauchy–Schwarz. On peut calculer son espérance avec sa densité. <span class="math display">\[
 \mathbb{E}\{|X|\}
 = \int_{\mathbb{R}} t f_{|X|}(t)\, dt
 = \int_0^{+\infty} t \cdot \frac{2}{\sqrt{2\pi}} e^{-t^2/2}\, dt.
@@ -1347,8 +1314,7 @@ Donc, <span class="math display">\[
 <ol start="2" type="1">
 <li>Loi, espérance et variance de <span class="math inline">\(X^2\)</span></li>
 </ol>
-<p>Nous utilisons à nouveau la méthode de la fonction muette pour déterminer la densité de <span class="math inline">\(X^2\)</span>.</p>
-<p>Soit <span class="math inline">\(\varphi\)</span> une fonction continue bornée. Alors :</p>
+<p>On reprend la méthode de la fonction muette avec <span class="math inline">\(g(x)=x^2\)</span>.</p>
 <p><span class="math display">\[
 \mathbb{E}\{\varphi(X^2)\}
 = \int_{\mathbb{R}} \varphi(x^2) f_X(x)\, dx
@@ -1378,8 +1344,7 @@ f_{X^2}(y) =
 \mathbb{E}\{X^2\} = 1.
 \]</span></p>
 <p>Calculons la variance de <span class="math inline">\(X^2\)</span> :</p>
-<p>Pour cela, nous avons besoin de calculer <span class="math inline">\(\mathbb{E}\{X^4\}\)</span>.</p>
-<p>et <span class="math display">\[
+<p>Il faut d’abord vérifier l’existence du moment d’ordre <span class="math inline">\(4\)</span>. La fonction <span class="math inline">\(x^4e^{-x^2/2}\)</span> est continue sur chaque intervalle borné. À l’infini, elle est <span class="math inline">\(o(|x|^{-2})\)</span>. Elle est donc intégrable. <span class="math display">\[
 \mathbb{E}\{X^4\} = \frac{1}{\sqrt{2\pi}} \int_{\mathbb{R}} x^4 e^{-x^2/2}\, dx.  
 \]</span></p>
 <p>Si nous posons <span class="math inline">\(u = -\frac{x^2}{2}\)</span>, alors <span class="math inline">\(du = -x\, dx\)</span>,</p>
@@ -1399,8 +1364,7 @@ f_{X^2}(y) =
 <ol start="3" type="1">
 <li>Loi, espérance et variance de <span class="math inline">\(e^X\)</span></li>
 </ol>
-<p>Nous utilisons encore une fois la méthode de la fonction muette pour déterminer la densité de <span class="math inline">\(e^X\)</span>.</p>
-<p>Soit <span class="math inline">\(\varphi\)</span> une fonction continue bornée. Alors :</p>
+<p>On reprend la même méthode avec <span class="math inline">\(g(x)=e^x\)</span>.</p>
 <p><span class="math display">\[
 \mathbb{E}\{\varphi(e^X)\}
 = \int_{\mathbb{R}} \varphi(e^x) f_X(x)\, dx
@@ -1419,7 +1383,7 @@ f_{e^X}(y) =
 \end{cases}
 \]</span></p>
 <p>Nous disons que <span class="math inline">\(e^X\)</span> suit une loi log-normale de paramètres <span class="math inline">\(\mu = 0\)</span> et <span class="math inline">\(\sigma^2 = 1\)</span>.</p>
-<p>Calculons l’espérance de <span class="math inline">\(e^X\)</span> et la variance de <span class="math inline">\(e^X\)</span>.:</p>
+<p>Pour calculer l’espérance et la variance de <span class="math inline">\(e^X\)</span>, on utilise la fonction génératrice des moments de <span class="math inline">\(X\)</span>.</p>
 <p><span class="math display">\[
 \mathbb{E}\{e^X\} = M_X(1),
 \]</span></p>
@@ -1428,19 +1392,13 @@ f_{e^X}(y) =
 \]</span></p>
 <p>où <span class="math inline">\(M_X(t)\)</span> est la fonction génératrice des moments de <span class="math inline">\(X\)</span>.</p>
 <p>Donc il nous suffit de calculer <span class="math inline">\(M_X(t)\)</span>.</p>
-<p>Nous avons : <span class="math display">\[
-M_X(t) = \mathbb{E}\{e^{tX}\}
-= \int_{\mathbb{R}} e^{tx} f_X(x)\, dx
-= \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{+\infty} e^{tx} e^{-x^2/2}\, dx.  
-\]</span></p>
+<p>Pour tout <span class="math inline">\(t\in\mathbb R\)</span>, on complète le carré dans l’exposant. On obtient <span class="math inline">\(e^{tx} f_X(x)=e^{t^2/2}f_X(x-t)\)</span>. Cette fonction est intégrable, car <span class="math inline">\(f_X(x-t)\)</span> est une densité normale translatée. On peut donc écrire</p>
 <p><span class="math display">\[
-= \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{+\infty} e^{-\frac{1}{2}(x^2 - 2tx)}\, dx
-= \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{+\infty} e^{-\frac{1}{2}(x - t)^2 + \frac{t^2}{2}}\, dx
-= e^{t^2/2} \cdot \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{+\infty} e^{-\frac{1}{2}(x - t)^2}\, dx.
+M_X(t)=\int_{\mathbb R}e^{tx}f_X(x)\,\mathrm dx
+=e^{t^2/2}\int_{\mathbb R} f_X(x-t)\,\mathrm dx
+=e^{t^2/2}.
 \]</span></p>
-<p>Avec la substitution <span class="math inline">\(s=x-t\)</span>, l’intégrale multipliée par <span class="math inline">\(1/\sqrt{2\pi}\)</span> vaut <span class="math inline">\(1\)</span>. On intègre en effet la densité normale centrée réduite sur <span class="math inline">\(\mathbb R\)</span>. Donc, <span class="math display">\[
-M_X(t) = e^{t^2/2}.
-\]</span> Ainsi, <span class="math display">\[
+<p>Ainsi, <span class="math display">\[
 \mathbb{E}\{e^X\} = M_X(1) = e^{1/2},
 \]</span> <span class="math display">\[
 \mathbb{E}\{e^{2X}\} = M_X(2) = e^{2}.
@@ -1448,9 +1406,6 @@ M_X(t) = e^{t^2/2}.
 \text{Var}(e^X) = \mathbb{E}\{e^{2X}\} - (\mathbb{E}\{e^X\})^2    
 = e^{2} - e^{1} = e(e - 1).
 \]</span></p>
-<div class="td-takeaway">
-<p><strong>À retenir.</strong> Les transformations donnent une loi demi-normale, une loi du khi-deux à un degré de liberté et une loi log-normale. La symétrie de <span class="math inline">\(X\)</span> explique les deux antécédents dans les deux premiers cas.</p>
-</div>
 </section>
 </section>
 <section id="exercice-9" class="level2">
@@ -1488,7 +1443,7 @@ Montrer que, pour tout entier <span class="math inline">\(p \ge 1\)</span>, <spa
 <section id="correction-exercice-9" class="level3">
 <h3 class="anchored" data-anchor-id="correction-exercice-9">Correction Exercice 9</h3>
 <div class="td-method">
-<p>La famille bêta apparaît déjà quand on met au carré une uniforme. Pour aller des densités aux moments, on compare les intégrales de normalisation dont un paramètre a été augmenté.</p>
+<p><strong>Avant de résoudre l’exercice.</strong> Lis l’énoncé en entier pour relever les données, puis lis toutes les questions.</p>
 </div>
 <ol type="1">
 <li>Loi de <span class="math inline">\(U\)</span> et de <span class="math inline">\(U^2\)</span></li>
@@ -1505,7 +1460,7 @@ a = 1, \qquad b = 1.
 <hr>
 <p><strong>Loi de <span class="math inline">\(Y = U^2\)</span></strong></p>
 <p>Nous utilisons la méthode de la fonction muette pour déterminer la densité de <span class="math inline">\(Y = U^2\)</span>.</p>
-<p>Pour toute fonction <span class="math inline">\(\varphi\)</span> continue bornée, on a :</p>
+<p>Soit <span class="math inline">\(\varphi\)</span> continue et bornée par <span class="math inline">\(M\)</span> en valeur absolue. La fonction <span class="math inline">\(\varphi(x^2)\)</span> est intégrable sur <span class="math inline">\([0,1]\)</span> car elle est bornée. Après substitution, on peut comparer l’intégrande à <span class="math inline">\(M/(2\sqrt y)\)</span>, intégrable sur <span class="math inline">\(]0,1[\)</span> puisque l’exposant <span class="math inline">\(-1/2\)</span> est supérieur à <span class="math inline">\(-1\)</span>. On obtient</p>
 <p><span class="math display">\[
 \mathbb{E}\{\varphi(U^2)\}
   = \int_{0}^{1} \varphi(x^2)\, dx
@@ -1527,6 +1482,7 @@ a = \frac12, \qquad b = 1.
 <ol start="2" type="1">
 <li>Identités pour la fonction Beta</li>
 </ol>
+<p>Vérifions d’abord que <span class="math inline">\(B(a,b)\)</span> est finie. Près de <span class="math inline">\(0\)</span>, le facteur <span class="math inline">\((1-t)^{b-1}\)</span> est borné. On compare donc l’intégrande à un multiple de <span class="math inline">\(t^{a-1}\)</span>, qui est intégrable près de <span class="math inline">\(0\)</span> puisque <span class="math inline">\(a&gt;0\)</span>. Près de <span class="math inline">\(1\)</span>, on compare de même à un multiple de <span class="math inline">\((1-t)^{b-1}\)</span>, intégrable puisque <span class="math inline">\(b&gt;0\)</span>. Ce raisonnement vaut aussi quand on remplace <span class="math inline">\(a\)</span> ou <span class="math inline">\(b\)</span> par un paramètre augmenté.</p>
 <p>On veut montrer :</p>
 <p><span class="math display">\[
 B(a,b) = B(a+1,b) + B(a,b+1).
@@ -1639,9 +1595,6 @@ B(a,b) = \left(1 + \frac{b}{a}\right) B(a+1,b)
 \mathrm{Var}(X)
 = \frac{ab}{(a+b)^2 (a+b+1)}.
 \]</span></p>
-<div class="td-takeaway">
-<p><strong>À retenir.</strong> Normaliser la densité au paramètre <span class="math inline">\(a+p\)</span> revient à intégrer le terme <span class="math inline">\(x^p\)</span> sous la densité au paramètre <span class="math inline">\(a\)</span>. Les moments s’écrivent donc comme des rapports d’intégrales bêta.</p>
-</div>
 </section>
 </section>
 </section>
@@ -1657,7 +1610,7 @@ f_X(x) =
 \end{cases}
 \]</span></p>
 <p>La loi de Weibull est utilisée en ingénierie pour l’analyse des défaillances (durée de vie d’un appareil) ou la variation de la contrainte à la rupture d’un matériau.</p>
-<p>Dans tout l’exercice, on notera :</p>
+<p>Dans tout l’exercice, on note, pour <span class="math inline">\(a&gt;0\)</span>,</p>
 <p><span class="math display">\[
 \Gamma(a) = \int_0^{+\infty} t^{a-1} e^{-t} \, dt
 \]</span></p>
@@ -1678,13 +1631,13 @@ h_X(x) = \frac{f_X(x)}{1 - F_X(x)}
 <section id="correction-exercice-10" class="level3">
 <h3 class="anchored" data-anchor-id="correction-exercice-10">Correction Exercice 10</h3>
 <div class="td-method">
-<p>Dans un modèle de durée de vie, la probabilité de survivre jusqu’à <span class="math inline">\(x\)</span> et le risque instantané à cet instant répondent à deux questions différentes. La substitution <span class="math inline">\(u=\alpha x^\beta\)</span> relie ensuite les moments de la durée à la fonction Gamma.</p>
+<p><strong>Avant de résoudre l’exercice.</strong> Lis l’énoncé en entier pour relever les données, puis lis toutes les questions.</p>
 </div>
 <ol type="1">
 <li>Fonction de répartition</li>
 </ol>
 <p>Pour <span class="math inline">\(x &lt; 0\)</span>, <span class="math inline">\(F_X(x) = 0\)</span>.</p>
-<p>Pour <span class="math inline">\(x \ge 0\)</span> :</p>
+<p>Pour <span class="math inline">\(x\ge 0\)</span>, on a <span class="math inline">\(f_X(t)\le\alpha\beta t^{\beta-1}\)</span> pour <span class="math inline">\(t&gt;0\)</span>. Cette majorante est intégrable sur <span class="math inline">\(]0,x]\)</span> puisque <span class="math inline">\(\beta&gt;0\)</span>. On a donc</p>
 <p><span class="math display">\[
 F_X(x)
 = \int_0^x f_X(t)\, dt
@@ -1717,16 +1670,11 @@ h_X(x)
 <ol start="3" type="1">
 <li>Moment d’ordre <span class="math inline">\(p\)</span></li>
 </ol>
-<p>On veut montrer que :</p>
+<p>Justifions d’abord l’intégrabilité de <span class="math inline">\(x^p f_X(x)\)</span> pour <span class="math inline">\(p\ge 1\)</span>. Près de <span class="math inline">\(0\)</span>, on la majore par <span class="math inline">\(\alpha\beta x^{p+\beta-1}\)</span>. Comme <span class="math inline">\(p+\beta-1&gt;-1\)</span>, cette majorante est intégrable près de <span class="math inline">\(0\)</span>. À l’infini, l’exponentielle décroît plus vite que toute puissance. On a donc <span class="math inline">\(x^p f_X(x)=o(x^{-2})\)</span>. Le moment est fini et on peut écrire</p>
 <p><span class="math display">\[
 \mathbb{E}(X^p)
 = \int_0^{+\infty} x^p f_X(x) \, dx
 = \alpha \beta \int_0^{+\infty} x^{p + \beta - 1} e^{-\alpha x^\beta} \, dx.
-\]</span></p>
-<p>Pour <span class="math inline">\(p\ge 1\)</span>, on a <span class="math inline">\(p+\beta-1&gt;-1\)</span>, ce qui assure l’intégrabilité près de <span class="math inline">\(0\)</span>. À l’infini, on utilise</p>
-<p><span class="math display">\[
-e^{-\alpha x^\beta} = o\!\left( \frac{1}{x^{p+\beta+1}} \right),
-\quad x \to +\infty.
 \]</span></p>
 <hr>
 <p><strong>Changement de variable</strong></p>
@@ -1745,7 +1693,7 @@ e^{-y}
 \cdot \frac{1}{\beta} \alpha^{-1/\beta} y^{1/\beta - 1}
 \, dy.
 \]</span></p>
-<p>Simplification :</p>
+<p>Après simplification, on reconnaît l’intégrande de <span class="math inline">\(\Gamma(1+p/\beta)\)</span>. Il est intégrable près de <span class="math inline">\(0\)</span> puisque <span class="math inline">\(p/\beta&gt;-1\)</span>, et à l’infini à cause de la décroissance exponentielle.</p>
 <p><span class="math display">\[
 \mathbb{E}(X^p)
 = \alpha^{-p/\beta}
@@ -1785,9 +1733,6 @@ e^{-y}
 - \alpha^{-2/\beta}
 \Gamma^2\!\left( 1 + \frac{1}{\beta} \right).
 \]</span></p>
-<div class="td-takeaway">
-<p><strong>À retenir.</strong> Le taux de défaillance <span class="math inline">\(h(x)=\alpha\beta x^{\beta-1}\)</span> croît pour <span class="math inline">\(\beta&gt;1\)</span>, décroît pour <span class="math inline">\(\beta&lt;1\)</span> et reste constant pour <span class="math inline">\(\beta=1\)</span>.</p>
-</div>
 </section>
 </section>
 <section id="exercice-11" class="level2">
@@ -1813,12 +1758,12 @@ c_\theta \, x, &amp; \text{si } x \in [0,\theta], \\[4pt]
 <section id="correction-exercice-11" class="level3">
 <h3 class="anchored" data-anchor-id="correction-exercice-11">Correction Exercice 11</h3>
 <div class="td-method">
-<p>La moyenne utilise toutes les observations, tandis que le maximum ne retient que la plus grande. Pour le maximum, l’événement <span class="math inline">\(M_n\le x\)</span> se produit exactement quand toutes les observations sont au plus égales à <span class="math inline">\(x\)</span>.</p>
+<p><strong>Avant de résoudre l’exercice.</strong> Lis l’énoncé en entier pour relever les données, puis lis toutes les questions.</p>
 </div>
 <ol type="1">
 <li>Constante de normalisation et loi de <span class="math inline">\(X\)</span></li>
 </ol>
-<p>La constante <span class="math inline">\(c_\theta\)</span> doit vérifier :</p>
+<p>La positivité impose <span class="math inline">\(c_\theta\ge 0\)</span>. La fonction <span class="math inline">\(f_\theta\)</span> est mesurable, majorée par <span class="math inline">\(c_\theta\theta\)</span> et nulle hors de <span class="math inline">\([0,\theta]\)</span>. Elle est donc intégrable. Pour avoir une densité, on impose</p>
 <p><span class="math display">\[
 \int_0^\theta c_\theta x \, dx = 1
 \quad \Longrightarrow \quad
@@ -1840,7 +1785,7 @@ F_X(x) =
 1, &amp; x &gt; \theta.
 \end{cases}
 \]</span></p>
-<p>Moments :</p>
+<p>Comme <span class="math inline">\(0\le X\le\theta\)</span> presque sûrement, <span class="math inline">\(X\)</span> et <span class="math inline">\(X^2\)</span> sont intégrables. Calculons leurs espérances.</p>
 <p><span class="math display">\[
 \mathbb{E}(X)
 = \frac{2}{\theta^2} \int_0^\theta x^2 \, dx
@@ -1911,7 +1856,7 @@ f_{M_n}(x)
 <ol start="5" type="1">
 <li>Moments de <span class="math inline">\(M_n\)</span></li>
 </ol>
-<p>Pour l’espérance :</p>
+<p>Le maximum <span class="math inline">\(M_n\)</span> reste compris entre <span class="math inline">\(0\)</span> et <span class="math inline">\(\theta\)</span> presque sûrement. Donc <span class="math inline">\(M_n\)</span> et <span class="math inline">\(M_n^2\)</span> sont intégrables. Commençons par l’espérance de <span class="math inline">\(M_n\)</span>.</p>
 <p><span class="math display">\[
 \mathbb{E}(M_n)
 = \int_0^\theta x \, f_{M_n}(x) \, dx
@@ -1946,9 +1891,6 @@ V(M_n)
 = \theta^2 \left( \frac{n}{n+1}
 - \left( \frac{2n}{2n+1} \right)^2 \right).
 \]</span></p>
-<div class="td-takeaway">
-<p><strong>À retenir.</strong> L’indépendance transforme l’événement définissant le maximum en <span class="math inline">\(F_X(x)^n\)</span>. Une dérivation suffit ensuite pour obtenir sa densité.</p>
-</div>
 </section>
 </section>
 <section id="exercice-15" class="level2">
@@ -1966,12 +1908,12 @@ Y = \min(X, 0).
 <section id="correction-exercice-15" class="level3">
 <h3 class="anchored" data-anchor-id="correction-exercice-15">Correction Exercice 15</h3>
 <div class="td-method">
-<p>Prendre le minimum entre <span class="math inline">\(X\)</span> et 0 laisse les valeurs négatives en place et rassemble toutes les valeurs positives en 0. On lit la loi en distinguant cette masse ponctuelle de la partie continue, puis on exploite la symétrie pour traiter le maximum.</p>
+<p><strong>Avant de résoudre l’exercice.</strong> Lis l’énoncé en entier pour relever les données, puis lis toutes les questions.</p>
 </div>
 <ol type="1">
 <li>Loi de <span class="math inline">\(Y = \min(X, 0)\)</span></li>
 </ol>
-<p>Utilisons la méthode de la fonction muette. Pour toute fonction <span class="math inline">\(\varphi\)</span> continue et bornée, on décompose l’intégrale en deux parties.</p>
+<p>Utilisons la méthode de la fonction muette. Si <span class="math inline">\(\varphi\)</span> est continue et bornée par <span class="math inline">\(M\)</span> en valeur absolue, on a <span class="math inline">\(|\varphi(\min(x,0))|f_X(x)\le M f_X(x)\)</span>. On peut donc intégrer et décomposer l’intégrale en deux parties.</p>
 <p><span class="math display">\[
 \begin{aligned}
 \mathbb E[\varphi(Y)]
@@ -1995,7 +1937,7 @@ F_X(y), &amp; y&lt;0,\\[6pt]
 <li>Montrer que <span class="math inline">\(Y\)</span> admet un moment d’ordre 2, et calculer l’espérance et la variance de <span class="math inline">\(Y\)</span>.</li>
 </ol>
 <p>Nous savons que <span class="math inline">\(|Y| = |\min(X, 0)| \le |X|\)</span>.</p>
-<p>Comme <span class="math inline">\(X\)</span> suit une loi normale centrée réduite, <span class="math inline">\(X\)</span> admet un moment d’ordre 2. Par conséquent, <span class="math inline">\(Y\)</span> admet également un moment d’ordre 2. Calculons l’espérance de <span class="math inline">\(Y\)</span> : Le support de <span class="math inline">\(Y\)</span> est <span class="math inline">\((-\infty, 0]\)</span>, donc :</p>
+<p>Comme <span class="math inline">\(X\)</span> suit une loi normale centrée réduite, <span class="math inline">\(X\)</span> admet un moment d’ordre 2. Par conséquent, <span class="math inline">\(Y\)</span> admet également un moment d’ordre 2. Par Cauchy–Schwarz, <span class="math inline">\(Y\)</span> est aussi intégrable. On peut calculer les deux moments à partir de sa loi. Calculons l’espérance de <span class="math inline">\(Y\)</span> : Le support de <span class="math inline">\(Y\)</span> est <span class="math inline">\((-\infty, 0]\)</span>, donc :</p>
 <p><span class="math display">\[
 \mathbb{E}(Y)
 = \int_{-\infty}^0 y f_X(y)\, dy
@@ -2068,9 +2010,6 @@ F_X(y), &amp; y&lt;0,\\[6pt]
 = \frac{1}{2} - \left(\frac{1}{\sqrt{2\pi}}\right)^2
 = \frac{1}{2} - \frac{1}{2\pi}.
 \]</span></p>
-<div class="td-takeaway">
-<p><strong>À retenir.</strong> L’atome en 0 compte dans la loi avec une masse <span class="math inline">\(1/2\)</span>. Il ne contribue ni à <span class="math inline">\(E(Y)\)</span> ni à <span class="math inline">\(E(Y^2)\)</span>, parce que la valeur de <span class="math inline">\(Y\)</span> y est nulle.</p>
-</div>
 
 
 </section>

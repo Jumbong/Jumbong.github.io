@@ -107,6 +107,8 @@ Ainsi, $\mathbb P(X=x)=0$ exactement quand $F_X$ est continue en $x$. Si $X$ a u
 
 ### Le théorème de transfert
 
+Avant de calculer une intégrale, justifie que l’intégrande est intégrable. Par exemple, une fonction mesurable et bornée, nulle en dehors d’un intervalle de longueur finie, est intégrable.
+
 Après ça, on peut calculer des espérances et des moments. Pour cela, on utilise le **théorème de transfert**. Son idée est vraiment simple. Tu connais la loi de $X$ et tu veux calculer l’espérance de $h(X)$. Tu peux te servir directement de la loi de $X$.
 
 Supposons que $X$ ait une densité $f_X$ et que $h\colon\mathbb R\to\mathbb R$ soit mesurable. Vérifie d’abord que
@@ -185,7 +187,7 @@ $$
 
 #### La méthode de la fonction muette
 
-Voici une dernière façon de déterminer la densité de $Y$. Prends une fonction $\varphi\colon\mathbb R\to\mathbb R$ continue et bornée. On calcule d’abord l’espérance avec le théorème de transfert.
+Voici une dernière façon de déterminer la densité de $Y$. Prends une fonction $\varphi\colon\mathbb R\to\mathbb R$ continue et bornée par $M$ en valeur absolue. On a $|\varphi(h(x))| f_X(x)\le M f_X(x)$. Comme $f_X$ est intégrable, on peut appliquer le théorème de transfert.
 
 $$
 \begin{aligned}
@@ -219,32 +221,12 @@ $$
 ### Correction — Exercice 1
 
 ::: {.td-method}
-La constante $c$ fixe l’aire totale sous la courbe. Une fois la densité normalisée, les autres questions se ramènent à intégrer sur le support, en ajoutant le facteur correspondant à la probabilité, au moment ou à la fonction génératrice.
+**Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions.
 :::
-
-On considère la densité
-
-$$
-f(x) = c x \quad \text{pour } 0 < x < 1.
-$$
-
----
 
 1. Détermination de $c$
 
-$f$ est une densité si et seulement si elle vérifie les deux conditions suivantes :
-
-1. $f(x) \ge 0$ pour tout $x \in \mathbb{R}$.  
-   C’est le cas ici si $c \ge 0$.
-2. L’intégrale de $f$ sur $\mathbb{R}$ vaut 1.  
-   Ici, cela revient à :
-
-
-$$
-\int_{-\infty}^{+\infty} f(x) \, dx = 1.
-$$
-
-Calcul :
+La positivité de $f$ impose $c\ge 0$. Sur $]0,1[$, on a alors **$0\le f(x)=cx\le c$**. Ailleurs, $f$ vaut zéro. Elle est mesurable, majorée par $c$ et nulle hors d’un intervalle de longueur finie. Elle est donc intégrable. Pour avoir une densité, il reste à imposer que son intégrale vaille $1$.
 
 $$
 \int_{-\infty}^{+\infty} f(x) \, dx
@@ -263,6 +245,8 @@ $$
 
 2. Calcul de $\mathbb{P}(X < 0.5)$
 
+La restriction d’une densité à un intervalle reste intégrable.
+
 $$
 \mathbb{P}(X < 0.5) = \int_{-\infty}^{0.5} f(x) \, dx
 = \int_0^{0.5} 2x \, dx.
@@ -276,6 +260,8 @@ $$
 ---
 
 3. Calcul de $\mathbb{E}(X)$
+
+Sur le support de $f$, on a $|x|\le 1$. Donc $|x f(x)|\le f(x)$ et l’intégrande est intégrable.
 
 $$
 \mathbb{E}(X)
@@ -298,25 +284,19 @@ $$
 
 4. Fonction génératrice des moments (MGF)
 
-La fonction génératrice des moments est :
+Soit $t\in\mathbb R$. Sur le support de $f$, on a $e^{tx}\le e^{|t|}$. Ainsi, $e^{tx}f(x)$ est majorée par la fonction intégrable $e^{|t|}f(x)$. La fonction génératrice des moments est donc définie pour tout $t\in\mathbb R$.
 
-soit $t \in \mathbb{R}$,
 $$
 M_X(t) = \mathbb{E}(e^{tX})
 = \int_{-\infty}^{+\infty} e^{tx} \, f(x) \, dx
 = \int_0^1 2x e^{tx} \, dx.
 $$
 
-On calcule l’intégrale par parties.
-
-Posons :
+Pour $t\ne 0$, on calcule l’intégrale par parties. Les fonctions utilisées sont de classe $C^1$ sur $[0,1]$.
 
 - $u = x$ donc $du = dx$
 - $dv = e^{tx} dx$ donc $v = \frac{e^{tx}}{t}$
 
-Alors :
-
-Si $t \neq 0$,
 $$
 \int_0^1 x e^{tx} dx
 = \left[ \frac{x e^{tx}}{t} \right]_0^1
@@ -378,10 +358,6 @@ M_X(t) =
 }
 $$
 
-::: {.td-takeaway}
-**À retenir.** La densité vaut $2x$ sur $]0,1[$. Une probabilité est l’aire de cette densité, et l’espérance pondère cette aire par $x$.
-:::
-
 ## Exercice 2
 
 Soit la fonction définie par  
@@ -395,7 +371,7 @@ pour $x \in [0,1]$, et $0$ sinon.
 ### Exercice 2 — Correction
 
 ::: {.td-method}
-L’aire totale fixe $c$. L’aire accumulée de 0 à $x$ donne ensuite $F(x)$. Pour trouver le point qui coupe cette aire en deux, on peut exploiter la symétrie autour de $\tfrac12$.
+**Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions.
 :::
 
 On considère la fonction :
@@ -410,7 +386,7 @@ et $f(x)=0$ sinon.
 
 1) Pour quelle valeur de $c$ est-ce une densité ?
 
-Pour que $f$ soit une densité, il faut :
+La positivité de $f$ impose $c\ge 0$. Comme $0\le x(1-x)\le 1$ sur $[0,1]$, on a **$0\le f(x)\le c$**. La fonction est mesurable et nulle hors de $[0,1]$. Elle est donc intégrable. Pour avoir une densité, il reste à imposer
 
 $$
 \int_0^1 c\,x(1-x)\,dx = 1.
@@ -436,6 +412,8 @@ $$
 ---
 
 2) Fonction de répartition $F(x)$
+
+Puisque $f$ est une densité, elle est intégrable sur chaque intervalle.
 
 Pour $x < 0$ :
 $$
@@ -470,10 +448,19 @@ $$
 
 #### Retrouver la médiane par symétrie
 
-Sur $[0,1]$, la densité normalisée vérifie $f(1-x)=6(1-x)x=f(x)$. Les deux demi-intervalles $[0,1/2]$ et $[1/2,1]$ ont donc la même masse. Comme la densité est strictement positive sur $]0,1[$, la fonction de répartition y est strictement croissante et la médiane est unique.
+Un centre de symétrie de la densité est une médiane. Ici, toute médiane se trouve dans $]0,1[$, puisque $F(0)=0$ et $F(1)=1$. La densité est dérivable sur $\mathbb R\setminus\{0,1\}$. En $0$, par exemple, la pente à gauche vaut $0$ et celle à droite vaut $6$.
+
+Cherchons un centre de symétrie $m$. Il doit vérifier $f(m-x)=f(m+x)$ pour tout $x\in\mathbb R$. Si $f$ est dérivable en $m$, on peut dériver cette égalité en $x=0$. On obtient $-f'(m)=f'(m)$, donc $f'(m)=0$.
+
+Sur $]0,1[$, on a $f'(t)=6(1-2t)$. Le seul candidat est donc $m=\frac12$. Vérifions la symétrie. Si $|x|\le\frac12$, les deux valeurs $f(\frac12-x)$ et $f(\frac12+x)$ valent $6(\frac14-x^2)$. Si $|x|>\frac12$, elles valent toutes les deux zéro.
+
+Le point $m=\frac12$ est donc le centre de symétrie. On vérifie directement qu’il est médian avec la fonction de répartition calculée plus haut.
+
 $$
 m=\frac12,\qquad F(m)=\frac12.
 $$
+
+La fonction $F$ est strictement croissante sur $]0,1[$. La médiane est donc unique.
 
 Le graphique montre les deux moitiés de la densité et leur axe de symétrie.
 
@@ -502,9 +489,7 @@ plt.show()
 
 ```
 
-::: {.td-takeaway}
-**À retenir.** La symétrie répartit la masse en deux moitiés de part et d’autre de $1/2$. La positivité de la densité à l’intérieur du support rend cette médiane unique.
-:::
+<!-- Sépare la sortie de la cellule du titre suivant pour conserver son ancre. -->
 
 ## Exercice 3
 
@@ -527,7 +512,7 @@ $$
 ### Correction Exercice 3
 
 ::: {.td-method}
-La fonction proposée décrit la proportion d’individus pour lesquels l’événement s’est déjà produit au temps $x$. On vérifie d’abord qu’une telle lecture est possible, puis on passe de la fonction de répartition aux probabilités et à la densité.
+**Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions.
 :::
 
 1) La fonction $F$ est croissante, continue sur $\mathbb{R}$, avec  
@@ -549,7 +534,7 @@ $$
 
 ---
 
-3) Une densité, obtenue par dérivation, vaut
+3) En dérivant $F$, on obtient
 
 $$
 f(x) =
@@ -559,9 +544,7 @@ f(x) =
 \end{cases}
 $$
 
-::: {.td-takeaway}
-**À retenir.** La fonction de répartition donne la probabilité cumulée jusqu’à un temps donné. Sa dérivée donne la densité sur la partie continue du support.
-:::
+La fonction $f$ est continue et positive ou nulle. Elle est intégrable sur chaque intervalle borné. Pour tout $b>0$, son intégrale sur $[0,b]$ vaut $F(b)-F(0)\le 1$. En faisant tendre $b$ vers $+\infty$, on obtient $\int_{\mathbb R} f(x)\,\mathrm dx=1$. C’est bien une densité de $X$.
 
 ## Exercice 4
 
@@ -576,7 +559,7 @@ Soit la fonction $F$ définie par $F(x) = 1 - \exp(-x/2)$ pour $x > 0$, et $0$ s
 ### Correction Exercice 4
 
 ::: {.td-method}
-Une fois $F$ identifiée comme fonction de répartition, la même formule se lit dans deux sens. On fixe une probabilité pour trouver un quantile, ou on fixe deux bornes pour calculer la probabilité entre elles.
+**Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions.
 :::
 
 1)  
@@ -643,10 +626,6 @@ $$
 \approx 0{,}239.
 $$
 
-::: {.td-takeaway}
-**À retenir.** Un quantile se calcule en résolvant $F(x)=p$ ici, tandis que la masse de $]a,b]$ se calcule en soustrayant $F(a)$ à $F(b)$.
-:::
-
 ## Exercice 5
 
 Soient $Y$ et $Z$ deux variables aléatoires réelles.  
@@ -710,7 +689,7 @@ et $\mathbb{P}_{\text{cont}}$ est une loi de probabilité continue, qu’on dét
 ### Correction Exercice 5
 
 ::: {.td-method}
-La Bernoulli $U$ choisit quelle loi on observe. Conditionner sur la valeur de $U$ revient à calculer la probabilité dans chaque branche, puis à pondérer ces deux contributions.
+**Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions.
 :::
 
 1) Montrons que $F_X(x) = \alpha F_Y(x) + (1 - \alpha)F_Z(x)$.
@@ -958,7 +937,7 @@ x - 1 & \text{si } x \in [1,2[,\\[8pt]
 \end{cases}
 $$
 
-Cette fonction de répartition s’obtient en intégrant la densité suivante.
+La fonction ci-dessous est intégrable, car elle est bornée et nulle hors de $[1,2]$. Son intégrale cumulée donne $F_{\text{cont}}$.
 
 $$
 f_{\text{cont}}(x) =
@@ -970,12 +949,6 @@ f_{\text{cont}}(x) =
 $$
 
 Ce qui correspond à la densité d'une variable aléatoire uniformément distribuée sur l'intervalle $[1,2]$.
-
----
-
-::: {.td-takeaway}
-**À retenir.** Un mélange pondère des fonctions de répartition entières. Quand les deux composantes ont des densités, leurs densités s’additionnent avec les mêmes poids.
-:::
 
 ## Exercice 6
 
@@ -991,7 +964,7 @@ Déterminer la fonction de répartition et la densité de $Y$.
 ### Correction Exercice 6
 
 ::: {.td-method}
-La transformation étire l’intervalle $[0,1[$ sur la demi-droite positive. Comme elle est croissante, on peut revenir à $X$ en inversant l’inégalité $Y\le y$. Les autres méthodes de changement de variable donnent le même résultat.
+**Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions.
 :::
 
 L’objectif de l’exercice est que vous soyez capables de maîtriser les différentes techniques de calcul de la densité pour une fonction d’une v.a.  
@@ -1091,7 +1064,7 @@ $$
 
 Par la méthode de la fonction muette
 
-Soit $\varphi$ une fonction continue bornée. Alors :
+Soit $\varphi$ une fonction continue et bornée. Comme $\varphi(-\theta\ln(1-x))$ est bornée sur $]0,1[$, elle est intégrable sur cet intervalle.
 
 $$
 \mathbb{E}\{\varphi(Y)\}
@@ -1099,7 +1072,7 @@ $$
 = \int_0^1 \varphi(-\theta\ln(1-x))\, dx.
 $$
 
-Avec le changement de variable :
+Le changement de variable donne un intégrande majoré en valeur absolue par un multiple de $e^{-y/\theta}$, intégrable sur $[0,+\infty[$ puisque $\theta>0$.
 
 $$
 y = -\theta\ln(1-x)
@@ -1123,10 +1096,6 @@ $$
 f_Y(y) = \frac{1}{\theta} e^{-y/\theta},\qquad y\ge 0.
 $$
 
-::: {.td-takeaway}
-**À retenir.** La transformation $-\theta\ln(1-X)$ convertit une uniforme en une exponentielle de moyenne $\theta$. C’est un exemple de simulation par inversion.
-:::
-
 ## Exercice 7
 
 Soit $X$ une variable aléatoire de densité $f_X(x) = 2x$ pour $x \in [0,1]$ et $0$ sinon.
@@ -1138,20 +1107,12 @@ Soit $X$ une variable aléatoire de densité $f_X(x) = 2x$ pour $x \in [0,1]$ et
 ### Correction Exercice 7
 
 ::: {.td-method}
-L’inverse transforme l’ordre et envoie les petites valeurs de $X$ vers de grandes valeurs de $Y$. Le logarithme change à nouveau le support. Les extrémités possibles de chaque variable guident la lecture de sa fonction de répartition.
+**Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions.
 :::
 
 1. Fonction de répartition et densité de $Y = 1/X$
 
-Avant de déteminer la fonction de répartition de $Y$, prenons une minute pour déterminer l'ensemble des valeurs que peut prendre $Y$ ou le *support* de $Y$.
-
-Comme le support de $X$ est $[0,1]$, et que $Y = 1/X$, on a :
-- lorsque $X$ tend vers $0$ par valeurs positives, $Y$ tend vers $+\infty$,
-- lorsque $X = 1$, $Y = 1$.
-Donc le support de $Y$ est $[1, +\infty[$.  
-Calculons la fonction de répartition de $Y$.
-
-La fonction de répartition se calcule toujours sur l'ensemble $\mathbb{R}$.
+On a $0<X\le 1$ presque sûrement. La transformation $x\mapsto 1/x$ envoie $]0,1]$ sur $[1,+\infty[$, qui est le support de $Y$.
 
 Pour $y<1$, on a $F_Y(y)=0$ puisque $Y\ge 1$ presque sûrement. Pour $y\ge 1$, on peut prendre l’inverse de chaque côté de l’inégalité.
 
@@ -1203,14 +1164,13 @@ f_Y(y) =
 \end{cases}
 $$
 
-Nous pouvons vérifier que $f_Y$ est bien une densité, en appliquant la méthode de la fonction muette :
-Soit $\varphi$ une fonction continue bornée. Alors :
+Retrouvons cette densité avec la méthode de la fonction muette. Soit $\varphi$ une fonction continue et bornée par $M$ en valeur absolue. Sur $]0,1[$, on a $|\varphi(1/x)|\,2x\le M\,2x$. L’intégrande est donc intégrable.
 $$
 \mathbb{E}\{\varphi(Y)\}
 = \mathbb{E}\{\varphi(1/X)\}
 = \int_0^1 \varphi(1/x) 2x\, dx.
 $$
-Avec le changement de variable :
+Après le changement de variable, on pourra majorer l’intégrande en valeur absolue par $2M/y^3$, intégrable sur $[1,+\infty[$.
 $$
 y = 1/x
 \quad\Longleftrightarrow\quad
@@ -1237,17 +1197,7 @@ $$
 
 2. Fonction de répartition et densité de $Z = \ln(1/X)$
 
-Avant de déteminer la fonction de répartition de $Z$, prenons une autre minute pour déterminer l'ensemble des valeurs que peut prendre $Z$ ou le *support* de $Z$.
-
-Comme le support de $X$ est $[0,1]$, et que $Z = \ln(1/X)$, on a :
-- lorsque $X$ tend vers $0$ par valeurs positives, $1/X$ tend vers $+\infty$, donc $Z$ tend vers $+\infty$,
-- lorsque $X = 1$, $1/X = 1$, donc $Z = \ln(1) = 0$.
-Donc le support de $Z$ est $[0, +\infty[$.  
-
-Calculons la fonction de répartition de $Z$.
-
-La fonction de répartition se calcule toujours sur l'ensemble $\mathbb{R}$.
-soit $z \in \mathbb{R}$,
+Comme $Z=\ln Y$, son support est $[0,+\infty[$. Pour tout $z\in\mathbb R$, on a
 
 $$
 F_Z(z) = \mathbb{P}(Z \le z)
@@ -1302,14 +1252,13 @@ $$
 
 Donc $Z$ suit une loi exponentielle de paramètre $2$.
 
-Nous pouvons confirmer que $f_Z$ est bien une densité, en appliquant la méthode de la fonction muette :
-Soit $\varphi$ une fonction continue bornée. Alors :
+Retrouvons cette densité avec la méthode de la fonction muette. Si $\varphi$ est continue et bornée par $M$ en valeur absolue, on a $|\varphi(\ln(1/x))|\,2x\le M\,2x$ sur $]0,1[$. L’intégrande est donc intégrable.
 $$
 \mathbb{E}\{\varphi(Z)\}
 = \mathbb{E}\{\varphi(\ln(1/X))\}
 = \int_0^1 \varphi(\ln(1/x)) 2x\, dx.
 $$
-Avec le changement de variable :
+Après le changement de variable, on pourra majorer l’intégrande en valeur absolue par $2Me^{-2z}$, intégrable sur $[0,+\infty[$.
 $$
 z = \ln(1/x)
 \quad\Longleftrightarrow\quad
@@ -1333,10 +1282,6 @@ f_Z(z) =
 \end{cases}
 $$
 
-::: {.td-takeaway}
-**À retenir.** Avec l’inverse, la borne inférieure devient 1. Après le logarithme, elle devient 0. Ces bornes déterminent où les densités peuvent être non nulles.
-:::
-
 ## Exercice 8
 
 Soit $X$ une variable aléatoire suivant une loi normale centrée réduite.  
@@ -1345,7 +1290,7 @@ Déterminer la loi, l’espérance et la variance des variables aléatoires $|X|
 ### Correction Exercice 8
 
 ::: {.td-method}
-La valeur absolue et le carré regroupent des valeurs opposées de $X$, tandis que l’exponentielle conserve l’ordre et n’a qu’un antécédent. Cette différence indique comment construire chaque densité. Les moments se déduisent ensuite de la loi normale.
+**Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions.
 :::
 
 1) Loi, espérance et variance de $|X|$
@@ -1355,9 +1300,7 @@ $$
 f_X(x) = \frac{1}{\sqrt{2\pi}} e^{-x^2/2}, \quad x \in \mathbb{R}.
 $$
 
-La densité de $|X|$ caractérise la loi de $|X|$. Nous pouvons la déterminer en utilisant la méthode de la fonction muette.
-
-Soit $\varphi$ une fonction continue bornée. Alors :
+Pour la méthode de la fonction muette, on prend une fonction $\varphi$ continue et bornée par $M$ en valeur absolue. Dans les trois transformations $g(x)=|x|$, $x^2$ et $e^x$, on a $|\varphi(g(x))| f_X(x)\le M f_X(x)$. Les intégrandes sont donc intégrables. Commençons par $|X|$.
 
 $$
 \mathbb{E}\{\varphi(|X|)\}
@@ -1386,7 +1329,10 @@ f_{|X|}(t) =
 0, & t < 0.
 \end{cases}
 $$
-Calculons l’espérance de $|X|$ :
+
+C’est la densité de la loi demi-normale.
+
+Comme $X$ a un moment d’ordre $2$, $|X|$ est intégrable par l’inégalité de Cauchy–Schwarz. On peut calculer son espérance avec sa densité.
 $$
 \mathbb{E}\{|X|\}
 = \int_{\mathbb{R}} t f_{|X|}(t)\, dt
@@ -1411,9 +1357,7 @@ $$
 
 2) Loi, espérance et variance de $X^2$
 
-Nous utilisons à nouveau la méthode de la fonction muette pour déterminer la densité de $X^2$.
-
-Soit $\varphi$ une fonction continue bornée. Alors :
+On reprend la méthode de la fonction muette avec $g(x)=x^2$.
 
 $$
 \mathbb{E}\{\varphi(X^2)\}
@@ -1457,9 +1401,7 @@ $$
 
 Calculons la variance de $X^2$ :
 
-Pour cela, nous avons besoin de calculer $\mathbb{E}\{X^4\}$.
-
-et
+Il faut d’abord vérifier l’existence du moment d’ordre $4$. La fonction $x^4e^{-x^2/2}$ est continue sur chaque intervalle borné. À l’infini, elle est $o(|x|^{-2})$. Elle est donc intégrable.
 $$
 \mathbb{E}\{X^4\} = \frac{1}{\sqrt{2\pi}} \int_{\mathbb{R}} x^4 e^{-x^2/2}\, dx.  
 $$
@@ -1488,9 +1430,7 @@ $$
 
 3) Loi, espérance et variance de $e^X$  
 
-Nous utilisons encore une fois la méthode de la fonction muette pour déterminer la densité de $e^X$.
-
-Soit $\varphi$ une fonction continue bornée. Alors :
+On reprend la même méthode avec $g(x)=e^x$.
 
 $$
 \mathbb{E}\{\varphi(e^X)\}
@@ -1516,7 +1456,7 @@ $$
 
 Nous disons que $e^X$ suit une loi log-normale de paramètres $\mu = 0$ et $\sigma^2 = 1$.
 
-Calculons l’espérance de $e^X$ et la variance de $e^X$.:
+Pour calculer l’espérance et la variance de $e^X$, on utilise la fonction génératrice des moments de $X$.
 
 $$
 \mathbb{E}\{e^X\} = M_X(1),
@@ -1530,23 +1470,14 @@ où $M_X(t)$ est la fonction génératrice des moments de $X$.
 
 Donc il nous suffit de calculer $M_X(t)$.
 
-Nous avons :
-$$
-M_X(t) = \mathbb{E}\{e^{tX}\}
-= \int_{\mathbb{R}} e^{tx} f_X(x)\, dx
-= \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{+\infty} e^{tx} e^{-x^2/2}\, dx.  
-$$
+Pour tout $t\in\mathbb R$, on complète le carré dans l’exposant. On obtient $e^{tx} f_X(x)=e^{t^2/2}f_X(x-t)$. Cette fonction est intégrable, car $f_X(x-t)$ est une densité normale translatée. On peut donc écrire
 
 $$
-= \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{+\infty} e^{-\frac{1}{2}(x^2 - 2tx)}\, dx
-= \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{+\infty} e^{-\frac{1}{2}(x - t)^2 + \frac{t^2}{2}}\, dx
-= e^{t^2/2} \cdot \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{+\infty} e^{-\frac{1}{2}(x - t)^2}\, dx.
+M_X(t)=\int_{\mathbb R}e^{tx}f_X(x)\,\mathrm dx
+=e^{t^2/2}\int_{\mathbb R} f_X(x-t)\,\mathrm dx
+=e^{t^2/2}.
 $$
 
-Avec la substitution $s=x-t$, l’intégrale multipliée par $1/\sqrt{2\pi}$ vaut $1$. On intègre en effet la densité normale centrée réduite sur $\mathbb R$. Donc,
-$$
-M_X(t) = e^{t^2/2}.
-$$
 Ainsi,
 $$
 \mathbb{E}\{e^X\} = M_X(1) = e^{1/2},
@@ -1559,10 +1490,6 @@ $$
 \text{Var}(e^X) = \mathbb{E}\{e^{2X}\} - (\mathbb{E}\{e^X\})^2    
 = e^{2} - e^{1} = e(e - 1).
 $$
-
-::: {.td-takeaway}
-**À retenir.** Les transformations donnent une loi demi-normale, une loi du khi-deux à un degré de liberté et une loi log-normale. La symétrie de $X$ explique les deux antécédents dans les deux premiers cas.
-:::
 
 ## Exercice 9
 
@@ -1605,7 +1532,7 @@ Montrer que, pour tout entier $p \ge 1$, $X$ admet un moment d’ordre $p$, et d
 ### Correction Exercice 9
 
 ::: {.td-method}
-La famille bêta apparaît déjà quand on met au carré une uniforme. Pour aller des densités aux moments, on compare les intégrales de normalisation dont un paramètre a été augmenté.
+**Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions.
 :::
 
 1) Loi de $U$ et de $U^2$
@@ -1629,7 +1556,7 @@ $$
 
 Nous utilisons la méthode de la fonction muette pour déterminer la densité de $Y = U^2$.
 
-Pour toute fonction $\varphi$ continue bornée, on a :
+Soit $\varphi$ continue et bornée par $M$ en valeur absolue. La fonction $\varphi(x^2)$ est intégrable sur $[0,1]$ car elle est bornée. Après substitution, on peut comparer l’intégrande à $M/(2\sqrt y)$, intégrable sur $]0,1[$ puisque l’exposant $-1/2$ est supérieur à $-1$. On obtient
 
 $$
 \mathbb{E}\{\varphi(U^2)\}
@@ -1656,6 +1583,8 @@ $$
 ---
 
 2) Identités pour la fonction Beta
+
+Vérifions d’abord que $B(a,b)$ est finie. Près de $0$, le facteur $(1-t)^{b-1}$ est borné. On compare donc l’intégrande à un multiple de $t^{a-1}$, qui est intégrable près de $0$ puisque $a>0$. Près de $1$, on compare de même à un multiple de $(1-t)^{b-1}$, intégrable puisque $b>0$. Ce raisonnement vaut aussi quand on remplace $a$ ou $b$ par un paramètre augmenté.
 
 On veut montrer :
 
@@ -1806,10 +1735,6 @@ $$
 = \frac{ab}{(a+b)^2 (a+b+1)}.
 $$
 
-::: {.td-takeaway}
-**À retenir.** Normaliser la densité au paramètre $a+p$ revient à intégrer le terme $x^p$ sous la densité au paramètre $a$. Les moments s’écrivent donc comme des rapports d’intégrales bêta.
-:::
-
 ## Exercice 10
 
 On dit qu’une variable aléatoire $X$ suit une loi de Weibull de paramètres $\alpha, \beta > 0$ lorsqu’elle a pour densité
@@ -1824,7 +1749,7 @@ $$
 
 La loi de Weibull est utilisée en ingénierie pour l’analyse des défaillances (durée de vie d’un appareil) ou la variation de la contrainte à la rupture d’un matériau.
 
-Dans tout l’exercice, on notera :
+Dans tout l’exercice, on note, pour $a>0$,
 
 $$
 \Gamma(a) = \int_0^{+\infty} t^{a-1} e^{-t} \, dt
@@ -1850,14 +1775,14 @@ Déterminer l’expression de $h_X(x)$.
 ### Correction Exercice 10
 
 ::: {.td-method}
-Dans un modèle de durée de vie, la probabilité de survivre jusqu’à $x$ et le risque instantané à cet instant répondent à deux questions différentes. La substitution $u=\alpha x^\beta$ relie ensuite les moments de la durée à la fonction Gamma.
+**Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions.
 :::
 
 1) Fonction de répartition
 
 Pour $x < 0$, $F_X(x) = 0$.
 
-Pour $x \ge 0$ :
+Pour $x\ge 0$, on a $f_X(t)\le\alpha\beta t^{\beta-1}$ pour $t>0$. Cette majorante est intégrable sur $]0,x]$ puisque $\beta>0$. On a donc
 
 $$
 F_X(x)
@@ -1899,19 +1824,12 @@ $$
 
 3) Moment d’ordre $p$
 
-On veut montrer que :
+Justifions d’abord l’intégrabilité de $x^p f_X(x)$ pour $p\ge 1$. Près de $0$, on la majore par $\alpha\beta x^{p+\beta-1}$. Comme $p+\beta-1>-1$, cette majorante est intégrable près de $0$. À l’infini, l’exponentielle décroît plus vite que toute puissance. On a donc $x^p f_X(x)=o(x^{-2})$. Le moment est fini et on peut écrire
 
 $$
 \mathbb{E}(X^p)
 = \int_0^{+\infty} x^p f_X(x) \, dx
 = \alpha \beta \int_0^{+\infty} x^{p + \beta - 1} e^{-\alpha x^\beta} \, dx.
-$$
-
-Pour $p\ge 1$, on a $p+\beta-1>-1$, ce qui assure l’intégrabilité près de $0$. À l’infini, on utilise
-
-$$
-e^{-\alpha x^\beta} = o\!\left( \frac{1}{x^{p+\beta+1}} \right),
-\quad x \to +\infty.
 $$
 
 ---
@@ -1937,7 +1855,7 @@ e^{-y}
 \, dy.
 $$
 
-Simplification :
+Après simplification, on reconnaît l’intégrande de $\Gamma(1+p/\beta)$. Il est intégrable près de $0$ puisque $p/\beta>-1$, et à l’infini à cause de la décroissance exponentielle.
 
 $$
 \mathbb{E}(X^p)
@@ -1981,10 +1899,6 @@ $$
 \Gamma^2\!\left( 1 + \frac{1}{\beta} \right).
 $$
 
-::: {.td-takeaway}
-**À retenir.** Le taux de défaillance $h(x)=\alpha\beta x^{\beta-1}$ croît pour $\beta>1$, décroît pour $\beta<1$ et reste constant pour $\beta=1$.
-:::
-
 ## Exercice 11
 
 Soient $\theta > 0$ et $X$ une variable aléatoire à densité $f_\theta$ définie par
@@ -2016,12 +1930,12 @@ Soit également $n \ge 2$ et $X_1, \ldots, X_n$ des variables aléatoires indép
 ### Correction Exercice 11
 
 ::: {.td-method}
-La moyenne utilise toutes les observations, tandis que le maximum ne retient que la plus grande. Pour le maximum, l’événement $M_n\le x$ se produit exactement quand toutes les observations sont au plus égales à $x$.
+**Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions.
 :::
 
 1) Constante de normalisation et loi de $X$
 
-La constante $c_\theta$ doit vérifier :
+La positivité impose $c_\theta\ge 0$. La fonction $f_\theta$ est mesurable, majorée par $c_\theta\theta$ et nulle hors de $[0,\theta]$. Elle est donc intégrable. Pour avoir une densité, on impose
 
 $$
 \int_0^\theta c_\theta x \, dx = 1
@@ -2049,7 +1963,7 @@ F_X(x) =
 \end{cases}
 $$
 
-Moments :
+Comme $0\le X\le\theta$ presque sûrement, $X$ et $X^2$ sont intégrables. Calculons leurs espérances.
 
 $$
 \mathbb{E}(X)
@@ -2137,7 +2051,7 @@ Sinon, $f_{M_n}(x) = 0$.
 
 5) Moments de $M_n$
 
-Pour l’espérance :
+Le maximum $M_n$ reste compris entre $0$ et $\theta$ presque sûrement. Donc $M_n$ et $M_n^2$ sont intégrables. Commençons par l’espérance de $M_n$.
 
 $$
 \mathbb{E}(M_n)
@@ -2182,10 +2096,6 @@ V(M_n)
 - \left( \frac{2n}{2n+1} \right)^2 \right).
 $$
 
-::: {.td-takeaway}
-**À retenir.** L’indépendance transforme l’événement définissant le maximum en $F_X(x)^n$. Une dérivation suffit ensuite pour obtenir sa densité.
-:::
-
 ## Exercice 15
 
 Soit $X$ une variable aléatoire suivant une loi normale centrée réduite.  
@@ -2204,12 +2114,12 @@ $$
 ### Correction Exercice 15
 
 ::: {.td-method}
-Prendre le minimum entre $X$ et 0 laisse les valeurs négatives en place et rassemble toutes les valeurs positives en 0. On lit la loi en distinguant cette masse ponctuelle de la partie continue, puis on exploite la symétrie pour traiter le maximum.
+**Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions.
 :::
 
 1) Loi de $Y = \min(X, 0)$
 
-Utilisons la méthode de la fonction muette. Pour toute fonction $\varphi$ continue et bornée, on décompose l’intégrale en deux parties.
+Utilisons la méthode de la fonction muette. Si $\varphi$ est continue et bornée par $M$ en valeur absolue, on a $|\varphi(\min(x,0))|f_X(x)\le M f_X(x)$. On peut donc intégrer et décomposer l’intégrale en deux parties.
 
 $$
 \begin{aligned}
@@ -2239,7 +2149,7 @@ Le saut en $0$ donne bien $\mathbb P(Y=0)=1-F_X(0)=1/2$.
 
 Nous savons que $|Y| = |\min(X, 0)| \le |X|$.
 
-Comme $X$ suit une loi normale centrée réduite, $X$ admet un moment d’ordre 2. Par conséquent, $Y$ admet également un moment d’ordre 2.
+Comme $X$ suit une loi normale centrée réduite, $X$ admet un moment d’ordre 2. Par conséquent, $Y$ admet également un moment d’ordre 2. Par Cauchy–Schwarz, $Y$ est aussi intégrable. On peut calculer les deux moments à partir de sa loi.
 Calculons l’espérance de $Y$ :
 Le support de $Y$ est $(-\infty, 0]$, donc :
 
@@ -2339,7 +2249,3 @@ $$
 = \frac{1}{2} - \left(\frac{1}{\sqrt{2\pi}}\right)^2
 = \frac{1}{2} - \frac{1}{2\pi}.
 $$
-
-::: {.td-takeaway}
-**À retenir.** L’atome en 0 compte dans la loi avec une masse $1/2$. Il ne contribue ni à $E(Y)$ ni à $E(Y^2)$, parce que la valeur de $Y$ y est nulle.
-:::
