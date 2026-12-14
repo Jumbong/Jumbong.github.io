@@ -181,13 +181,14 @@ window.Quarto = {
 <p><a href="../../ensai1A.html" class="td-course-link">Enseignement · ENSAI 1re année</a></p>
 <section id="vecteurs-aléatoires-discrets-et-continus" class="level1">
 <h1>6. Vecteurs aléatoires discrets et continus</h1>
+<p>On note <span class="math inline">\(\mathbb N=\{0,1,2,\ldots\}\)</span>.</p>
 <section id="exercice-1" class="level2">
 <h2 class="anchored" data-anchor-id="exercice-1">Exercice 1</h2>
-<p>Le couple <span class="math inline">\((X,Y)\)</span> prend ses valeurs dans <span class="math inline">\(\{0,1\}\times\{0,1,2,3\}\)</span>. Sa loi jointe est donnée par</p>
+<p>La variable <span class="math inline">\(X\)</span> prend les valeurs <span class="math inline">\(0\)</span> et <span class="math inline">\(1\)</span>. La variable <span class="math inline">\(Y\)</span> prend les valeurs <span class="math inline">\(0\)</span>, <span class="math inline">\(1\)</span>, <span class="math inline">\(2\)</span> et <span class="math inline">\(3\)</span>. Soient <span class="math inline">\(x\in\{0,1\}\)</span> et <span class="math inline">\(y\in\{0,1,2,3\}\)</span>. La loi jointe du couple est donnée par</p>
 <p><span class="math display">\[
-\mathbb P(X=x,Y=y)=\frac{x+1}{12},
-\qquad x\in\{0,1\},\quad y\in\{0,1,2,3\}.
+\mathbb P(X=x,Y=y)=\frac{x+1}{12}.
 \]</span></p>
+<p>La probabilité est nulle pour les autres couples.</p>
 <ol type="1">
 <li>Les variables <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span> sont-elles indépendantes ?</li>
 <li>Déterminer les lois marginales de <span class="math inline">\(X\)</span> et de <span class="math inline">\(Y\)</span>. Reconnaître les lois usuelles correspondantes.</li>
@@ -196,32 +197,40 @@ window.Quarto = {
 <section id="correction-exercice-1" class="level3">
 <h3 class="anchored" data-anchor-id="correction-exercice-1">Correction Exercice 1</h3>
 <div class="td-method">
-<p><strong>Avant de résoudre l’exercice.</strong> Lis l’énoncé en entier pour relever les données, puis lis toutes les questions.</p>
+<p><strong>Avant de résoudre l’exercice.</strong> Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.</p>
 </div>
+<p><strong>Valeurs possibles.</strong> <span class="math inline">\(X\)</span> prend deux valeurs et <span class="math inline">\(Y\)</span> en prend quatre. Les huit couples de <span class="math inline">\(\{0,1\}\times\{0,1,2,3\}\)</span> ont tous une probabilité strictement positive.</p>
 <section id="indépendance" class="level4">
 <h4 class="anchored" data-anchor-id="indépendance">1. Indépendance</h4>
-<p>Pour vérifier l’indépendance, on a besoin des deux lois marginales. Pour chaque valeur <span class="math inline">\(x\)</span> de <span class="math inline">\(X\)</span>, on somme sur les quatre valeurs de <span class="math inline">\(Y\)</span>.</p>
+<p>Définissons deux fonctions sur <span class="math inline">\(\mathbb R\)</span>.</p>
+<ul>
+<li>Pour <span class="math inline">\(x\in\{0,1\}\)</span>, on pose <span class="math inline">\(f_1(x)=(x+1)/3\)</span>. Pour les autres réels <span class="math inline">\(x\)</span>, on pose <span class="math inline">\(f_1(x)=0\)</span>.</li>
+<li>Pour <span class="math inline">\(y\in\{0,1,2,3\}\)</span>, on pose <span class="math inline">\(f_2(y)=1/4\)</span>. Pour les autres réels <span class="math inline">\(y\)</span>, on pose <span class="math inline">\(f_2(y)=0\)</span>.</li>
+</ul>
+<p>Ce sont deux fonctions de masse. Elles sont positives ou nulles et leurs masses respectives valent <span class="math inline">\(1/3+2/3=1\)</span> et <span class="math inline">\(4\times(1/4)=1\)</span>.</p>
+<p>Soient <span class="math inline">\(x\in\{0,1\}\)</span> et <span class="math inline">\(y\in\{0,1,2,3\}\)</span>. La fonction de masse jointe se factorise.</p>
 <p><span class="math display">\[
-\mathbb P(X=x)
-=\sum_{y=0}^{3}\frac{x+1}{12}
-=\frac{x+1}{3}.
+\mathbb P(X=x,Y=y)=\frac{x+1}{12}
+=\frac{x+1}{3}\cdot\frac14=f_1(x)f_2(y).
 \]</span></p>
-<p>De même, pour chaque valeur <span class="math inline">\(y\)</span> de <span class="math inline">\(Y\)</span>, on somme sur les deux valeurs de <span class="math inline">\(X\)</span>.</p>
-<p><span class="math display">\[
-\mathbb P(Y=y)
-=\sum_{x=0}^{1}\frac{x+1}{12}
-=\frac{1}{12}+\frac{2}{12}=\frac14.
-\]</span></p>
-<p>Pour chaque couple de valeurs possibles, on a donc</p>
-<p><span class="math display">\[
-\mathbb P(X=x)\mathbb P(Y=y)
-=\frac{x+1}{3}\cdot\frac14
-=\mathbb P(X=x,Y=y).
-\]</span></p>
-<p>En dehors de ces couples, les deux membres valent zéro. Les variables <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span> sont donc indépendantes.</p>
+<p>Pour les autres couples de réels, la probabilité jointe et le produit <span class="math inline">\(f_1(x)f_2(y)\)</span> valent zéro. La loi jointe se factorise donc en deux fonctions de masse sur tout <span class="math inline">\(\mathbb R^2\)</span>. Ainsi, <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span> sont indépendantes.</p>
 </section>
 <section id="lois-marginales" class="level4">
 <h4 class="anchored" data-anchor-id="lois-marginales">2. Lois marginales</h4>
+<p>Soit <span class="math inline">\(x\in\{0,1\}\)</span>. On fixe cette valeur et on somme sur <span class="math inline">\(y\in\{0,1,2,3\}\)</span>.</p>
+<p><span class="math display">\[
+\mathbb P(X=x)
+=\sum_{y=0}^{3}\mathbb P(X=x,Y=y)
+=\sum_{y=0}^{3}\frac{x+1}{12}
+=\frac{x+1}{3}.
+\]</span></p>
+<p>Soit maintenant <span class="math inline">\(y\in\{0,1,2,3\}\)</span>. On fixe cette valeur et on somme sur <span class="math inline">\(x\in\{0,1\}\)</span>.</p>
+<p><span class="math display">\[
+\mathbb P(Y=y)
+=\sum_{x=0}^{1}\mathbb P(X=x,Y=y)
+=\sum_{x=0}^{1}\frac{x+1}{12}
+=\frac{1}{12}+\frac{2}{12}=\frac14.
+\]</span></p>
 <ul>
 <li><span class="math inline">\(X\)</span> vaut <span class="math inline">\(0\)</span> avec probabilité <span class="math inline">\(1/3\)</span> et <span class="math inline">\(1\)</span> avec probabilité <span class="math inline">\(2/3\)</span>. Elle suit une loi de Bernoulli de paramètre <span class="math inline">\(2/3\)</span>.</li>
 <li><span class="math inline">\(Y\)</span> vaut <span class="math inline">\(0\)</span>, <span class="math inline">\(1\)</span>, <span class="math inline">\(2\)</span> ou <span class="math inline">\(3\)</span>, chacune de ces valeurs avec probabilité <span class="math inline">\(1/4\)</span>. Elle suit la loi uniforme discrète sur <span class="math inline">\(\{0,1,2,3\}\)</span>.</li>
@@ -229,7 +238,7 @@ window.Quarto = {
 </section>
 <section id="espérances" class="level4">
 <h4 class="anchored" data-anchor-id="espérances">3. Espérances</h4>
-<p>Les variables <span class="math inline">\(XY\)</span> et <span class="math inline">\(X/(Y+1)\)</span> sont bornées. En effet, <span class="math inline">\(0\le XY\le 3\)</span> et <span class="math inline">\(0\le X/(Y+1)\le 1\)</span>. Elles sont donc intégrables. Grâce à l’indépendance,</p>
+<p>Le produit <span class="math inline">\(XY\)</span> prend ses valeurs dans <span class="math inline">\(\{0,1,2,3\}\)</span>. Le quotient <span class="math inline">\(X/(Y+1)\)</span> prend ses valeurs dans <span class="math inline">\(\{0,1/4,1/3,1/2,1\}\)</span>. Ces deux variables sont bornées, donc intégrables. Grâce à l’indépendance,</p>
 <p><span class="math display">\[
 \mathbb E[XY]=\mathbb E[X]\mathbb E[Y]
 =\frac23\cdot\frac{0+1+2+3}{4}=1.
@@ -248,7 +257,7 @@ window.Quarto = {
 </section>
 <section id="exercice-2" class="level2">
 <h2 class="anchored" data-anchor-id="exercice-2">Exercice 2</h2>
-<p>Soient <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span> deux variables aléatoires à valeurs entières positives ou nulles. Pour <span class="math inline">\(p\in]0,1[\)</span> et <span class="math inline">\(\lambda&gt;0\)</span>, leur fonction de masse jointe est</p>
+<p>Soient <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span> deux variables aléatoires à valeurs dans <span class="math inline">\(\mathbb N\)</span>. On fixe <span class="math inline">\(p\in]0,1[\)</span> et <span class="math inline">\(\lambda&gt;0\)</span>. Pour deux entiers <span class="math inline">\(k,n\in\mathbb N\)</span>, leur fonction de masse jointe est</p>
 <p><span class="math display">\[
 \mathbb P(X=k,Y=n)=
 \begin{cases}
@@ -264,11 +273,12 @@ e^{-\lambda}\frac{\lambda^n}{n!}, &amp; 0\le k\le n,\\[6pt]
 <section id="correction-exercice-2" class="level3">
 <h3 class="anchored" data-anchor-id="correction-exercice-2">Correction Exercice 2</h3>
 <div class="td-method">
-<p><strong>Avant de résoudre l’exercice.</strong> Lis l’énoncé en entier pour relever les données, puis lis toutes les questions.</p>
+<p><strong>Avant de résoudre l’exercice.</strong> Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.</p>
 </div>
+<p><strong>Valeurs possibles.</strong> <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span> peuvent chacune prendre n’importe quelle valeur de <span class="math inline">\(\mathbb N\)</span>. Pour le couple, seules les valeurs <span class="math inline">\((k,n)\)</span> telles que <span class="math inline">\(k,n\in\mathbb N\)</span> et <span class="math inline">\(k\le n\)</span> ont une probabilité positive. En particulier, <span class="math inline">\(X\le Y\)</span> presque sûrement.</p>
 <section id="lois-marginales-1" class="level4">
 <h4 class="anchored" data-anchor-id="lois-marginales-1">1. Lois marginales</h4>
-<p>Pour un entier <span class="math inline">\(n\ge 0\)</span>, seuls les couples avec <span class="math inline">\(0\le k\le n\)</span> contribuent à <span class="math inline">\(\mathbb P(Y=n)\)</span>. La formule du binôme donne</p>
+<p>Soit <span class="math inline">\(n\in\mathbb N\)</span>. On fixe cette valeur de <span class="math inline">\(Y\)</span> et on somme sur <span class="math inline">\(k\in\{0,\ldots,n\}\)</span>. La formule du binôme donne</p>
 <p><span class="math display">\[
 \begin{aligned}
 \mathbb P(Y=n)
@@ -278,7 +288,7 @@ e^{-\lambda}\frac{\lambda^n}{n!}, &amp; 0\le k\le n,\\[6pt]
 \end{aligned}
 \]</span></p>
 <p>Ainsi, <span class="math inline">\(Y\)</span> suit une loi de Poisson de paramètre <span class="math inline">\(\lambda\)</span>.</p>
-<p>Fixons maintenant un entier <span class="math inline">\(k\ge 0\)</span>. On somme sur les valeurs <span class="math inline">\(n\ge k\)</span>. La série converge puisque ses termes sont positifs ou nuls et que la somme des probabilités jointes vaut <span class="math inline">\(1\)</span>. En posant <span class="math inline">\(j=n-k\)</span>, on obtient</p>
+<p>Soit maintenant <span class="math inline">\(k\in\mathbb N\)</span>. On fixe cette valeur de <span class="math inline">\(X\)</span> et on somme sur les entiers <span class="math inline">\(n\ge k\)</span>. La série converge puisque ses termes sont positifs ou nuls et que la somme des probabilités jointes vaut <span class="math inline">\(1\)</span>. On pose <span class="math inline">\(j=n-k\)</span>, qui parcourt <span class="math inline">\(\mathbb N\)</span>.</p>
 <p><span class="math display">\[
 \begin{aligned}
 \mathbb P(X=k)
@@ -293,13 +303,13 @@ e^{-\lambda}\frac{\lambda^n}{n!}, &amp; 0\le k\le n,\\[6pt]
 </section>
 <section id="loi-conditionnelle-et-moments" class="level4">
 <h4 class="anchored" data-anchor-id="loi-conditionnelle-et-moments">2. Loi conditionnelle et moments</h4>
-<p>Pour tout entier <span class="math inline">\(n\ge 0\)</span>, on a <span class="math inline">\(\mathbb P(Y=n)&gt;0\)</span>. Pour <span class="math inline">\(k=0,\ldots,n\)</span>, la définition de la probabilité conditionnelle donne</p>
+<p>Soit <span class="math inline">\(n\in\mathbb N\)</span>. On a <span class="math inline">\(\mathbb P(Y=n)&gt;0\)</span>. Sachant <span class="math inline">\(Y=n\)</span>, la variable <span class="math inline">\(X\)</span> prend ses valeurs dans <span class="math inline">\(\{0,\ldots,n\}\)</span>. Soit <span class="math inline">\(k\)</span> dans cet ensemble. La définition de la probabilité conditionnelle donne</p>
 <p><span class="math display">\[
 \mathbb P(X=k\mid Y=n)
 =\frac{\mathbb P(X=k,Y=n)}{\mathbb P(Y=n)}
 =\binom nk p^k(1-p)^{n-k}.
 \]</span></p>
-<p>Sachant que <span class="math inline">\(Y=n\)</span>, la variable <span class="math inline">\(X\)</span> prend ses valeurs dans <span class="math inline">\(\{0,\ldots,n\}\)</span> et suit une loi binomiale de paramètres <span class="math inline">\(n\)</span> et <span class="math inline">\(p\)</span>. Ainsi, <span class="math inline">\(\mathbb E[X\mid Y=n]=np\)</span>.</p>
+<p>On reconnaît une loi binomiale de paramètres <span class="math inline">\(n\)</span> et <span class="math inline">\(p\)</span>. Ainsi, <span class="math inline">\(\mathbb E[X\mid Y=n]=np\)</span>.</p>
 <p>Comme <span class="math inline">\(0\le X\le Y\)</span> presque sûrement et <span class="math inline">\(\mathbb E[Y^2]=\lambda+\lambda^2&lt;+\infty\)</span>, les variables <span class="math inline">\(X\)</span> et <span class="math inline">\(XY\)</span> sont intégrables. Sachant que <span class="math inline">\(Y=n\)</span>, on a <span class="math inline">\(\mathbb E[XY\mid Y=n]=n\mathbb E[X\mid Y=n]=pn^2\)</span>. La formule de l’espérance totale donne</p>
 <p><span class="math display">\[
 \mathbb E[XY]=p\mathbb E[Y^2]=p(\lambda+\lambda^2),
@@ -318,22 +328,23 @@ e^{-\lambda}\frac{\lambda^n}{n!}, &amp; 0\le k\le n,\\[6pt]
 <h2 class="anchored" data-anchor-id="exercice-3">Exercice 3</h2>
 <p>Dans une maison de retraite, le nombre de chutes <span class="math inline">\(X\)</span> au cours d’une année suit une loi de Poisson de paramètre <span class="math inline">\(\lambda&gt;0\)</span>. Sachant le nombre de chutes, chacune entraîne une fracture de la hanche avec probabilité <span class="math inline">\(p\in[0,1]\)</span>, indépendamment des autres. On note <span class="math inline">\(Y\)</span> le nombre total de fractures au cours de l’année.</p>
 <ol type="1">
-<li>Donner la loi conditionnelle de <span class="math inline">\(Y\)</span> sachant <span class="math inline">\(X\)</span>.</li>
+<li>Soit <span class="math inline">\(n\in\mathbb N\)</span>. Donner la loi conditionnelle de <span class="math inline">\(Y\)</span> sachant <span class="math inline">\(X=n\)</span>.</li>
 <li>En déduire le nombre moyen de fractures sachant le nombre de chutes, puis le nombre moyen de fractures sur l’année.</li>
 </ol>
 <section id="correction-exercice-3" class="level3">
 <h3 class="anchored" data-anchor-id="correction-exercice-3">Correction Exercice 3</h3>
 <div class="td-method">
-<p><strong>Avant de résoudre l’exercice.</strong> Lis l’énoncé en entier pour relever les données, puis lis toutes les questions.</p>
+<p><strong>Avant de résoudre l’exercice.</strong> Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.</p>
 </div>
+<p><strong>Valeurs possibles.</strong> Le nombre de chutes <span class="math inline">\(X\)</span> peut être n’importe quel entier naturel. Le nombre de fractures <span class="math inline">\(Y\)</span> est entier et vérifie <span class="math inline">\(0\le Y\le X\)</span> presque sûrement.</p>
 <section id="loi-conditionnelle" class="level4">
 <h4 class="anchored" data-anchor-id="loi-conditionnelle">1. Loi conditionnelle</h4>
-<p>Fixons un entier <span class="math inline">\(n\ge 0\)</span> et supposons que <span class="math inline">\(X=n\)</span>. Il y a alors <span class="math inline">\(n\)</span> chutes. Pour chaque chute, on compte <span class="math inline">\(1\)</span> si elle entraîne une fracture et <span class="math inline">\(0\)</span> sinon. Sachant <span class="math inline">\(X=n\)</span>, ces <span class="math inline">\(n\)</span> indicatrices sont indépendantes et ont toutes la même probabilité <span class="math inline">\(p\)</span> de valoir <span class="math inline">\(1\)</span>.</p>
-<p>Leur somme <span class="math inline">\(Y\)</span> prend ses valeurs dans <span class="math inline">\(\{0,\ldots,n\}\)</span> et suit une loi binomiale de paramètres <span class="math inline">\(n\)</span> et <span class="math inline">\(p\)</span> conditionnellement à <span class="math inline">\(X=n\)</span>. Si <span class="math inline">\(0&lt;p&lt;1\)</span>, pour <span class="math inline">\(k=0,\ldots,n\)</span>, on a</p>
+<p>Soit <span class="math inline">\(n\in\mathbb N\)</span>. Comme <span class="math inline">\(\mathbb P(X=n)&gt;0\)</span>, on peut conditionner sur cet événement. Il y a alors exactement <span class="math inline">\(n\)</span> chutes. Pour chaque <span class="math inline">\(j\in\{1,\ldots,n\}\)</span>, notons <span class="math inline">\(I_j\)</span> l’indicatrice de fracture lors de la <span class="math inline">\(j\)</span>-ième chute. Elle vaut <span class="math inline">\(1\)</span> si la chute entraîne une fracture et <span class="math inline">\(0\)</span> sinon. Sachant <span class="math inline">\(X=n\)</span>, les indicatrices sont indépendantes et chacune vaut <span class="math inline">\(1\)</span> avec probabilité <span class="math inline">\(p\)</span>.</p>
+<p>On a <span class="math inline">\(Y=\sum_{j=1}^n I_j\)</span> sachant <span class="math inline">\(X=n\)</span>. La variable <span class="math inline">\(Y\)</span> prend donc ses valeurs dans <span class="math inline">\(\{0,\ldots,n\}\)</span> et suit une loi binomiale de paramètres <span class="math inline">\(n\)</span> et <span class="math inline">\(p\)</span> sous cette condition. Soit <span class="math inline">\(k\in\{0,\ldots,n\}\)</span>. Pour <span class="math inline">\(0&lt;p&lt;1\)</span>, on a</p>
 <p><span class="math display">\[
 \mathbb P(Y=k\mid X=n)=\binom nk p^k(1-p)^{n-k}.
 \]</span></p>
-<p>Si <span class="math inline">\(p=0\)</span>, alors <span class="math inline">\(Y=0\)</span>. Si <span class="math inline">\(p=1\)</span>, alors <span class="math inline">\(Y=n\)</span> sachant que <span class="math inline">\(X=n\)</span>.</p>
+<p>Si <span class="math inline">\(n=0\)</span> ou si <span class="math inline">\(p=0\)</span>, alors <span class="math inline">\(Y=0\)</span> presque sûrement sachant <span class="math inline">\(X=n\)</span>. Si <span class="math inline">\(p=1\)</span>, alors <span class="math inline">\(Y=n\)</span> presque sûrement sachant <span class="math inline">\(X=n\)</span>.</p>
 </section>
 <section id="espérances-1" class="level4">
 <h4 class="anchored" data-anchor-id="espérances-1">2. Espérances</h4>
@@ -351,18 +362,19 @@ e^{-\lambda}\frac{\lambda^n}{n!}, &amp; 0\le k\le n,\\[6pt]
 <h2 class="anchored" data-anchor-id="exercice-4">Exercice 4</h2>
 <p>Jean reçoit des appels et des textos au cours d’une journée. Le nombre d’appels <span class="math inline">\(X\)</span> suit une loi de Poisson de paramètre <span class="math inline">\(\lambda&gt;0\)</span>. Le nombre de textos <span class="math inline">\(Y\)</span> suit une loi de Poisson de paramètre <span class="math inline">\(\mu&gt;0\)</span>. Les variables <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span> sont indépendantes.</p>
 <ol type="1">
-<li>Sachant que Jean a reçu <span class="math inline">\(n\)</span> communications au total, déterminer la loi conditionnelle du nombre de textos. Montrer qu’elle est binomiale et préciser ses paramètres.</li>
+<li>Soit <span class="math inline">\(n\in\mathbb N\)</span>. Sachant que Jean a reçu <span class="math inline">\(n\)</span> communications au total, déterminer la loi conditionnelle du nombre de textos. Montrer qu’elle est binomiale et préciser ses paramètres.</li>
 <li>En déduire le nombre moyen de textos sachant le total.</li>
 </ol>
 <section id="correction-exercice-4" class="level3">
 <h3 class="anchored" data-anchor-id="correction-exercice-4">Correction Exercice 4</h3>
 <div class="td-method">
-<p><strong>Avant de résoudre l’exercice.</strong> Lis l’énoncé en entier pour relever les données, puis lis toutes les questions.</p>
+<p><strong>Avant de résoudre l’exercice.</strong> Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.</p>
 </div>
+<p><strong>Valeurs possibles.</strong> <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span> peuvent prendre toutes les valeurs de <span class="math inline">\(\mathbb N\)</span>. On note <span class="math inline">\(S=X+Y\)</span> le nombre total de communications. Il prend aussi ses valeurs dans <span class="math inline">\(\mathbb N\)</span>.</p>
 <section id="loi-conditionnelle-du-nombre-de-textos" class="level4">
 <h4 class="anchored" data-anchor-id="loi-conditionnelle-du-nombre-de-textos">1. Loi conditionnelle du nombre de textos</h4>
-<p>Posons <span class="math inline">\(S=X+Y\)</span>. Comme <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span> sont indépendantes, <span class="math inline">\(S\)</span> suit une loi de Poisson de paramètre <span class="math inline">\(\lambda+\mu\)</span>. On a donc <span class="math inline">\(\mathbb P(S=n)&gt;0\)</span> pour tout entier <span class="math inline">\(n\ge 0\)</span>.</p>
-<p>Sachant que <span class="math inline">\(S=n\)</span>, le nombre de textos <span class="math inline">\(Y\)</span> peut prendre les valeurs <span class="math inline">\(0,\ldots,n\)</span>. Pour avoir <span class="math inline">\(k\)</span> textos et <span class="math inline">\(n\)</span> communications au total, il faut avoir exactement <span class="math inline">\(n-k\)</span> appels. L’indépendance donne</p>
+<p>Soit <span class="math inline">\(n\in\mathbb N\)</span>. Comme <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span> sont indépendantes, <span class="math inline">\(S\)</span> suit une loi de Poisson de paramètre <span class="math inline">\(\lambda+\mu\)</span>. On a donc <span class="math inline">\(\mathbb P(S=n)&gt;0\)</span>.</p>
+<p>Sachant que <span class="math inline">\(S=n\)</span>, le nombre de textos <span class="math inline">\(Y\)</span> peut prendre les valeurs <span class="math inline">\(0,\ldots,n\)</span>. Soit <span class="math inline">\(k\in\{0,\ldots,n\}\)</span>. L’événement <span class="math inline">\(\{Y=k,S=n\}\)</span> signifie que <span class="math inline">\(Y=k\)</span> et <span class="math inline">\(X=n-k\)</span>. L’indépendance donne</p>
 <p><span class="math display">\[
 \mathbb P(Y=k\mid S=n)
 =\frac{\mathbb P(X=n-k)\mathbb P(Y=k)}{\mathbb P(S=n)}.
