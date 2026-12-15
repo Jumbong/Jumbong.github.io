@@ -10,11 +10,21 @@ pagetitle: "Vecteurs aléatoires discrets et continus — Exercices 5 à 10"
 
 ## Exercice 5
 
-Soit $c\in\mathbb R$. Pour $(x,y)\in[0,1]^2$, on pose $f(x,y)=c+2xy$. La fonction $f$ vaut zéro ailleurs.
+Soit $c\in\mathbb R$. Pour chaque couple $(x,y)\in\mathbb R^2$, on définit
+
+$$
+\begin{aligned}
+&f(x,y)\\
+&=\begin{cases}
+c+2xy, & x,y\in[0,1],\\
+0, & \text{sinon}.
+\end{cases}
+\end{aligned}
+$$
 
 1. Déterminer $c$ pour que $f$ soit une densité de probabilité.
-2. Soit $(X,Y)$ un vecteur aléatoire de densité $f$ pour cette valeur de $c$. Les variables $X$ et $Y$ sont-elles indépendantes ? Expliquer pourquoi elles ont la même loi marginale et déterminer cette loi.
-3. Calculer la fonction de répartition de $(X,Y)$.
+2. Soit $\mathbf X=(X,Y)^\top$ un vecteur aléatoire de densité $f$ pour cette valeur de $c$. Les variables $X$ et $Y$ sont-elles indépendantes ? Expliquer pourquoi elles ont la même loi marginale et déterminer cette loi.
+3. Calculer la fonction de répartition de $\mathbf X$.
 
 ### Correction Exercice 5
 
@@ -22,41 +32,52 @@ Soit $c\in\mathbb R$. Pour $(x,y)\in[0,1]^2$, on pose $f(x,y)=c+2xy$. La fonctio
 **Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.
 :::
 
-**Valeurs possibles.** Le vecteur $(X,Y)$ prend ses valeurs dans $[0,1]^2$ presque sûrement. Chaque coordonnée prend donc ses valeurs dans $[0,1]$. Une fois la densité normalisée, tout rectangle de surface positive dans ce carré aura une probabilité strictement positive.
+**Valeurs possibles.** La fonction $f$ est nulle hors du carré $[0,1]^2$. Une fois $c$ déterminé, le vecteur $\mathbf X$ prend donc ses valeurs dans ce carré presque sûrement. Chacune des variables $X$ et $Y$ prend ses valeurs dans $[0,1]$.
 
 #### 1. Normalisation de la densité
 
-Soient $x$ et $y$ les coordonnées d’un point de $[0,1]^2$. Comme $0\le 2xy\le 2$, on a $|f(x,y)|\le |c|+2$. La fonction $f$ est bornée et nulle hors d’un carré de surface finie. Elle est donc intégrable. On calcule sa masse totale.
+Pour que $f$ soit une densité, elle doit être positive ou nulle et son intégrale doit valoir $1$. Soient $x$ et $y$ les coordonnées d’un point du carré $[0,1]^2$. Comme $0\le 2xy\le 2$, on a $|f(x,y)|\le |c|+2$. La fonction $f$ est bornée et nulle hors d’un carré d’aire finie. Elle est donc intégrable.
+
+On sépare le terme constant $c$ et le terme $2xy$. Le terme constant s’intègre en $c$ puisque le carré a une aire de $1$. Pour le terme $2xy$, les deux intégrales se séparent, car chacune porte sur une seule coordonnée.
 
 $$
 \begin{aligned}
-&\int_0^1\int_0^1 (c+2xy)\,dy\,dx\\
-&=\int_0^1(c+x)\,dx=c+\frac12.
+&\underset{\mathbb R^2}{\iint} f(x,y)\,dx\,dy\\
+&=\int_0^1\int_0^1(c+2xy)\,dy\,dx\\
+&=c+2\left(\int_0^1x\,dx\right)
+       \left(\int_0^1y\,dy\right)\\
+&=c+2\cdot\frac12\cdot\frac12
+=c+\frac12.
 \end{aligned}
 $$
 
-Pour que cette masse vaille $1$, il faut $c=1/2$. Avec cette valeur, $f$ est positive ou nulle partout. C’est donc bien une densité.
+L’égalité $c+1/2=1$ donne $c=1/2$. Avec cette valeur, $f(x,y)\ge1/2$ sur le carré et $f$ vaut zéro ailleurs. Les deux conditions sont vérifiées. On note désormais $f_{\mathbf X}$ la densité jointe obtenue.
 
 #### 2. Lois marginales et indépendance
 
-Pour tout $(x,y)\in\mathbb R^2$, on a $f(x,y)=f(y,x)$. Échanger les coordonnées laisse donc la loi jointe inchangée. En particulier, $X$ et $Y$ ont la même loi.
+Pour décider si $X$ et $Y$ sont indépendantes, on compare la densité jointe au produit des densités marginales. Commençons par calculer ces densités.
 
-Soit $x\in[0,1]$. On fixe cette valeur et on intègre sur les valeurs $y\in[0,1]$. L’intégrande est borné par $5/2$ sur cet intervalle de longueur finie.
+Soient $x,y\in\mathbb R$. On a $f_{\mathbf X}(x,y)=f_{\mathbf X}(y,x)$. Échanger les coordonnées laisse donc la loi jointe inchangée. Ainsi, $X$ et $Y$ ont la même loi marginale.
+
+Soit maintenant $x\in[0,1]$. Pour calculer $f_X(x)$, on fixe $x$ et on intègre par rapport à $y$. La densité jointe vaut zéro pour $y\notin[0,1]$ et elle est bornée par $5/2$ sur $[0,1]$. L’intégrale est donc bien définie.
 
 $$
 \begin{aligned}
-f_X(x)&=\int_0^1\left(\frac12+2xy\right)dy\\
+f_X(x)&=\int_{\mathbb R} f_{\mathbf X}(x,y)\,dy\\
+&=\int_0^1\left(\frac12+2xy\right)dy\\
+&=\frac12\int_0^1dy+2x\int_0^1y\,dy\\
+&=\frac12+2x\cdot\frac12\\
 &=\frac12+x.
 \end{aligned}
 $$
 
-Pour $y\in[0,1]$, on a de même $f_Y(y)=1/2+y$. Chaque densité marginale est nulle en dehors de $[0,1]$.
+Pour $x\notin[0,1]$, la densité jointe vaut zéro pour tout $y\in\mathbb R$, donc $f_X(x)=0$. Par symétrie, pour $y\in[0,1]$, on a $f_Y(y)=1/2+y$. La densité $f_Y$ vaut zéro ailleurs.
 
-Soient maintenant $x,y\in[0,1]$. Pour tester l’indépendance, on compare la densité jointe au produit des densités marginales.
+Soient $x,y\in[0,1]$. On peut maintenant comparer les deux expressions.
 
 $$
 \begin{aligned}
-&f(x,y)-f_X(x)f_Y(y)\\
+&f_{\mathbf X}(x,y)-f_X(x)f_Y(y)\\
 &=\left(x-\frac12\right)\left(y-\frac12\right).
 \end{aligned}
 $$
@@ -65,27 +86,58 @@ Cette différence est strictement positive sur le carré $]1/2,1[^2$, qui est de
 
 #### 3. Fonction de répartition jointe
 
-Soient $s,t\in\mathbb R$ deux seuils. On cherche $F_{X,Y}(s,t)=\mathbb P(X\le s,\ Y\le t)$. Posons
+Soient $t_1,t_2\in\mathbb R$ deux seuils. Posons $\mathbf t=(t_1,t_2)^\top$. Pour écrire $F_{\mathbf X}(\mathbf t)$, on intègre la densité jointe sur les points de coordonnées $x\le t_1$ et $y\le t_2$. La densité est intégrable sur ce domaine puisqu’elle est bornée et nulle hors du carré unité.
 
 $$
 \begin{aligned}
-a&=\min(1,\max(0,s)),\\
-b&=\min(1,\max(0,t)).
+&F_{\mathbf X}(\mathbf t)\\
+&=\mathbb P(X\le t_1,\ Y\le t_2)\\
+&=\int_{-\infty}^{t_1}\int_{-\infty}^{t_2}
+f_{\mathbf X}(x,y)\,dy\,dx.
 \end{aligned}
 $$
 
-Les bornes $a$ et $b$ ramènent les seuils dans $[0,1]$. Si $s\le0$ ou $t\le0$, la probabilité est nulle. Dans les autres cas, on intègre sur $[0,a]\times[0,b]$. Dans les deux cas, on peut écrire la même formule. La densité est intégrable sur ce rectangle puisqu’elle est bornée.
+Seuls les points du carré $[0,1]^2$ contribuent à l’intégrale. Si $t_1<0$ ou $t_2<0$, le domaine ne rencontre pas le carré, donc $F_{\mathbf X}(\mathbf t)=0$. Si $t_1>1$ et $t_2>1$, le domaine contient tout le carré, donc $F_{\mathbf X}(\mathbf t)=1$. Il reste trois cas à examiner.
+
+**Premier cas.** Si $t_1\in[0,1]$ et $t_2>1$, le seuil $t_2$ laisse passer toutes les valeurs de $Y$. On intègre sur $[0,t_1]\times[0,1]$.
 
 $$
 \begin{aligned}
-&F_{X,Y}(s,t)\\
-&=\int_0^a\int_0^b\left(\frac12+2xy\right)dy\,dx\\
-&=\int_0^a\left(\frac b2+xb^2\right)dx\\
-&=\frac{ab}{2}+\frac{a^2b^2}{2}.
+&F_{\mathbf X}(\mathbf t)\\
+&=\int_0^{t_1}\int_0^1
+   \left(\frac12+2xy\right)dy\,dx\\
+&=\int_0^{t_1}\left(\frac12+x\right)dx\\
+&=\frac{t_1}{2}+\frac{t_1^2}{2}
+=\frac{t_1(t_1+1)}2.
 \end{aligned}
 $$
 
-Par exemple, si $s,t\ge1$, alors $a=b=1$ et la formule donne $1$.
+**Deuxième cas.** Si $t_1>1$ et $t_2\in[0,1]$, le seuil $t_1$ laisse passer toutes les valeurs de $X$. On intègre sur $[0,1]\times[0,t_2]$. En échangeant les coordonnées dans le calcul précédent, on obtient
+
+$$
+F_{\mathbf X}(\mathbf t)=\frac{t_2(t_2+1)}2.
+$$
+
+**Troisième cas.** Si $t_1,t_2\in[0,1]$, les deux seuils limitent le domaine. On intègre sur le rectangle $[0,t_1]\times[0,t_2]$. On calcule d’abord l’intégrale en $y$ pour $x$ fixé, puis l’intégrale en $x$.
+
+$$
+\begin{aligned}
+&F_{\mathbf X}(\mathbf t)\\
+&=\int_0^{t_1}\int_0^{t_2}
+   \left(\frac12+2xy\right)dy\,dx\\
+&=\int_0^{t_1}\left(\frac{t_2}2+xt_2^2\right)dx\\
+&=\frac{t_1t_2}{2}+\frac{t_1^2t_2^2}{2}\\
+&=\frac{t_1t_2(1+t_1t_2)}2.
+\end{aligned}
+$$
+
+| Valeurs des seuils | $F_{\mathbf X}(\mathbf t)$ |
+|---|---:|
+| $t_1<0$ ou $t_2<0$ | $0$ |
+| $t_1,t_2\in[0,1]$ | $t_1t_2(1+t_1t_2)/2$ |
+| $t_1\in[0,1]$ et $t_2>1$ | $t_1(t_1+1)/2$ |
+| $t_1>1$ et $t_2\in[0,1]$ | $t_2(t_2+1)/2$ |
+| $t_1>1$ et $t_2>1$ | $1$ |
 
 ## Exercice 6
 

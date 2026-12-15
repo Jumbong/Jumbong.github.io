@@ -186,44 +186,62 @@ window.Quarto = {
 <p><a href="../../1A/VecteursAleatoiresDiscrests/VectAleaDis-1-4.html">Exercices 1 à 4</a></p>
 <section id="exercice-5" class="level2">
 <h2 class="anchored" data-anchor-id="exercice-5">Exercice 5</h2>
-<p>Soit <span class="math inline">\(c\in\mathbb R\)</span>. Pour <span class="math inline">\((x,y)\in[0,1]^2\)</span>, on pose <span class="math inline">\(f(x,y)=c+2xy\)</span>. La fonction <span class="math inline">\(f\)</span> vaut zéro ailleurs.</p>
+<p>Soit <span class="math inline">\(c\in\mathbb R\)</span>. Pour chaque couple <span class="math inline">\((x,y)\in\mathbb R^2\)</span>, on définit</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;f(x,y)\\
+&amp;=\begin{cases}
+c+2xy, &amp; x,y\in[0,1],\\
+0, &amp; \text{sinon}.
+\end{cases}
+\end{aligned}
+\]</span></p>
 <ol type="1">
 <li>Déterminer <span class="math inline">\(c\)</span> pour que <span class="math inline">\(f\)</span> soit une densité de probabilité.</li>
-<li>Soit <span class="math inline">\((X,Y)\)</span> un vecteur aléatoire de densité <span class="math inline">\(f\)</span> pour cette valeur de <span class="math inline">\(c\)</span>. Les variables <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span> sont-elles indépendantes ? Expliquer pourquoi elles ont la même loi marginale et déterminer cette loi.</li>
-<li>Calculer la fonction de répartition de <span class="math inline">\((X,Y)\)</span>.</li>
+<li>Soit <span class="math inline">\(\mathbf X=(X,Y)^\top\)</span> un vecteur aléatoire de densité <span class="math inline">\(f\)</span> pour cette valeur de <span class="math inline">\(c\)</span>. Les variables <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span> sont-elles indépendantes ? Expliquer pourquoi elles ont la même loi marginale et déterminer cette loi.</li>
+<li>Calculer la fonction de répartition de <span class="math inline">\(\mathbf X\)</span>.</li>
 </ol>
 <section id="correction-exercice-5" class="level3">
 <h3 class="anchored" data-anchor-id="correction-exercice-5">Correction Exercice 5</h3>
 <div class="td-method">
 <p><strong>Avant de résoudre l’exercice.</strong> Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.</p>
 </div>
-<p><strong>Valeurs possibles.</strong> Le vecteur <span class="math inline">\((X,Y)\)</span> prend ses valeurs dans <span class="math inline">\([0,1]^2\)</span> presque sûrement. Chaque coordonnée prend donc ses valeurs dans <span class="math inline">\([0,1]\)</span>. Une fois la densité normalisée, tout rectangle de surface positive dans ce carré aura une probabilité strictement positive.</p>
+<p><strong>Valeurs possibles.</strong> La fonction <span class="math inline">\(f\)</span> est nulle hors du carré <span class="math inline">\([0,1]^2\)</span>. Une fois <span class="math inline">\(c\)</span> déterminé, le vecteur <span class="math inline">\(\mathbf X\)</span> prend donc ses valeurs dans ce carré presque sûrement. Chacune des variables <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span> prend ses valeurs dans <span class="math inline">\([0,1]\)</span>.</p>
 <section id="normalisation-de-la-densité" class="level4">
 <h4 class="anchored" data-anchor-id="normalisation-de-la-densité">1. Normalisation de la densité</h4>
-<p>Soient <span class="math inline">\(x\)</span> et <span class="math inline">\(y\)</span> les coordonnées d’un point de <span class="math inline">\([0,1]^2\)</span>. Comme <span class="math inline">\(0\le 2xy\le 2\)</span>, on a <span class="math inline">\(|f(x,y)|\le |c|+2\)</span>. La fonction <span class="math inline">\(f\)</span> est bornée et nulle hors d’un carré de surface finie. Elle est donc intégrable. On calcule sa masse totale.</p>
+<p>Pour que <span class="math inline">\(f\)</span> soit une densité, elle doit être positive ou nulle et son intégrale doit valoir <span class="math inline">\(1\)</span>. Soient <span class="math inline">\(x\)</span> et <span class="math inline">\(y\)</span> les coordonnées d’un point du carré <span class="math inline">\([0,1]^2\)</span>. Comme <span class="math inline">\(0\le 2xy\le 2\)</span>, on a <span class="math inline">\(|f(x,y)|\le |c|+2\)</span>. La fonction <span class="math inline">\(f\)</span> est bornée et nulle hors d’un carré d’aire finie. Elle est donc intégrable.</p>
+<p>On sépare le terme constant <span class="math inline">\(c\)</span> et le terme <span class="math inline">\(2xy\)</span>. Le terme constant s’intègre en <span class="math inline">\(c\)</span> puisque le carré a une aire de <span class="math inline">\(1\)</span>. Pour le terme <span class="math inline">\(2xy\)</span>, les deux intégrales se séparent, car chacune porte sur une seule coordonnée.</p>
 <p><span class="math display">\[
 \begin{aligned}
-&amp;\int_0^1\int_0^1 (c+2xy)\,dy\,dx\\
-&amp;=\int_0^1(c+x)\,dx=c+\frac12.
+&amp;\underset{\mathbb R^2}{\iint} f(x,y)\,dx\,dy\\
+&amp;=\int_0^1\int_0^1(c+2xy)\,dy\,dx\\
+&amp;=c+2\left(\int_0^1x\,dx\right)
+       \left(\int_0^1y\,dy\right)\\
+&amp;=c+2\cdot\frac12\cdot\frac12
+=c+\frac12.
 \end{aligned}
 \]</span></p>
-<p>Pour que cette masse vaille <span class="math inline">\(1\)</span>, il faut <span class="math inline">\(c=1/2\)</span>. Avec cette valeur, <span class="math inline">\(f\)</span> est positive ou nulle partout. C’est donc bien une densité.</p>
+<p>L’égalité <span class="math inline">\(c+1/2=1\)</span> donne <span class="math inline">\(c=1/2\)</span>. Avec cette valeur, <span class="math inline">\(f(x,y)\ge1/2\)</span> sur le carré et <span class="math inline">\(f\)</span> vaut zéro ailleurs. Les deux conditions sont vérifiées. On note désormais <span class="math inline">\(f_{\mathbf X}\)</span> la densité jointe obtenue.</p>
 </section>
 <section id="lois-marginales-et-indépendance" class="level4">
 <h4 class="anchored" data-anchor-id="lois-marginales-et-indépendance">2. Lois marginales et indépendance</h4>
-<p>Pour tout <span class="math inline">\((x,y)\in\mathbb R^2\)</span>, on a <span class="math inline">\(f(x,y)=f(y,x)\)</span>. Échanger les coordonnées laisse donc la loi jointe inchangée. En particulier, <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span> ont la même loi.</p>
-<p>Soit <span class="math inline">\(x\in[0,1]\)</span>. On fixe cette valeur et on intègre sur les valeurs <span class="math inline">\(y\in[0,1]\)</span>. L’intégrande est borné par <span class="math inline">\(5/2\)</span> sur cet intervalle de longueur finie.</p>
+<p>Pour décider si <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span> sont indépendantes, on compare la densité jointe au produit des densités marginales. Commençons par calculer ces densités.</p>
+<p>Soient <span class="math inline">\(x,y\in\mathbb R\)</span>. On a <span class="math inline">\(f_{\mathbf X}(x,y)=f_{\mathbf X}(y,x)\)</span>. Échanger les coordonnées laisse donc la loi jointe inchangée. Ainsi, <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span> ont la même loi marginale.</p>
+<p>Soit maintenant <span class="math inline">\(x\in[0,1]\)</span>. Pour calculer <span class="math inline">\(f_X(x)\)</span>, on fixe <span class="math inline">\(x\)</span> et on intègre par rapport à <span class="math inline">\(y\)</span>. La densité jointe vaut zéro pour <span class="math inline">\(y\notin[0,1]\)</span> et elle est bornée par <span class="math inline">\(5/2\)</span> sur <span class="math inline">\([0,1]\)</span>. L’intégrale est donc bien définie.</p>
 <p><span class="math display">\[
 \begin{aligned}
-f_X(x)&amp;=\int_0^1\left(\frac12+2xy\right)dy\\
+f_X(x)&amp;=\int_{\mathbb R} f_{\mathbf X}(x,y)\,dy\\
+&amp;=\int_0^1\left(\frac12+2xy\right)dy\\
+&amp;=\frac12\int_0^1dy+2x\int_0^1y\,dy\\
+&amp;=\frac12+2x\cdot\frac12\\
 &amp;=\frac12+x.
 \end{aligned}
 \]</span></p>
-<p>Pour <span class="math inline">\(y\in[0,1]\)</span>, on a de même <span class="math inline">\(f_Y(y)=1/2+y\)</span>. Chaque densité marginale est nulle en dehors de <span class="math inline">\([0,1]\)</span>.</p>
-<p>Soient maintenant <span class="math inline">\(x,y\in[0,1]\)</span>. Pour tester l’indépendance, on compare la densité jointe au produit des densités marginales.</p>
+<p>Pour <span class="math inline">\(x\notin[0,1]\)</span>, la densité jointe vaut zéro pour tout <span class="math inline">\(y\in\mathbb R\)</span>, donc <span class="math inline">\(f_X(x)=0\)</span>. Par symétrie, pour <span class="math inline">\(y\in[0,1]\)</span>, on a <span class="math inline">\(f_Y(y)=1/2+y\)</span>. La densité <span class="math inline">\(f_Y\)</span> vaut zéro ailleurs.</p>
+<p>Soient <span class="math inline">\(x,y\in[0,1]\)</span>. On peut maintenant comparer les deux expressions.</p>
 <p><span class="math display">\[
 \begin{aligned}
-&amp;f(x,y)-f_X(x)f_Y(y)\\
+&amp;f_{\mathbf X}(x,y)-f_X(x)f_Y(y)\\
 &amp;=\left(x-\frac12\right)\left(y-\frac12\right).
 \end{aligned}
 \]</span></p>
@@ -231,23 +249,72 @@ f_X(x)&amp;=\int_0^1\left(\frac12+2xy\right)dy\\
 </section>
 <section id="fonction-de-répartition-jointe" class="level4">
 <h4 class="anchored" data-anchor-id="fonction-de-répartition-jointe">3. Fonction de répartition jointe</h4>
-<p>Soient <span class="math inline">\(s,t\in\mathbb R\)</span> deux seuils. On cherche <span class="math inline">\(F_{X,Y}(s,t)=\mathbb P(X\le s,\ Y\le t)\)</span>. Posons</p>
+<p>Soient <span class="math inline">\(t_1,t_2\in\mathbb R\)</span> deux seuils. Posons <span class="math inline">\(\mathbf t=(t_1,t_2)^\top\)</span>. Pour écrire <span class="math inline">\(F_{\mathbf X}(\mathbf t)\)</span>, on intègre la densité jointe sur les points de coordonnées <span class="math inline">\(x\le t_1\)</span> et <span class="math inline">\(y\le t_2\)</span>. La densité est intégrable sur ce domaine puisqu’elle est bornée et nulle hors du carré unité.</p>
 <p><span class="math display">\[
 \begin{aligned}
-a&amp;=\min(1,\max(0,s)),\\
-b&amp;=\min(1,\max(0,t)).
+&amp;F_{\mathbf X}(\mathbf t)\\
+&amp;=\mathbb P(X\le t_1,\ Y\le t_2)\\
+&amp;=\int_{-\infty}^{t_1}\int_{-\infty}^{t_2}
+f_{\mathbf X}(x,y)\,dy\,dx.
 \end{aligned}
 \]</span></p>
-<p>Les bornes <span class="math inline">\(a\)</span> et <span class="math inline">\(b\)</span> ramènent les seuils dans <span class="math inline">\([0,1]\)</span>. Si <span class="math inline">\(s\le0\)</span> ou <span class="math inline">\(t\le0\)</span>, la probabilité est nulle. Dans les autres cas, on intègre sur <span class="math inline">\([0,a]\times[0,b]\)</span>. Dans les deux cas, on peut écrire la même formule. La densité est intégrable sur ce rectangle puisqu’elle est bornée.</p>
+<p>Seuls les points du carré <span class="math inline">\([0,1]^2\)</span> contribuent à l’intégrale. Si <span class="math inline">\(t_1&lt;0\)</span> ou <span class="math inline">\(t_2&lt;0\)</span>, le domaine ne rencontre pas le carré, donc <span class="math inline">\(F_{\mathbf X}(\mathbf t)=0\)</span>. Si <span class="math inline">\(t_1&gt;1\)</span> et <span class="math inline">\(t_2&gt;1\)</span>, le domaine contient tout le carré, donc <span class="math inline">\(F_{\mathbf X}(\mathbf t)=1\)</span>. Il reste trois cas à examiner.</p>
+<p><strong>Premier cas.</strong> Si <span class="math inline">\(t_1\in[0,1]\)</span> et <span class="math inline">\(t_2&gt;1\)</span>, le seuil <span class="math inline">\(t_2\)</span> laisse passer toutes les valeurs de <span class="math inline">\(Y\)</span>. On intègre sur <span class="math inline">\([0,t_1]\times[0,1]\)</span>.</p>
 <p><span class="math display">\[
 \begin{aligned}
-&amp;F_{X,Y}(s,t)\\
-&amp;=\int_0^a\int_0^b\left(\frac12+2xy\right)dy\,dx\\
-&amp;=\int_0^a\left(\frac b2+xb^2\right)dx\\
-&amp;=\frac{ab}{2}+\frac{a^2b^2}{2}.
+&amp;F_{\mathbf X}(\mathbf t)\\
+&amp;=\int_0^{t_1}\int_0^1
+   \left(\frac12+2xy\right)dy\,dx\\
+&amp;=\int_0^{t_1}\left(\frac12+x\right)dx\\
+&amp;=\frac{t_1}{2}+\frac{t_1^2}{2}
+=\frac{t_1(t_1+1)}2.
 \end{aligned}
 \]</span></p>
-<p>Par exemple, si <span class="math inline">\(s,t\ge1\)</span>, alors <span class="math inline">\(a=b=1\)</span> et la formule donne <span class="math inline">\(1\)</span>.</p>
+<p><strong>Deuxième cas.</strong> Si <span class="math inline">\(t_1&gt;1\)</span> et <span class="math inline">\(t_2\in[0,1]\)</span>, le seuil <span class="math inline">\(t_1\)</span> laisse passer toutes les valeurs de <span class="math inline">\(X\)</span>. On intègre sur <span class="math inline">\([0,1]\times[0,t_2]\)</span>. En échangeant les coordonnées dans le calcul précédent, on obtient</p>
+<p><span class="math display">\[
+F_{\mathbf X}(\mathbf t)=\frac{t_2(t_2+1)}2.
+\]</span></p>
+<p><strong>Troisième cas.</strong> Si <span class="math inline">\(t_1,t_2\in[0,1]\)</span>, les deux seuils limitent le domaine. On intègre sur le rectangle <span class="math inline">\([0,t_1]\times[0,t_2]\)</span>. On calcule d’abord l’intégrale en <span class="math inline">\(y\)</span> pour <span class="math inline">\(x\)</span> fixé, puis l’intégrale en <span class="math inline">\(x\)</span>.</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;F_{\mathbf X}(\mathbf t)\\
+&amp;=\int_0^{t_1}\int_0^{t_2}
+   \left(\frac12+2xy\right)dy\,dx\\
+&amp;=\int_0^{t_1}\left(\frac{t_2}2+xt_2^2\right)dx\\
+&amp;=\frac{t_1t_2}{2}+\frac{t_1^2t_2^2}{2}\\
+&amp;=\frac{t_1t_2(1+t_1t_2)}2.
+\end{aligned}
+\]</span></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Valeurs des seuils</th>
+<th style="text-align: right;"><span class="math inline">\(F_{\mathbf X}(\mathbf t)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(t_1&lt;0\)</span> ou <span class="math inline">\(t_2&lt;0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(t_1,t_2\in[0,1]\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(t_1t_2(1+t_1t_2)/2\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(t_1\in[0,1]\)</span> et <span class="math inline">\(t_2&gt;1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(t_1(t_1+1)/2\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(t_1&gt;1\)</span> et <span class="math inline">\(t_2\in[0,1]\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(t_2(t_2+1)/2\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(t_1&gt;1\)</span> et <span class="math inline">\(t_2&gt;1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+</tr>
+</tbody>
+</table>
 </section>
 </section>
 </section>
