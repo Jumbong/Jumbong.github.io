@@ -185,14 +185,7 @@ window.Quarto = {
 <p><a href="../../1A/VecteursAleatoiresDiscrests/VectAleaDis-1-4.html">Exercices 1 à 4</a></p>
 <section id="exercice-5" class="level2">
 <h2 class="anchored" data-anchor-id="exercice-5">Exercice 5</h2>
-<p>Soit <span class="math inline">\(c\in\mathbb R\)</span>. Pour tout couple <span class="math inline">\((x,y)\in\mathbb R^2\)</span>, on définit</p>
-<p><span class="math display">\[
-f(x,y)=
-\begin{cases}
-c+2xy, &amp; (x,y)\in[0,1]^2,\\
-0, &amp; \text{ailleurs}.
-\end{cases}
-\]</span></p>
+<p>Soit <span class="math inline">\(c\in\mathbb R\)</span>. Pour <span class="math inline">\((x,y)\in[0,1]^2\)</span>, on pose <span class="math inline">\(f(x,y)=c+2xy\)</span>. La fonction <span class="math inline">\(f\)</span> vaut zéro ailleurs.</p>
 <ol type="1">
 <li>Déterminer <span class="math inline">\(c\)</span> pour que <span class="math inline">\(f\)</span> soit une densité de probabilité.</li>
 <li>Soit <span class="math inline">\((X,Y)\)</span> un vecteur aléatoire de densité <span class="math inline">\(f\)</span> pour cette valeur de <span class="math inline">\(c\)</span>. Les variables <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span> sont-elles indépendantes ? Expliquer pourquoi elles ont la même loi marginale et déterminer cette loi.</li>
@@ -208,9 +201,10 @@ c+2xy, &amp; (x,y)\in[0,1]^2,\\
 <h4 class="anchored" data-anchor-id="normalisation-de-la-densité">1. Normalisation de la densité</h4>
 <p>Soient <span class="math inline">\(x\)</span> et <span class="math inline">\(y\)</span> les coordonnées d’un point de <span class="math inline">\([0,1]^2\)</span>. Comme <span class="math inline">\(0\le 2xy\le 2\)</span>, on a <span class="math inline">\(|f(x,y)|\le |c|+2\)</span>. La fonction <span class="math inline">\(f\)</span> est bornée et nulle hors d’un carré de surface finie. Elle est donc intégrable. On calcule sa masse totale.</p>
 <p><span class="math display">\[
-\int_0^1\int_0^1 (c+2xy)\,dy\,dx
-=\int_0^1(c+x)\,dx
-=c+\frac12.
+\begin{aligned}
+&amp;\int_0^1\int_0^1 (c+2xy)\,dy\,dx\\
+&amp;=\int_0^1(c+x)\,dx=c+\frac12.
+\end{aligned}
 \]</span></p>
 <p>Pour que cette masse vaille <span class="math inline">\(1\)</span>, il faut <span class="math inline">\(c=1/2\)</span>. Avec cette valeur, <span class="math inline">\(f\)</span> est positive ou nulle partout. C’est donc bien une densité.</p>
 </section>
@@ -219,12 +213,18 @@ c+2xy, &amp; (x,y)\in[0,1]^2,\\
 <p>Pour tout <span class="math inline">\((x,y)\in\mathbb R^2\)</span>, on a <span class="math inline">\(f(x,y)=f(y,x)\)</span>. Échanger les coordonnées laisse donc la loi jointe inchangée. En particulier, <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span> ont la même loi.</p>
 <p>Soit <span class="math inline">\(x\in[0,1]\)</span>. On fixe cette valeur et on intègre sur les valeurs <span class="math inline">\(y\in[0,1]\)</span>. L’intégrande est borné par <span class="math inline">\(5/2\)</span> sur cet intervalle de longueur finie.</p>
 <p><span class="math display">\[
-f_X(x)=\int_0^1\left(\frac12+2xy\right)dy=\frac12+x.
+\begin{aligned}
+f_X(x)&amp;=\int_0^1\left(\frac12+2xy\right)dy\\
+&amp;=\frac12+x.
+\end{aligned}
 \]</span></p>
 <p>Pour <span class="math inline">\(y\in[0,1]\)</span>, on a de même <span class="math inline">\(f_Y(y)=1/2+y\)</span>. Chaque densité marginale est nulle en dehors de <span class="math inline">\([0,1]\)</span>.</p>
 <p>Soient maintenant <span class="math inline">\(x,y\in[0,1]\)</span>. Pour tester l’indépendance, on compare la densité jointe au produit des densités marginales.</p>
 <p><span class="math display">\[
-f(x,y)-f_X(x)f_Y(y)=\left(x-\frac12\right)\left(y-\frac12\right).
+\begin{aligned}
+&amp;f(x,y)-f_X(x)f_Y(y)\\
+&amp;=\left(x-\frac12\right)\left(y-\frac12\right).
+\end{aligned}
 \]</span></p>
 <p>Cette différence est strictement positive sur le carré <span class="math inline">\(]1/2,1[^2\)</span>, qui est de surface positive. L’égalité nécessaire à l’indépendance échoue donc sur ce carré. Les variables <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span> sont dépendantes.</p>
 </section>
@@ -232,15 +232,18 @@ f(x,y)-f_X(x)f_Y(y)=\left(x-\frac12\right)\left(y-\frac12\right).
 <h4 class="anchored" data-anchor-id="fonction-de-répartition-jointe">3. Fonction de répartition jointe</h4>
 <p>Soient <span class="math inline">\(s,t\in\mathbb R\)</span> deux seuils. On cherche <span class="math inline">\(F_{X,Y}(s,t)=\mathbb P(X\le s,\ Y\le t)\)</span>. Posons</p>
 <p><span class="math display">\[
-a=\min(1,\max(0,s)),\qquad b=\min(1,\max(0,t)).
+\begin{aligned}
+a&amp;=\min(1,\max(0,s)),\\
+b&amp;=\min(1,\max(0,t)).
+\end{aligned}
 \]</span></p>
 <p>Les bornes <span class="math inline">\(a\)</span> et <span class="math inline">\(b\)</span> ramènent les seuils dans <span class="math inline">\([0,1]\)</span>. Si <span class="math inline">\(s\le0\)</span> ou <span class="math inline">\(t\le0\)</span>, la probabilité est nulle. Dans les autres cas, on intègre sur <span class="math inline">\([0,a]\times[0,b]\)</span>. Dans les deux cas, on peut écrire la même formule. La densité est intégrable sur ce rectangle puisqu’elle est bornée.</p>
 <p><span class="math display">\[
 \begin{aligned}
-F_{X,Y}(s,t)
+&amp;F_{X,Y}(s,t)\\
 &amp;=\int_0^a\int_0^b\left(\frac12+2xy\right)dy\,dx\\
-&amp;=\int_0^a\left(\frac b2+xb^2\right)dx
-=\frac{ab}{2}+\frac{a^2b^2}{2}.
+&amp;=\int_0^a\left(\frac b2+xb^2\right)dx\\
+&amp;=\frac{ab}{2}+\frac{a^2b^2}{2}.
 \end{aligned}
 \]</span></p>
 <p>Par exemple, si <span class="math inline">\(s,t\ge1\)</span>, alors <span class="math inline">\(a=b=1\)</span> et la formule donne <span class="math inline">\(1\)</span>.</p>
@@ -249,14 +252,7 @@ F_{X,Y}(s,t)
 </section>
 <section id="exercice-6" class="level2">
 <h2 class="anchored" data-anchor-id="exercice-6">Exercice 6</h2>
-<p>Soient <span class="math inline">\(a,b&gt;0\)</span> et <span class="math inline">\(c\in\mathbb R\)</span>. Pour tout <span class="math inline">\((x,y)\in\mathbb R^2\)</span>, on définit</p>
-<p><span class="math display">\[
-f(x,y)=
-\begin{cases}
-c(x+y), &amp; (x,y)\in[0,a]\times[0,b],\\
-0, &amp; \text{ailleurs}.
-\end{cases}
-\]</span></p>
+<p>Soient <span class="math inline">\(a,b&gt;0\)</span> et <span class="math inline">\(c\in\mathbb R\)</span>. Pour <span class="math inline">\(x\in[0,a]\)</span> et <span class="math inline">\(y\in[0,b]\)</span>, on pose <span class="math inline">\(f(x,y)=c(x+y)\)</span>. La fonction <span class="math inline">\(f\)</span> vaut zéro ailleurs.</p>
 <ol type="1">
 <li>Déterminer <span class="math inline">\(c\)</span> pour que <span class="math inline">\(f\)</span> soit une densité de probabilité.</li>
 <li>Soit <span class="math inline">\((X,Y)\)</span> un vecteur aléatoire de densité <span class="math inline">\(f\)</span> pour cette valeur de <span class="math inline">\(c\)</span>. Soient <span class="math inline">\(p,q\in\mathbb N\)</span>, avec <span class="math inline">\(\mathbb N=\{0,1,2,\ldots\}\)</span>. Justifier que <span class="math inline">\(X^pY^q\)</span> est intégrable et calculer son espérance.</li>
@@ -273,7 +269,7 @@ c(x+y), &amp; (x,y)\in[0,a]\times[0,b],\\
 <p>Soient <span class="math inline">\(x\in[0,a]\)</span> et <span class="math inline">\(y\in[0,b]\)</span>. On a <span class="math inline">\(|c(x+y)|\le |c|(a+b)\)</span>. La fonction <span class="math inline">\(f\)</span> est donc intégrable puisqu’elle est bornée et nulle hors d’un rectangle de surface finie.</p>
 <p><span class="math display">\[
 \begin{aligned}
-\int_0^a\int_0^b c(x+y)\,dy\,dx
+&amp;\int_0^a\int_0^b c(x+y)\,dy\,dx\\
 &amp;=c\int_0^a\left(bx+\frac{b^2}{2}\right)dx\\
 &amp;=c\,\frac{ab(a+b)}2.
 \end{aligned}
@@ -285,13 +281,17 @@ c(x+y), &amp; (x,y)\in[0,a]\times[0,b],\\
 <p>Soient <span class="math inline">\(p,q\in\mathbb N\)</span>. On a <span class="math inline">\(0\le X^pY^q\le a^p b^q\)</span> presque sûrement. La variable <span class="math inline">\(X^pY^q\)</span> est donc intégrable. Dans l’intégrale du théorème de transfert, <span class="math inline">\(x\)</span> parcourt <span class="math inline">\([0,a]\)</span> et <span class="math inline">\(y\)</span> parcourt <span class="math inline">\([0,b]\)</span>. On sépare les deux termes obtenus en développant <span class="math inline">\(x^py^q(x+y)\)</span>.</p>
 <p><span class="math display">\[
 \begin{aligned}
-\mathbb E[X^pY^q]
-&amp;=c\int_0^a\int_0^b x^py^q(x+y)\,dy\,dx\\
-&amp;=c\left(\frac{a^{p+2}b^{q+1}}{(p+2)(q+1)}
-+\frac{a^{p+1}b^{q+2}}{(p+1)(q+2)}\right)\\
-&amp;=\frac{2a^p b^q}{a+b}\left(
-\frac{a}{(p+2)(q+1)}+\frac{b}{(p+1)(q+2)}
-\right).
+&amp;\mathbb E[X^pY^q]\\
+&amp;=\frac{ca^{p+2}b^{q+1}}{(p+2)(q+1)}\\
+&amp;\quad+\frac{ca^{p+1}b^{q+2}}{(p+1)(q+2)}.
+\end{aligned}
+\]</span></p>
+<p>En remplaçant <span class="math inline">\(c\)</span> par <span class="math inline">\(2/[ab(a+b)]\)</span>, on obtient</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;\mathbb E[X^pY^q]\\
+&amp;=\frac{2a^{p+1}b^q}{(a+b)(p+2)(q+1)}\\
+&amp;\quad+\frac{2a^pb^{q+1}}{(a+b)(p+1)(q+2)}.
 \end{aligned}
 \]</span></p>
 </section>
@@ -337,12 +337,17 @@ c(x+y), &amp; (x,y)\in[0,a]\times[0,b],\\
 <p>On calcule les deux variances, puis la covariance.</p>
 <p><span class="math display">\[
 \begin{aligned}
-\operatorname{Var}(X)
-&amp;=\mathbb E[X^2]-(\mathbb E[X])^2=\frac{13}{162},\\
-\operatorname{Var}(Y)
-&amp;=\mathbb E[Y^2]-(\mathbb E[Y])^2=\frac{23}{81},\\
-\operatorname{Cov}(X,Y)
-&amp;=\mathbb E[XY]-\mathbb E[X]\mathbb E[Y]=-\frac1{81}.
+\operatorname{Var}(X)&amp;=\mathbb E[X^2]-(\mathbb E[X])^2\\
+&amp;=\frac{13}{162},\\[3pt]
+\operatorname{Var}(Y)&amp;=\mathbb E[Y^2]-(\mathbb E[Y])^2\\
+&amp;=\frac{23}{81}.
+\end{aligned}
+\]</span></p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;\operatorname{Cov}(X,Y)\\
+&amp;=\mathbb E[XY]-\mathbb E[X]\mathbb E[Y]\\
+&amp;=-\frac1{81}.
 \end{aligned}
 \]</span></p>
 <p>Dans l’ordre <span class="math inline">\(X,Y\)</span>, on obtient</p>
@@ -357,14 +362,7 @@ c(x+y), &amp; (x,y)\in[0,a]\times[0,b],\\
 </section>
 <section id="exercice-7" class="level2">
 <h2 class="anchored" data-anchor-id="exercice-7">Exercice 7</h2>
-<p>Soit <span class="math inline">\(c\in\mathbb R\)</span>. Pour tout triplet <span class="math inline">\((x,y,z)\in\mathbb R^3\)</span>, on définit</p>
-<p><span class="math display">\[
-f(x,y,z)=
-\begin{cases}
-c\,e^{-x-y-3z}, &amp; x,y,z&gt;0,\\
-0, &amp; \text{ailleurs}.
-\end{cases}
-\]</span></p>
+<p>Soit <span class="math inline">\(c\in\mathbb R\)</span>. Pour <span class="math inline">\(x,y,z&gt;0\)</span>, on pose <span class="math inline">\(f(x,y,z)=c\,e^{-x-y-3z}\)</span>. La fonction <span class="math inline">\(f\)</span> vaut zéro ailleurs.</p>
 <ol type="1">
 <li>Déterminer <span class="math inline">\(c\)</span> pour que <span class="math inline">\(f\)</span> soit une densité de probabilité.</li>
 <li>Soit <span class="math inline">\((X,Y,Z)\)</span> un vecteur aléatoire de densité <span class="math inline">\(f\)</span> pour cette valeur de <span class="math inline">\(c\)</span>. Les trois variables sont-elles indépendantes ? Reconnaître leurs lois à partir de la densité jointe.</li>
@@ -405,7 +403,11 @@ u &amp; t\\
 \]</span></p>
 <p>La densité de <span class="math inline">\((X,Y)\)</span> vaut <span class="math inline">\(e^{-x-y}\)</span> sur le quadrant positif, par indépendance. Pour <span class="math inline">\(0&lt;t&lt;1\)</span> et <span class="math inline">\(u&gt;0\)</span>, la formule de changement de variables donne</p>
 <p><span class="math display">\[
-f_{T,U}(t,u)=e^{-(tu+(1-t)u)}|J(t,u)|=u e^{-u}.
+\begin{aligned}
+&amp;f_{T,U}(t,u)\\
+&amp;=e^{-(tu+(1-t)u)}|J(t,u)|\\
+&amp;=u e^{-u}.
+\end{aligned}
 \]</span></p>
 <p>La densité est nulle en dehors de ce domaine. Sur leurs domaines respectifs, le facteur constant <span class="math inline">\(1\)</span> est la densité uniforme sur <span class="math inline">\(]0,1[\)</span> et le facteur <span class="math inline">\(u e^{-u}\)</span> est la densité Gamma de forme <span class="math inline">\(2\)</span> et de taux <span class="math inline">\(1\)</span>. Chaque facteur vaut zéro hors de son domaine. Leur produit est la densité jointe sur tout le plan. Ainsi, <span class="math inline">\(T\)</span> est uniforme sur <span class="math inline">\(]0,1[\)</span>, <span class="math inline">\(U\)</span> suit une loi Gamma, et les deux variables sont indépendantes.</p>
 </section>
@@ -429,26 +431,30 @@ f_{T,U}(t,u)=e^{-(tu+(1-t)u)}|J(t,u)|=u e^{-u}.
 <h4 class="anchored" data-anchor-id="densité-jointe-de-x-et-y">1. Densité jointe de <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span></h4>
 <p>Soient <span class="math inline">\(x,y&gt;0\)</span>. Par indépendance, la densité jointe est le produit des densités exponentielles.</p>
 <p><span class="math display">\[
-f_{X,Y}(x,y)=\lambda e^{-\lambda x}\lambda e^{-\lambda y}
-=\lambda^2e^{-\lambda(x+y)}.
+\begin{aligned}
+f_{X,Y}(x,y)&amp;=\lambda e^{-\lambda x}\lambda e^{-\lambda y}\\
+&amp;=\lambda^2e^{-\lambda(x+y)}.
+\end{aligned}
 \]</span></p>
 <p>Elle vaut zéro si <span class="math inline">\(x\le0\)</span> ou <span class="math inline">\(y\le0\)</span>.</p>
 </section>
 <section id="changement-de-coordonnées-et-jacobien" class="level4">
 <h4 class="anchored" data-anchor-id="changement-de-coordonnées-et-jacobien">2. Changement de coordonnées et jacobien</h4>
-<p>Soient <span class="math inline">\(x,y&gt;0\)</span>. Posons <span class="math inline">\(u=x+y\)</span> et <span class="math inline">\(v=x/y\)</span>. On a <span class="math inline">\(u&gt;0\)</span> et <span class="math inline">\(v&gt;0\)</span>. Réciproquement, soient <span class="math inline">\(u,v&gt;0\)</span>. De <span class="math inline">\(x=vy\)</span> et <span class="math inline">\(x+y=u\)</span>, on déduit l’unique solution</p>
+<p>Soient <span class="math inline">\(x,y&gt;0\)</span>. Posons <span class="math inline">\(u=x+y\)</span> et <span class="math inline">\(v=x/y\)</span>. On a <span class="math inline">\(u&gt;0\)</span> et <span class="math inline">\(v&gt;0\)</span>. Réciproquement, soient <span class="math inline">\(u,v&gt;0\)</span>. De <span class="math inline">\(x=vy\)</span> et <span class="math inline">\(x+y=u\)</span>, on déduit les coordonnées de l’unique solution <span class="math inline">\((x,y)=h^{-1}(u,v)\)</span>.</p>
 <p><span class="math display">\[
-(x,y)=h^{-1}(u,v)
-=\left(\frac{uv}{1+v},\frac{u}{1+v}\right).
+x=\frac{uv}{1+v},\qquad y=\frac{u}{1+v}.
 \]</span></p>
 <p>Les deux coordonnées sont strictement positives, donc <span class="math inline">\(I_1=I_2=]0,+\infty[\)</span>. L’application <span class="math inline">\(h\)</span> et son inverse sont de classe <span class="math inline">\(\mathcal C^1\)</span> sur leurs domaines. Notons <span class="math inline">\(J(u,v)\)</span> le déterminant jacobien de l’inverse.</p>
 <p><span class="math display">\[
-J(u,v)=
+\begin{aligned}
+&amp;J(u,v)\\
+&amp;=
 \begin{vmatrix}
 \dfrac{v}{1+v} &amp; \dfrac{u}{(1+v)^2}\\[6pt]
 \dfrac{1}{1+v} &amp; -\dfrac{u}{(1+v)^2}
-\end{vmatrix}
-=-\frac{u}{(1+v)^2}.
+\end{vmatrix}\\
+&amp;=-\frac{u}{(1+v)^2}.
+\end{aligned}
 \]</span></p>
 </section>
 <section id="densité-et-indépendance-de-u-et-v" class="level4">
@@ -459,8 +465,11 @@ f_{U,V}(u,v)=\lambda^2 u e^{-\lambda u}\,\frac{1}{(1+v)^2}.
 \]</span></p>
 <p>La densité jointe est nulle si <span class="math inline">\(u\le0\)</span> ou <span class="math inline">\(v\le0\)</span>. Le premier facteur, prolongé par zéro pour <span class="math inline">\(u\le0\)</span>, est la densité Gamma de forme <span class="math inline">\(2\)</span> et de taux <span class="math inline">\(\lambda\)</span>. Le second facteur est positif et intégrable sur <span class="math inline">\(]0,+\infty[\)</span>. Il est borné par <span class="math inline">\(1\)</span> près de zéro et par <span class="math inline">\(v^{-2}\)</span> pour <span class="math inline">\(v\ge1\)</span>. Sa masse vaut</p>
 <p><span class="math display">\[
+\begin{aligned}
 \int_0^{+\infty}\frac{dv}{(1+v)^2}
-=\left[-\frac1{1+v}\right]_0^{+\infty}=1.
+&amp;=\left[-\frac1{1+v}\right]_0^{+\infty}\\
+&amp;=1.
+\end{aligned}
 \]</span></p>
 <p>Après prolongement par zéro pour <span class="math inline">\(v\le0\)</span>, c’est une densité. La densité jointe se factorise donc en deux densités sur tout le plan. Cela établit l’indépendance et donne les marginales. La variable <span class="math inline">\(U\)</span> suit la loi Gamma indiquée, et <span class="math inline">\(V\)</span> a pour densité <span class="math inline">\((1+v)^{-2}\)</span> sur <span class="math inline">\(]0,+\infty[\)</span>, la loi de Pareto de type II de forme et d’échelle égales à <span class="math inline">\(1\)</span>.</p>
 </section>
@@ -470,33 +479,9 @@ f_{U,V}(u,v)=\lambda^2 u e^{-\lambda u}\,\frac{1}{(1+v)^2}.
 <h2 class="anchored" data-anchor-id="exercice-9">Exercice 9</h2>
 <p>Soient <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span> deux variables aléatoires indépendantes de loi uniforme sur <span class="math inline">\(]0,1[\)</span>. Posons <span class="math inline">\(S=X+Y\)</span>, <span class="math inline">\(D=X-Y\)</span> et <span class="math inline">\(R=X/Y\)</span>. Soit <span class="math inline">\(t\in\mathbb R\)</span>.</p>
 <ol type="1">
-<li><p>Montrer que <span class="math inline">\(S\)</span> a pour densité</p>
-<p><span class="math display">\[
-f_S(t)=
-\begin{cases}
-t, &amp; 0&lt;t\le1,\\
-2-t, &amp; 1&lt;t&lt;2,\\
-0, &amp; \text{ailleurs}.
-\end{cases}
-\]</span></p></li>
-<li><p>Montrer que <span class="math inline">\(D\)</span> a pour densité</p>
-<p><span class="math display">\[
-f_D(t)=
-\begin{cases}
-1+t, &amp; -1&lt;t\le0,\\
-1-t, &amp; 0&lt;t&lt;1,\\
-0, &amp; \text{ailleurs}.
-\end{cases}
-\]</span></p></li>
-<li><p>Montrer que <span class="math inline">\(R\)</span> a pour densité</p>
-<p><span class="math display">\[
-f_R(t)=
-\begin{cases}
-1/2, &amp; 0&lt;t\le1,\\
-1/(2t^2), &amp; t&gt;1,\\
-0, &amp; \text{ailleurs}.
-\end{cases}
-\]</span></p></li>
+<li>Montrer que la densité <span class="math inline">\(f_S(t)\)</span> vaut <span class="math inline">\(t\)</span> pour <span class="math inline">\(0&lt;t\le1\)</span>, <span class="math inline">\(2-t\)</span> pour <span class="math inline">\(1&lt;t&lt;2\)</span> et zéro ailleurs.</li>
+<li>Montrer que la densité <span class="math inline">\(f_D(t)\)</span> vaut <span class="math inline">\(1+t\)</span> pour <span class="math inline">\(-1&lt;t\le0\)</span>, <span class="math inline">\(1-t\)</span> pour <span class="math inline">\(0&lt;t&lt;1\)</span> et zéro ailleurs.</li>
+<li>Montrer que la densité <span class="math inline">\(f_R(t)\)</span> vaut <span class="math inline">\(1/2\)</span> pour <span class="math inline">\(0&lt;t\le1\)</span>, <span class="math inline">\(1/(2t^2)\)</span> pour <span class="math inline">\(t&gt;1\)</span> et zéro ailleurs.</li>
 </ol>
 <section id="correction-exercice-9" class="level3">
 <h3 class="anchored" data-anchor-id="correction-exercice-9">Correction Exercice 9</h3>
@@ -514,8 +499,10 @@ f_R(t)=
 \]</span></p>
 <p>Pour <span class="math inline">\(0&lt;t\le1\)</span>, cet intervalle a pour longueur <span class="math inline">\(t\)</span>. Pour <span class="math inline">\(1&lt;t&lt;2\)</span>, sa longueur vaut <span class="math inline">\(2-t\)</span>. En dehors de <span class="math inline">\(]0,2[\)</span>, l’intervalle est vide. En partant de <span class="math inline">\(\mathbb E[\varphi(S)]=\int_0^1\int_0^1\varphi(x+y)\,dy\,dx\)</span>, on obtient</p>
 <p><span class="math display">\[
-\mathbb E[\varphi(S)]
-=\int_0^1\varphi(t)t\,dt+\int_1^2\varphi(t)(2-t)\,dt.
+\begin{aligned}
+\mathbb E[\varphi(S)]&amp;=\int_0^1\varphi(t)t\,dt\\
+&amp;\quad+\int_1^2\varphi(t)(2-t)\,dt.
+\end{aligned}
 \]</span></p>
 <p>On retrouve la densité de la somme annoncée dans l’énoncé.</p>
 </section>
@@ -527,21 +514,29 @@ f_R(t)=
 \]</span></p>
 <p>Cet intervalle a pour longueur <span class="math inline">\(1+t\)</span> si <span class="math inline">\(-1&lt;t\le0\)</span>, et <span class="math inline">\(1-t\)</span> si <span class="math inline">\(0&lt;t&lt;1\)</span>. Il est vide en dehors de <span class="math inline">\(]-1,1[\)</span>. En partant de <span class="math inline">\(\mathbb E[\varphi(D)]=\int_0^1\int_0^1\varphi(x-y)\,dy\,dx\)</span>, on obtient</p>
 <p><span class="math display">\[
-\mathbb E[\varphi(D)]
-=\int_{-1}^{0}\varphi(t)(1+t)\,dt+\int_0^1\varphi(t)(1-t)\,dt.
+\begin{aligned}
+&amp;\mathbb E[\varphi(D)]\\
+&amp;=\int_{-1}^{0}\varphi(t)(1+t)\,dt\\
+&amp;\quad+\int_0^1\varphi(t)(1-t)\,dt.
+\end{aligned}
 \]</span></p>
 <p>On retrouve la densité de la différence annoncée dans l’énoncé.</p>
 </section>
 <section id="densité-du-rapport" class="level4">
 <h4 class="anchored" data-anchor-id="densité-du-rapport">3. Densité du rapport</h4>
 <p>Fixons <span class="math inline">\(x\in]0,1[\)</span>. Pour <span class="math inline">\(y\in]0,1[\)</span>, posons <span class="math inline">\(t=x/y\)</span>. Alors <span class="math inline">\(t&gt;x\)</span> et <span class="math inline">\(y=x/t\)</span>. La valeur absolue de la dérivée de <span class="math inline">\(y\)</span> par rapport à <span class="math inline">\(t\)</span> est <span class="math inline">\(x/t^2\)</span>. Pour <span class="math inline">\(t&gt;0\)</span> fixé, les valeurs possibles de <span class="math inline">\(x\)</span> vérifient <span class="math inline">\(0&lt;x&lt;\min(1,t)\)</span>.</p>
+<p>Pour chaque <span class="math inline">\(t&gt;0\)</span>, l’intégrande <span class="math inline">\(x/t^2\)</span> est borné sur l’intervalle <span class="math inline">\(]0,\min(1,t)[\)</span>, de longueur finie. Notons <span class="math inline">\(g(t)\)</span> son intégrale sur cet intervalle.</p>
+<p><span class="math display">\[
+\begin{aligned}
+g(t)&amp;=\int_0^{\min(1,t)}\frac{x}{t^2}\,dx\\
+&amp;=\frac{\min(1,t)^2}{2t^2}.
+\end{aligned}
+\]</span></p>
 <p>En partant de <span class="math inline">\(\mathbb E[\varphi(R)]=\int_0^1\int_0^1\varphi(x/y)\,dy\,dx\)</span>, on obtient</p>
 <p><span class="math display">\[
-\mathbb E[\varphi(R)]
-=\int_0^{+\infty}\varphi(t)
-\left(\int_0^{\min(1,t)}\frac{x}{t^2}\,dx\right)dt.
+\mathbb E[\varphi(R)]=\int_0^{+\infty}\varphi(t)g(t)\,dt.
 \]</span></p>
-<p>Pour chaque <span class="math inline">\(t&gt;0\)</span>, l’intégrande en <span class="math inline">\(x\)</span> est borné sur un intervalle de longueur finie. Son intégrale vaut <span class="math inline">\(\min(1,t)^2/(2t^2)\)</span>. Cela donne <span class="math inline">\(1/2\)</span> pour <span class="math inline">\(0&lt;t\le1\)</span> et <span class="math inline">\(1/(2t^2)\)</span> pour <span class="math inline">\(t&gt;1\)</span>. Pour <span class="math inline">\(t\le0\)</span>, la densité est nulle. On retrouve ainsi la densité du rapport annoncée dans l’énoncé.</p>
+<p>On prolonge <span class="math inline">\(g\)</span> par zéro pour <span class="math inline">\(t\le0\)</span>. Pour <span class="math inline">\(0&lt;t\le1\)</span>, on a <span class="math inline">\(g(t)=1/2\)</span>. Pour <span class="math inline">\(t&gt;1\)</span>, on a <span class="math inline">\(g(t)=1/(2t^2)\)</span>. On retrouve ainsi la densité du rapport annoncée dans l’énoncé.</p>
 
 
 </section>

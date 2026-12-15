@@ -10,15 +10,7 @@ pagetitle: "Vecteurs aléatoires discrets et continus — Exercices 5 à 9"
 
 ## Exercice 5
 
-Soit $c\in\mathbb R$. Pour tout couple $(x,y)\in\mathbb R^2$, on définit
-
-$$
-f(x,y)=
-\begin{cases}
-c+2xy, & (x,y)\in[0,1]^2,\\
-0, & \text{ailleurs}.
-\end{cases}
-$$
+Soit $c\in\mathbb R$. Pour $(x,y)\in[0,1]^2$, on pose $f(x,y)=c+2xy$. La fonction $f$ vaut zéro ailleurs.
 
 1. Déterminer $c$ pour que $f$ soit une densité de probabilité.
 2. Soit $(X,Y)$ un vecteur aléatoire de densité $f$ pour cette valeur de $c$. Les variables $X$ et $Y$ sont-elles indépendantes ? Expliquer pourquoi elles ont la même loi marginale et déterminer cette loi.
@@ -37,9 +29,10 @@ $$
 Soient $x$ et $y$ les coordonnées d’un point de $[0,1]^2$. Comme $0\le 2xy\le 2$, on a $|f(x,y)|\le |c|+2$. La fonction $f$ est bornée et nulle hors d’un carré de surface finie. Elle est donc intégrable. On calcule sa masse totale.
 
 $$
-\int_0^1\int_0^1 (c+2xy)\,dy\,dx
-=\int_0^1(c+x)\,dx
-=c+\frac12.
+\begin{aligned}
+&\int_0^1\int_0^1 (c+2xy)\,dy\,dx\\
+&=\int_0^1(c+x)\,dx=c+\frac12.
+\end{aligned}
 $$
 
 Pour que cette masse vaille $1$, il faut $c=1/2$. Avec cette valeur, $f$ est positive ou nulle partout. C’est donc bien une densité.
@@ -51,7 +44,10 @@ Pour tout $(x,y)\in\mathbb R^2$, on a $f(x,y)=f(y,x)$. Échanger les coordonnée
 Soit $x\in[0,1]$. On fixe cette valeur et on intègre sur les valeurs $y\in[0,1]$. L’intégrande est borné par $5/2$ sur cet intervalle de longueur finie.
 
 $$
-f_X(x)=\int_0^1\left(\frac12+2xy\right)dy=\frac12+x.
+\begin{aligned}
+f_X(x)&=\int_0^1\left(\frac12+2xy\right)dy\\
+&=\frac12+x.
+\end{aligned}
 $$
 
 Pour $y\in[0,1]$, on a de même $f_Y(y)=1/2+y$. Chaque densité marginale est nulle en dehors de $[0,1]$.
@@ -59,7 +55,10 @@ Pour $y\in[0,1]$, on a de même $f_Y(y)=1/2+y$. Chaque densité marginale est nu
 Soient maintenant $x,y\in[0,1]$. Pour tester l’indépendance, on compare la densité jointe au produit des densités marginales.
 
 $$
-f(x,y)-f_X(x)f_Y(y)=\left(x-\frac12\right)\left(y-\frac12\right).
+\begin{aligned}
+&f(x,y)-f_X(x)f_Y(y)\\
+&=\left(x-\frac12\right)\left(y-\frac12\right).
+\end{aligned}
 $$
 
 Cette différence est strictement positive sur le carré $]1/2,1[^2$, qui est de surface positive. L’égalité nécessaire à l’indépendance échoue donc sur ce carré. Les variables $X$ et $Y$ sont dépendantes.
@@ -69,17 +68,20 @@ Cette différence est strictement positive sur le carré $]1/2,1[^2$, qui est de
 Soient $s,t\in\mathbb R$ deux seuils. On cherche $F_{X,Y}(s,t)=\mathbb P(X\le s,\ Y\le t)$. Posons
 
 $$
-a=\min(1,\max(0,s)),\qquad b=\min(1,\max(0,t)).
+\begin{aligned}
+a&=\min(1,\max(0,s)),\\
+b&=\min(1,\max(0,t)).
+\end{aligned}
 $$
 
 Les bornes $a$ et $b$ ramènent les seuils dans $[0,1]$. Si $s\le0$ ou $t\le0$, la probabilité est nulle. Dans les autres cas, on intègre sur $[0,a]\times[0,b]$. Dans les deux cas, on peut écrire la même formule. La densité est intégrable sur ce rectangle puisqu’elle est bornée.
 
 $$
 \begin{aligned}
-F_{X,Y}(s,t)
+&F_{X,Y}(s,t)\\
 &=\int_0^a\int_0^b\left(\frac12+2xy\right)dy\,dx\\
-&=\int_0^a\left(\frac b2+xb^2\right)dx
-=\frac{ab}{2}+\frac{a^2b^2}{2}.
+&=\int_0^a\left(\frac b2+xb^2\right)dx\\
+&=\frac{ab}{2}+\frac{a^2b^2}{2}.
 \end{aligned}
 $$
 
@@ -87,15 +89,7 @@ Par exemple, si $s,t\ge1$, alors $a=b=1$ et la formule donne $1$.
 
 ## Exercice 6
 
-Soient $a,b>0$ et $c\in\mathbb R$. Pour tout $(x,y)\in\mathbb R^2$, on définit
-
-$$
-f(x,y)=
-\begin{cases}
-c(x+y), & (x,y)\in[0,a]\times[0,b],\\
-0, & \text{ailleurs}.
-\end{cases}
-$$
+Soient $a,b>0$ et $c\in\mathbb R$. Pour $x\in[0,a]$ et $y\in[0,b]$, on pose $f(x,y)=c(x+y)$. La fonction $f$ vaut zéro ailleurs.
 
 1. Déterminer $c$ pour que $f$ soit une densité de probabilité.
 2. Soit $(X,Y)$ un vecteur aléatoire de densité $f$ pour cette valeur de $c$. Soient $p,q\in\mathbb N$, avec $\mathbb N=\{0,1,2,\ldots\}$. Justifier que $X^pY^q$ est intégrable et calculer son espérance.
@@ -115,7 +109,7 @@ Soient $x\in[0,a]$ et $y\in[0,b]$. On a $|c(x+y)|\le |c|(a+b)$. La fonction $f$ 
 
 $$
 \begin{aligned}
-\int_0^a\int_0^b c(x+y)\,dy\,dx
+&\int_0^a\int_0^b c(x+y)\,dy\,dx\\
 &=c\int_0^a\left(bx+\frac{b^2}{2}\right)dx\\
 &=c\,\frac{ab(a+b)}2.
 \end{aligned}
@@ -129,13 +123,19 @@ Soient $p,q\in\mathbb N$. On a $0\le X^pY^q\le a^p b^q$ presque sûrement. La va
 
 $$
 \begin{aligned}
-\mathbb E[X^pY^q]
-&=c\int_0^a\int_0^b x^py^q(x+y)\,dy\,dx\\
-&=c\left(\frac{a^{p+2}b^{q+1}}{(p+2)(q+1)}
-+\frac{a^{p+1}b^{q+2}}{(p+1)(q+2)}\right)\\
-&=\frac{2a^p b^q}{a+b}\left(
-\frac{a}{(p+2)(q+1)}+\frac{b}{(p+1)(q+2)}
-\right).
+&\mathbb E[X^pY^q]\\
+&=\frac{ca^{p+2}b^{q+1}}{(p+2)(q+1)}\\
+&\quad+\frac{ca^{p+1}b^{q+2}}{(p+1)(q+2)}.
+\end{aligned}
+$$
+
+En remplaçant $c$ par $2/[ab(a+b)]$, on obtient
+
+$$
+\begin{aligned}
+&\mathbb E[X^pY^q]\\
+&=\frac{2a^{p+1}b^q}{(a+b)(p+2)(q+1)}\\
+&\quad+\frac{2a^pb^{q+1}}{(a+b)(p+1)(q+2)}.
 \end{aligned}
 $$
 
@@ -155,12 +155,18 @@ On calcule les deux variances, puis la covariance.
 
 $$
 \begin{aligned}
-\operatorname{Var}(X)
-&=\mathbb E[X^2]-(\mathbb E[X])^2=\frac{13}{162},\\
-\operatorname{Var}(Y)
-&=\mathbb E[Y^2]-(\mathbb E[Y])^2=\frac{23}{81},\\
-\operatorname{Cov}(X,Y)
-&=\mathbb E[XY]-\mathbb E[X]\mathbb E[Y]=-\frac1{81}.
+\operatorname{Var}(X)&=\mathbb E[X^2]-(\mathbb E[X])^2\\
+&=\frac{13}{162},\\[3pt]
+\operatorname{Var}(Y)&=\mathbb E[Y^2]-(\mathbb E[Y])^2\\
+&=\frac{23}{81}.
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+&\operatorname{Cov}(X,Y)\\
+&=\mathbb E[XY]-\mathbb E[X]\mathbb E[Y]\\
+&=-\frac1{81}.
 \end{aligned}
 $$
 
@@ -175,15 +181,7 @@ $$
 
 ## Exercice 7
 
-Soit $c\in\mathbb R$. Pour tout triplet $(x,y,z)\in\mathbb R^3$, on définit
-
-$$
-f(x,y,z)=
-\begin{cases}
-c\,e^{-x-y-3z}, & x,y,z>0,\\
-0, & \text{ailleurs}.
-\end{cases}
-$$
+Soit $c\in\mathbb R$. Pour $x,y,z>0$, on pose $f(x,y,z)=c\,e^{-x-y-3z}$. La fonction $f$ vaut zéro ailleurs.
 
 1. Déterminer $c$ pour que $f$ soit une densité de probabilité.
 2. Soit $(X,Y,Z)$ un vecteur aléatoire de densité $f$ pour cette valeur de $c$. Les trois variables sont-elles indépendantes ? Reconnaître leurs lois à partir de la densité jointe.
@@ -233,7 +231,11 @@ $$
 La densité de $(X,Y)$ vaut $e^{-x-y}$ sur le quadrant positif, par indépendance. Pour $0<t<1$ et $u>0$, la formule de changement de variables donne
 
 $$
-f_{T,U}(t,u)=e^{-(tu+(1-t)u)}|J(t,u)|=u e^{-u}.
+\begin{aligned}
+&f_{T,U}(t,u)\\
+&=e^{-(tu+(1-t)u)}|J(t,u)|\\
+&=u e^{-u}.
+\end{aligned}
 $$
 
 La densité est nulle en dehors de ce domaine. Sur leurs domaines respectifs, le facteur constant $1$ est la densité uniforme sur $]0,1[$ et le facteur $u e^{-u}$ est la densité Gamma de forme $2$ et de taux $1$. Chaque facteur vaut zéro hors de son domaine. Leur produit est la densité jointe sur tout le plan. Ainsi, $T$ est uniforme sur $]0,1[$, $U$ suit une loi Gamma, et les deux variables sont indépendantes.
@@ -259,30 +261,34 @@ Soient $X$ et $Y$ deux variables aléatoires indépendantes suivant chacune une 
 Soient $x,y>0$. Par indépendance, la densité jointe est le produit des densités exponentielles.
 
 $$
-f_{X,Y}(x,y)=\lambda e^{-\lambda x}\lambda e^{-\lambda y}
-=\lambda^2e^{-\lambda(x+y)}.
+\begin{aligned}
+f_{X,Y}(x,y)&=\lambda e^{-\lambda x}\lambda e^{-\lambda y}\\
+&=\lambda^2e^{-\lambda(x+y)}.
+\end{aligned}
 $$
 
 Elle vaut zéro si $x\le0$ ou $y\le0$.
 
 #### 2. Changement de coordonnées et jacobien
 
-Soient $x,y>0$. Posons $u=x+y$ et $v=x/y$. On a $u>0$ et $v>0$. Réciproquement, soient $u,v>0$. De $x=vy$ et $x+y=u$, on déduit l’unique solution
+Soient $x,y>0$. Posons $u=x+y$ et $v=x/y$. On a $u>0$ et $v>0$. Réciproquement, soient $u,v>0$. De $x=vy$ et $x+y=u$, on déduit les coordonnées de l’unique solution $(x,y)=h^{-1}(u,v)$.
 
 $$
-(x,y)=h^{-1}(u,v)
-=\left(\frac{uv}{1+v},\frac{u}{1+v}\right).
+x=\frac{uv}{1+v},\qquad y=\frac{u}{1+v}.
 $$
 
 Les deux coordonnées sont strictement positives, donc $I_1=I_2=]0,+\infty[$. L’application $h$ et son inverse sont de classe $\mathcal C^1$ sur leurs domaines. Notons $J(u,v)$ le déterminant jacobien de l’inverse.
 
 $$
-J(u,v)=
+\begin{aligned}
+&J(u,v)\\
+&=
 \begin{vmatrix}
 \dfrac{v}{1+v} & \dfrac{u}{(1+v)^2}\\[6pt]
 \dfrac{1}{1+v} & -\dfrac{u}{(1+v)^2}
-\end{vmatrix}
-=-\frac{u}{(1+v)^2}.
+\end{vmatrix}\\
+&=-\frac{u}{(1+v)^2}.
+\end{aligned}
 $$
 
 #### 3. Densité et indépendance de $U$ et $V$
@@ -296,8 +302,11 @@ $$
 La densité jointe est nulle si $u\le0$ ou $v\le0$. Le premier facteur, prolongé par zéro pour $u\le0$, est la densité Gamma de forme $2$ et de taux $\lambda$. Le second facteur est positif et intégrable sur $]0,+\infty[$. Il est borné par $1$ près de zéro et par $v^{-2}$ pour $v\ge1$. Sa masse vaut
 
 $$
+\begin{aligned}
 \int_0^{+\infty}\frac{dv}{(1+v)^2}
-=\left[-\frac1{1+v}\right]_0^{+\infty}=1.
+&=\left[-\frac1{1+v}\right]_0^{+\infty}\\
+&=1.
+\end{aligned}
 $$
 
 Après prolongement par zéro pour $v\le0$, c’est une densité. La densité jointe se factorise donc en deux densités sur tout le plan. Cela établit l’indépendance et donne les marginales. La variable $U$ suit la loi Gamma indiquée, et $V$ a pour densité $(1+v)^{-2}$ sur $]0,+\infty[$, la loi de Pareto de type II de forme et d’échelle égales à $1$.
@@ -306,38 +315,9 @@ Après prolongement par zéro pour $v\le0$, c’est une densité. La densité jo
 
 Soient $X$ et $Y$ deux variables aléatoires indépendantes de loi uniforme sur $]0,1[$. Posons $S=X+Y$, $D=X-Y$ et $R=X/Y$. Soit $t\in\mathbb R$.
 
-1. Montrer que $S$ a pour densité
-
-   $$
-   f_S(t)=
-   \begin{cases}
-   t, & 0<t\le1,\\
-   2-t, & 1<t<2,\\
-   0, & \text{ailleurs}.
-   \end{cases}
-   $$
-
-2. Montrer que $D$ a pour densité
-
-   $$
-   f_D(t)=
-   \begin{cases}
-   1+t, & -1<t\le0,\\
-   1-t, & 0<t<1,\\
-   0, & \text{ailleurs}.
-   \end{cases}
-   $$
-
-3. Montrer que $R$ a pour densité
-
-   $$
-   f_R(t)=
-   \begin{cases}
-   1/2, & 0<t\le1,\\
-   1/(2t^2), & t>1,\\
-   0, & \text{ailleurs}.
-   \end{cases}
-   $$
+1. Montrer que la densité $f_S(t)$ vaut $t$ pour $0<t\le1$, $2-t$ pour $1<t<2$ et zéro ailleurs.
+2. Montrer que la densité $f_D(t)$ vaut $1+t$ pour $-1<t\le0$, $1-t$ pour $0<t<1$ et zéro ailleurs.
+3. Montrer que la densité $f_R(t)$ vaut $1/2$ pour $0<t\le1$, $1/(2t^2)$ pour $t>1$ et zéro ailleurs.
 
 ### Correction Exercice 9
 
@@ -362,8 +342,10 @@ $$
 Pour $0<t\le1$, cet intervalle a pour longueur $t$. Pour $1<t<2$, sa longueur vaut $2-t$. En dehors de $]0,2[$, l’intervalle est vide. En partant de $\mathbb E[\varphi(S)]=\int_0^1\int_0^1\varphi(x+y)\,dy\,dx$, on obtient
 
 $$
-\mathbb E[\varphi(S)]
-=\int_0^1\varphi(t)t\,dt+\int_1^2\varphi(t)(2-t)\,dt.
+\begin{aligned}
+\mathbb E[\varphi(S)]&=\int_0^1\varphi(t)t\,dt\\
+&\quad+\int_1^2\varphi(t)(2-t)\,dt.
+\end{aligned}
 $$
 
 On retrouve la densité de la somme annoncée dans l’énoncé.
@@ -379,8 +361,11 @@ $$
 Cet intervalle a pour longueur $1+t$ si $-1<t\le0$, et $1-t$ si $0<t<1$. Il est vide en dehors de $]-1,1[$. En partant de $\mathbb E[\varphi(D)]=\int_0^1\int_0^1\varphi(x-y)\,dy\,dx$, on obtient
 
 $$
-\mathbb E[\varphi(D)]
-=\int_{-1}^{0}\varphi(t)(1+t)\,dt+\int_0^1\varphi(t)(1-t)\,dt.
+\begin{aligned}
+&\mathbb E[\varphi(D)]\\
+&=\int_{-1}^{0}\varphi(t)(1+t)\,dt\\
+&\quad+\int_0^1\varphi(t)(1-t)\,dt.
+\end{aligned}
 $$
 
 On retrouve la densité de la différence annoncée dans l’énoncé.
@@ -389,12 +374,19 @@ On retrouve la densité de la différence annoncée dans l’énoncé.
 
 Fixons $x\in]0,1[$. Pour $y\in]0,1[$, posons $t=x/y$. Alors $t>x$ et $y=x/t$. La valeur absolue de la dérivée de $y$ par rapport à $t$ est $x/t^2$. Pour $t>0$ fixé, les valeurs possibles de $x$ vérifient $0<x<\min(1,t)$.
 
+Pour chaque $t>0$, l’intégrande $x/t^2$ est borné sur l’intervalle $]0,\min(1,t)[$, de longueur finie. Notons $g(t)$ son intégrale sur cet intervalle.
+
+$$
+\begin{aligned}
+g(t)&=\int_0^{\min(1,t)}\frac{x}{t^2}\,dx\\
+&=\frac{\min(1,t)^2}{2t^2}.
+\end{aligned}
+$$
+
 En partant de $\mathbb E[\varphi(R)]=\int_0^1\int_0^1\varphi(x/y)\,dy\,dx$, on obtient
 
 $$
-\mathbb E[\varphi(R)]
-=\int_0^{+\infty}\varphi(t)
-\left(\int_0^{\min(1,t)}\frac{x}{t^2}\,dx\right)dt.
+\mathbb E[\varphi(R)]=\int_0^{+\infty}\varphi(t)g(t)\,dt.
 $$
 
-Pour chaque $t>0$, l’intégrande en $x$ est borné sur un intervalle de longueur finie. Son intégrale vaut $\min(1,t)^2/(2t^2)$. Cela donne $1/2$ pour $0<t\le1$ et $1/(2t^2)$ pour $t>1$. Pour $t\le0$, la densité est nulle. On retrouve ainsi la densité du rapport annoncée dans l’énoncé.
+On prolonge $g$ par zéro pour $t\le0$. Pour $0<t\le1$, on a $g(t)=1/2$. Pour $t>1$, on a $g(t)=1/(2t^2)$. On retrouve ainsi la densité du rapport annoncée dans l’énoncé.
