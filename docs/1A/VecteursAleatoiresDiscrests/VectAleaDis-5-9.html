@@ -332,14 +332,15 @@ F_{\mathbf X}(\mathbf t)=\frac{t_2(t_2+1)}2.
 <div class="td-method">
 <p><strong>Avant de résoudre l’exercice.</strong> Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.</p>
 </div>
-<p><strong>Valeurs possibles.</strong> Le couple <span class="math inline">\((X,Y)\)</span> prend ses valeurs dans <span class="math inline">\([0,a]\times[0,b]\)</span> presque sûrement. On a donc <span class="math inline">\(0\le X\le a\)</span> et <span class="math inline">\(0\le Y\le b\)</span> presque sûrement.</p>
+<p><strong>Valeurs possibles.</strong> Notons <span class="math inline">\(D=[0,a]\times[0,b]\)</span> le rectangle sur lequel la densité est donnée. Une fois la densité normalisée, <span class="math inline">\((X,Y)\)</span> appartient à <span class="math inline">\(D\)</span> presque sûrement. Ainsi, <span class="math inline">\(X\)</span> prend ses valeurs dans <span class="math inline">\([0,a]\)</span> et <span class="math inline">\(Y\)</span> dans <span class="math inline">\([0,b]\)</span>. Tout rectangle de côtés de longueur strictement positive inclus dans <span class="math inline">\(D\)</span> a une probabilité strictement positive.</p>
 <section id="normalisation-de-la-densité-1" class="level4">
 <h4 class="anchored" data-anchor-id="normalisation-de-la-densité-1">1. Normalisation de la densité</h4>
-<p>Soient <span class="math inline">\(x\in[0,a]\)</span> et <span class="math inline">\(y\in[0,b]\)</span>. On a <span class="math inline">\(|c(x+y)|\le |c|(a+b)\)</span>. La fonction <span class="math inline">\(f\)</span> est donc intégrable puisqu’elle est bornée et nulle hors d’un rectangle de surface finie.</p>
+<p>Pour que <span class="math inline">\(f\)</span> soit une densité, il faut qu’elle soit positive ou nulle et que son intégrale vaille <span class="math inline">\(1\)</span>. Soient <span class="math inline">\(x\in[0,a]\)</span> et <span class="math inline">\(y\in[0,b]\)</span>. On a <span class="math inline">\(|c(x+y)|\le |c|(a+b)\)</span>. La fonction <span class="math inline">\(f\)</span> est donc intégrable puisqu’elle est bornée et nulle hors d’un rectangle d’aire finie. Pour calculer sa masse, on intègre d’abord en <span class="math inline">\(y\)</span> à <span class="math inline">\(x\)</span> fixé, puis en <span class="math inline">\(x\)</span>.</p>
 <p><span class="math display">\[
 \begin{aligned}
 &amp;\int_0^a\int_0^b c(x+y)\,dy\,dx\\
 &amp;=c\int_0^a\left(bx+\frac{b^2}{2}\right)dx\\
+&amp;=c\left(\frac{ba^2}{2}+\frac{ab^2}{2}\right)\\
 &amp;=c\,\frac{ab(a+b)}2.
 \end{aligned}
 \]</span></p>
@@ -347,7 +348,17 @@ F_{\mathbf X}(\mathbf t)=\frac{t_2(t_2+1)}2.
 </section>
 <section id="moments-mixtes" class="level4">
 <h4 class="anchored" data-anchor-id="moments-mixtes">2. Moments mixtes</h4>
-<p>Soient <span class="math inline">\(p,q\in\mathbb N\)</span>. On a <span class="math inline">\(0\le X^pY^q\le a^p b^q\)</span> presque sûrement. La variable <span class="math inline">\(X^pY^q\)</span> est donc intégrable. Dans l’intégrale du théorème de transfert, <span class="math inline">\(x\)</span> parcourt <span class="math inline">\([0,a]\)</span> et <span class="math inline">\(y\)</span> parcourt <span class="math inline">\([0,b]\)</span>. On sépare les deux termes obtenus en développant <span class="math inline">\(x^py^q(x+y)\)</span>.</p>
+<p>Soient <span class="math inline">\(p,q\in\mathbb N\)</span>. On a <span class="math inline">\(0\le X^pY^q\le a^p b^q\)</span> presque sûrement. Cette borne assure que <span class="math inline">\(\mathbb E[|X^pY^q|]\)</span> est finie. On peut donc appliquer le théorème de transfert. Dans l’intégrale sur <span class="math inline">\(D\)</span>, la variable <span class="math inline">\(x\)</span> parcourt <span class="math inline">\([0,a]\)</span> et la variable <span class="math inline">\(y\)</span> parcourt <span class="math inline">\([0,b]\)</span>.</p>
+<p>On utilise <span class="math inline">\(f(x,y)=c(x+y)\)</span> sur le rectangle. Le terme en <span class="math inline">\(x\)</span> donne <span class="math inline">\(cx^{p+1}y^q\)</span> et le terme en <span class="math inline">\(y\)</span> donne <span class="math inline">\(cx^py^{q+1}\)</span>. On sépare les intégrales en <span class="math inline">\(x\)</span> et en <span class="math inline">\(y\)</span> dans chaque terme.</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;\mathbb E[X^pY^q]\\
+&amp;=\iint_D x^py^q f(x,y)\,dx\,dy\\
+&amp;=c\int_0^a x^{p+1}\,dx\int_0^b y^q\,dy\\
+&amp;\quad+c\int_0^a x^p\,dx\int_0^b y^{q+1}\,dy.
+\end{aligned}
+\]</span></p>
+<p>Par exemple, une primitive de <span class="math inline">\(x^{p+1}\)</span> est <span class="math inline">\(x^{p+2}/(p+2)\)</span>. En évaluant de la même façon les quatre intégrales, on obtient</p>
 <p><span class="math display">\[
 \begin{aligned}
 &amp;\mathbb E[X^pY^q]\\
@@ -366,40 +377,48 @@ F_{\mathbf X}(\mathbf t)=\frac{t_2(t_2+1)}2.
 </section>
 <section id="matrice-de-variance-covariance" class="level4">
 <h4 class="anchored" data-anchor-id="matrice-de-variance-covariance">3. Matrice de variance-covariance</h4>
-<p>On fixe maintenant <span class="math inline">\(a=1\)</span> et <span class="math inline">\(b=2\)</span>. La formule précédente donne les moments utilisés dans la matrice.</p>
+<p>On fixe maintenant <span class="math inline">\(a=1\)</span> et <span class="math inline">\(b=2\)</span>. Pour obtenir <span class="math inline">\(\mathbb E[X]\)</span>, on prend <span class="math inline">\(p=1\)</span> et <span class="math inline">\(q=0\)</span>. Pour obtenir <span class="math inline">\(\mathbb E[Y^2]\)</span>, on prend <span class="math inline">\(p=0\)</span> et <span class="math inline">\(q=2\)</span>. Plus généralement, pour les entiers <span class="math inline">\(p,q\)</span> définis à la question précédente, la formule devient</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;\mathbb E[X^pY^q]\\
+&amp;=\frac{2^{q+1}}{3(p+2)(q+1)}\\
+&amp;\quad+\frac{2^{q+2}}{3(p+1)(q+2)}.
+\end{aligned}
+\]</span></p>
+<p>On peut maintenant calculer les cinq moments dont on a besoin.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
 <th style="text-align: center;"><span class="math inline">\((p,q)\)</span></th>
 <th style="text-align: center;">Moment</th>
-<th style="text-align: center;">Valeur</th>
+<th style="text-align: center;">Calcul</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: center;"><span class="math inline">\((1,0)\)</span></td>
 <td style="text-align: center;"><span class="math inline">\(\mathbb E[X]\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(5/9\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\frac29+\frac13\)</span> <span class="math inline">\(=\frac59\)</span></td>
 </tr>
 <tr class="even">
 <td style="text-align: center;"><span class="math inline">\((0,1)\)</span></td>
 <td style="text-align: center;"><span class="math inline">\(\mathbb E[Y]\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(11/9\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\frac13+\frac89\)</span> <span class="math inline">\(=\frac{11}9\)</span></td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;"><span class="math inline">\((2,0)\)</span></td>
 <td style="text-align: center;"><span class="math inline">\(\mathbb E[X^2]\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(7/18\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\frac16+\frac29\)</span> <span class="math inline">\(=\frac7{18}\)</span></td>
 </tr>
 <tr class="even">
 <td style="text-align: center;"><span class="math inline">\((0,2)\)</span></td>
 <td style="text-align: center;"><span class="math inline">\(\mathbb E[Y^2]\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(16/9\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\frac49+\frac43\)</span> <span class="math inline">\(=\frac{16}9\)</span></td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;"><span class="math inline">\((1,1)\)</span></td>
 <td style="text-align: center;"><span class="math inline">\(\mathbb E[XY]\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(2/3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\frac29+\frac49\)</span> <span class="math inline">\(=\frac23\)</span></td>
 </tr>
 </tbody>
 </table>
@@ -407,8 +426,10 @@ F_{\mathbf X}(\mathbf t)=\frac{t_2(t_2+1)}2.
 <p><span class="math display">\[
 \begin{aligned}
 \operatorname{Var}(X)&amp;=\mathbb E[X^2]-(\mathbb E[X])^2\\
+&amp;=\frac7{18}-\left(\frac59\right)^2\\
 &amp;=\frac{13}{162},\\[3pt]
 \operatorname{Var}(Y)&amp;=\mathbb E[Y^2]-(\mathbb E[Y])^2\\
+&amp;=\frac{16}{9}-\left(\frac{11}{9}\right)^2\\
 &amp;=\frac{23}{81}.
 \end{aligned}
 \]</span></p>
@@ -416,10 +437,11 @@ F_{\mathbf X}(\mathbf t)=\frac{t_2(t_2+1)}2.
 \begin{aligned}
 &amp;\operatorname{Cov}(X,Y)\\
 &amp;=\mathbb E[XY]-\mathbb E[X]\mathbb E[Y]\\
-&amp;=-\frac1{81}.
+&amp;=\frac23-\frac59\cdot\frac{11}9
+=-\frac1{81}.
 \end{aligned}
 \]</span></p>
-<p>Dans l’ordre <span class="math inline">\(X,Y\)</span>, on obtient</p>
+<p>Dans l’ordre <span class="math inline">\(X,Y\)</span>, on place les variances sur la diagonale. Les deux autres cases contiennent la covariance. On obtient</p>
 <p><span class="math display">\[
 \begin{pmatrix}
 \dfrac{13}{162} &amp; -\dfrac1{81}\\[4pt]
@@ -442,43 +464,53 @@ F_{\mathbf X}(\mathbf t)=\frac{t_2(t_2+1)}2.
 <div class="td-method">
 <p><strong>Avant de résoudre l’exercice.</strong> Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.</p>
 </div>
-<p><strong>Valeurs possibles.</strong> Chacune des variables <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span> et <span class="math inline">\(Z\)</span> prend ses valeurs dans <span class="math inline">\(]0,+\infty[\)</span>. En particulier, <span class="math inline">\(U=X+Y&gt;0\)</span> et <span class="math inline">\(0&lt;T=X/(X+Y)&lt;1\)</span> presque sûrement.</p>
+<p><strong>Valeurs possibles.</strong> Une fois la densité normalisée, <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span> et <span class="math inline">\(Z\)</span> prennent leurs valeurs dans <span class="math inline">\(]0,+\infty[\)</span> presque sûrement. La somme <span class="math inline">\(U=X+Y\)</span> est donc strictement positive. Puisque <span class="math inline">\(0&lt;X&lt;X+Y\)</span>, on a <span class="math inline">\(0&lt;T=X/(X+Y)&lt;1\)</span>. La question 3 montrera que tout couple de <span class="math inline">\(]0,1[\times]0,+\infty[\)</span> peut être obtenu.</p>
 <section id="normalisation-de-la-densité-2" class="level4">
 <h4 class="anchored" data-anchor-id="normalisation-de-la-densité-2">1. Normalisation de la densité</h4>
-<p>Soient <span class="math inline">\(x,y,z&gt;0\)</span>. Les facteurs <span class="math inline">\(e^{-x}\)</span>, <span class="math inline">\(e^{-y}\)</span> et <span class="math inline">\(3e^{-3z}\)</span> sont les densités des lois exponentielles de taux <span class="math inline">\(1\)</span>, <span class="math inline">\(1\)</span> et <span class="math inline">\(3\)</span> sur la demi-droite positive. Leur produit est intégrable et de masse <span class="math inline">\(1\)</span> par Tonelli. Comme <span class="math inline">\(f\)</span> vaut <span class="math inline">\(c/3\)</span> fois ce produit sur le domaine, sa masse totale vaut <span class="math inline">\(c/3\)</span>. La valeur <span class="math inline">\(c=3\)</span> donne une fonction positive ou nulle de masse <span class="math inline">\(1\)</span>.</p>
+<p>Pour être une densité, <span class="math inline">\(f\)</span> doit être positive ou nulle et avoir une intégrale égale à <span class="math inline">\(1\)</span>. Soient <span class="math inline">\(x,y,z&gt;0\)</span>. Le produit <span class="math inline">\(e^{-x}e^{-y}e^{-3z}\)</span> est intégrable sur <span class="math inline">\(]0,+\infty[^3\)</span>. En effet, chacun des trois facteurs est intégrable sur <span class="math inline">\(]0,+\infty[\)</span> par décroissance exponentielle. Le théorème de Tonelli permet de multiplier leurs intégrales. Comme <span class="math inline">\(|f|\)</span> vaut <span class="math inline">\(|c|\)</span> fois ce produit sur ce domaine et zéro ailleurs, <span class="math inline">\(f\)</span> est intégrable.</p>
+<p>Notons <span class="math inline">\(I_x\)</span>, <span class="math inline">\(I_y\)</span> et <span class="math inline">\(I_z\)</span> les intégrales des trois facteurs sur la demi-droite positive. On calcule</p>
+<p><span class="math display">\[
+\begin{aligned}
+I_x&amp;=\int_0^{+\infty}e^{-x}\,dx=1,\\
+I_y&amp;=\int_0^{+\infty}e^{-y}\,dy=1,\\
+I_z&amp;=\int_0^{+\infty}e^{-3z}\,dz=\frac13.
+\end{aligned}
+\]</span></p>
+<p>Les deux premières intégrales s’obtiennent avec la primitive de l’exponentielle décroissante. Pour la troisième, une primitive de <span class="math inline">\(e^{-3z}\)</span> est <span class="math inline">\(-e^{-3z}/3\)</span>, qui tend vers zéro quand <span class="math inline">\(z\)</span> tend vers <span class="math inline">\(+\infty\)</span>. La masse totale de <span class="math inline">\(f\)</span> vaut donc <span class="math inline">\(cI_x I_y I_z=c/3\)</span>. L’égalité <span class="math inline">\(c/3=1\)</span> donne <span class="math inline">\(c=3\)</span>. Avec cette valeur, <span class="math inline">\(f\)</span> est positive ou nulle partout.</p>
 </section>
 <section id="lois-et-indépendance-de-x-y-et-z" class="level4">
 <h4 class="anchored" data-anchor-id="lois-et-indépendance-de-x-y-et-z">2. Lois et indépendance de <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span> et <span class="math inline">\(Z\)</span></h4>
-<p>Soit <span class="math inline">\(r\in\mathbb R\)</span>. Notons <span class="math inline">\(g_1(r)=e^{-r}\mathbf 1_{\{r&gt;0\}}\)</span> et <span class="math inline">\(g_3(r)=3e^{-3r}\mathbf 1_{\{r&gt;0\}}\)</span>, où <span class="math inline">\(\mathbf 1_{\{r&gt;0\}}\)</span> vaut <span class="math inline">\(1\)</span> si <span class="math inline">\(r&gt;0\)</span> et <span class="math inline">\(0\)</span> sinon. Pour tout <span class="math inline">\((x,y,z)\in\mathbb R^3\)</span>, on a</p>
+<p>La densité jointe se factorise en trois densités. Cela établit l’indépendance mutuelle de <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span> et <span class="math inline">\(Z\)</span>. Pour lire les marginales, soit <span class="math inline">\(r\in\mathbb R\)</span>. Notons <span class="math inline">\(g_1(r)=e^{-r}\)</span> et <span class="math inline">\(g_3(r)=3e^{-3r}\)</span> si <span class="math inline">\(r&gt;0\)</span>. On donne aux deux fonctions la valeur zéro pour <span class="math inline">\(r\le0\)</span>. Ce sont les densités exponentielles de taux <span class="math inline">\(1\)</span> et <span class="math inline">\(3\)</span>. Pour tout <span class="math inline">\((x,y,z)\in\mathbb R^3\)</span>, on vérifie que</p>
 <p><span class="math display">\[
 f(x,y,z)=g_1(x)g_1(y)g_3(z).
 \]</span></p>
-<p>Les trois facteurs sont des densités, ce qui établit l’indépendance mutuelle. Les variables <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span> suivent chacune la loi exponentielle de taux <span class="math inline">\(1\)</span>, et <span class="math inline">\(Z\)</span> suit la loi exponentielle de taux <span class="math inline">\(3\)</span>.</p>
+<p>Les variables <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span> ont donc chacune pour densité <span class="math inline">\(g_1\)</span> et <span class="math inline">\(Z\)</span> a pour densité <span class="math inline">\(g_3\)</span>.</p>
 </section>
 <section id="densité-et-indépendance-de-t-et-u" class="level4">
 <h4 class="anchored" data-anchor-id="densité-et-indépendance-de-t-et-u">3. Densité et indépendance de <span class="math inline">\(T\)</span> et <span class="math inline">\(U\)</span></h4>
-<p>Soient <span class="math inline">\(x,y&gt;0\)</span>. On note <span class="math inline">\(t=x/(x+y)\)</span> et <span class="math inline">\(u=x+y\)</span>. Réciproquement, pour chaque <span class="math inline">\(t\in]0,1[\)</span> et chaque <span class="math inline">\(u&gt;0\)</span>, les seules coordonnées compatibles sont</p>
+<p>Soient <span class="math inline">\(x,y&gt;0\)</span>. On définit <span class="math inline">\(h(x,y)=(t,u)\)</span> par <span class="math inline">\(t=x/(x+y)\)</span> et <span class="math inline">\(u=x+y\)</span>. On a <span class="math inline">\(0&lt;t&lt;1\)</span> et <span class="math inline">\(u&gt;0\)</span>. Réciproquement, soient <span class="math inline">\(t\in]0,1[\)</span> et <span class="math inline">\(u&gt;0\)</span>. Puisque <span class="math inline">\(x+y=u\)</span>, l’égalité <span class="math inline">\(t=x/(x+y)\)</span> donne <span class="math inline">\(x=tu\)</span>. Ensuite, <span class="math inline">\(y=u-x\)</span> donne <span class="math inline">\(y=(1-t)u\)</span>.</p>
 <p><span class="math display">\[
-x=tu,\qquad y=(1-t)u.
+h^{-1}(t,u)=(tu,(1-t)u).
 \]</span></p>
-<p>Elles sont toutes deux strictement positives. Le changement de coordonnées est donc bijectif entre <span class="math inline">\(]0,+\infty[^2\)</span> et <span class="math inline">\(]0,1[\times]0,+\infty[\)</span>. L’application et son inverse sont de classe <span class="math inline">\(\mathcal C^1\)</span> sur leurs domaines. Notons <span class="math inline">\(J(t,u)\)</span> le déterminant jacobien de l’inverse.</p>
+<p>Ces deux coordonnées sont strictement positives et vérifient les deux équations de départ. Chaque couple <span class="math inline">\((t,u)\)</span> du domaine d’arrivée a donc un unique antécédent. Ainsi, <span class="math inline">\(h\)</span> est bijective entre <span class="math inline">\(]0,+\infty[^2\)</span> et <span class="math inline">\(]0,1[\times]0,+\infty[\)</span>. L’application <span class="math inline">\(h\)</span> et son inverse sont de classe <span class="math inline">\(\mathcal C^1\)</span> sur leurs domaines.</p>
+<p>Notons <span class="math inline">\(J(t,u)\)</span> la matrice jacobienne de <span class="math inline">\(h^{-1}\)</span>. On dérive <span class="math inline">\(tu\)</span> et <span class="math inline">\((1-t)u\)</span> par rapport à <span class="math inline">\(t\)</span> dans la première colonne, et par rapport à <span class="math inline">\(u\)</span> dans la seconde.</p>
 <p><span class="math display">\[
 J(t,u)=
-\begin{vmatrix}
+\begin{pmatrix}
 u &amp; t\\
 -u &amp; 1-t
-\end{vmatrix}
-=u.
+\end{pmatrix}.
 \]</span></p>
-<p>La densité de <span class="math inline">\((X,Y)\)</span> vaut <span class="math inline">\(e^{-x-y}\)</span> sur le quadrant positif, par indépendance. Pour <span class="math inline">\(0&lt;t&lt;1\)</span> et <span class="math inline">\(u&gt;0\)</span>, la formule de changement de variables donne</p>
+<p>Le déterminant vaut <span class="math inline">\(u(1-t)+ut=u&gt;0\)</span>. Par indépendance, la densité <span class="math inline">\(f_{X,Y}\)</span> de <span class="math inline">\((X,Y)\)</span> vaut <span class="math inline">\(e^{-x-y}\)</span> sur le quadrant positif. Pour <span class="math inline">\(0&lt;t&lt;1\)</span> et <span class="math inline">\(u&gt;0\)</span>, on évalue <span class="math inline">\(f_{X,Y}\)</span> au point <span class="math inline">\(h^{-1}(t,u)\)</span>, puis on multiplie par la valeur absolue du déterminant.</p>
 <p><span class="math display">\[
 \begin{aligned}
 &amp;f_{T,U}(t,u)\\
-&amp;=e^{-(tu+(1-t)u)}|J(t,u)|\\
+&amp;=f_{X,Y}(tu,(1-t)u)\,u\\
+&amp;=e^{-tu}e^{-(1-t)u}\,u\\
 &amp;=u e^{-u}.
 \end{aligned}
 \]</span></p>
-<p>La densité est nulle en dehors de ce domaine. Sur leurs domaines respectifs, le facteur constant <span class="math inline">\(1\)</span> est la densité uniforme sur <span class="math inline">\(]0,1[\)</span> et le facteur <span class="math inline">\(u e^{-u}\)</span> est la densité Gamma de forme <span class="math inline">\(2\)</span> et de taux <span class="math inline">\(1\)</span>. Chaque facteur vaut zéro hors de son domaine. Leur produit est la densité jointe sur tout le plan. Ainsi, <span class="math inline">\(T\)</span> est uniforme sur <span class="math inline">\(]0,1[\)</span>, <span class="math inline">\(U\)</span> suit une loi Gamma, et les deux variables sont indépendantes.</p>
+<p>Hors de <span class="math inline">\(]0,1[\times]0,+\infty[\)</span>, la densité jointe vaut zéro. Soit <span class="math inline">\(t\in]0,1[\)</span>. Le premier facteur <span class="math inline">\(f_T(t)=1\)</span> est la densité uniforme sur <span class="math inline">\(]0,1[\)</span>. Soit <span class="math inline">\(u&gt;0\)</span>. Le second facteur <span class="math inline">\(f_U(u)=u e^{-u}\)</span> est la densité Gamma de forme <span class="math inline">\(2\)</span> et de taux <span class="math inline">\(1\)</span>. Les deux facteurs sont prolongés par zéro hors de leurs intervalles. Leur produit donne la densité jointe sur tout le plan. Ce sont donc les densités marginales, et <span class="math inline">\(T\)</span> et <span class="math inline">\(U\)</span> sont indépendantes.</p>
 </section>
 </section>
 </section>
@@ -495,7 +527,7 @@ u &amp; t\\
 <div class="td-method">
 <p><strong>Avant de résoudre l’exercice.</strong> Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.</p>
 </div>
-<p><strong>Valeurs possibles.</strong> <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span> prennent leurs valeurs dans <span class="math inline">\(]0,+\infty[\)</span>. Le quotient <span class="math inline">\(V\)</span> est défini puisque <span class="math inline">\(Y&gt;0\)</span> presque sûrement. La somme <span class="math inline">\(U\)</span> et le quotient <span class="math inline">\(V\)</span> sont strictement positifs. La question 2 montre que tout couple de réels strictement positifs peut être obtenu en faisant varier les valeurs de <span class="math inline">\(X\)</span> et de <span class="math inline">\(Y\)</span>.</p>
+<p><strong>Valeurs possibles.</strong> <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span> prennent leurs valeurs dans <span class="math inline">\(]0,+\infty[\)</span> presque sûrement. Le quotient <span class="math inline">\(V\)</span> est défini puisque <span class="math inline">\(Y&gt;0\)</span> presque sûrement. La somme <span class="math inline">\(U\)</span> et le quotient <span class="math inline">\(V\)</span> sont strictement positifs. À la question 2, on déterminera quels couples <span class="math inline">\((u,v)\)</span> peuvent être obtenus.</p>
 <section id="densité-jointe-de-x-et-y" class="level4">
 <h4 class="anchored" data-anchor-id="densité-jointe-de-x-et-y">1. Densité jointe de <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span></h4>
 <p>Soient <span class="math inline">\(x,y&gt;0\)</span>. Par indépendance, la densité jointe est le produit des densités exponentielles.</p>
@@ -509,30 +541,49 @@ f_{X,Y}(x,y)&amp;=\lambda e^{-\lambda x}\lambda e^{-\lambda y}\\
 </section>
 <section id="changement-de-coordonnées-et-jacobien" class="level4">
 <h4 class="anchored" data-anchor-id="changement-de-coordonnées-et-jacobien">2. Changement de coordonnées et jacobien</h4>
-<p>Soient <span class="math inline">\(x,y&gt;0\)</span>. Posons <span class="math inline">\(u=x+y\)</span> et <span class="math inline">\(v=x/y\)</span>. On a <span class="math inline">\(u&gt;0\)</span> et <span class="math inline">\(v&gt;0\)</span>. Réciproquement, soient <span class="math inline">\(u,v&gt;0\)</span>. De <span class="math inline">\(x=vy\)</span> et <span class="math inline">\(x+y=u\)</span>, on déduit les coordonnées de l’unique solution <span class="math inline">\((x,y)=h^{-1}(u,v)\)</span>.</p>
+<p>Soient <span class="math inline">\(x,y&gt;0\)</span>. On pose <span class="math inline">\(u=x+y\)</span> et <span class="math inline">\(v=x/y\)</span>. Ces deux coordonnées sont strictement positives. Réciproquement, soient <span class="math inline">\(u,v&gt;0\)</span>. On cherche <span class="math inline">\(x,y&gt;0\)</span> qui vérifient les deux équations. L’égalité <span class="math inline">\(v=x/y\)</span> donne <span class="math inline">\(x=vy\)</span>. En remplaçant <span class="math inline">\(x\)</span> dans <span class="math inline">\(x+y=u\)</span>, on obtient <span class="math inline">\((1+v)y=u\)</span>. On en déduit</p>
 <p><span class="math display">\[
 x=\frac{uv}{1+v},\qquad y=\frac{u}{1+v}.
 \]</span></p>
-<p>Les deux coordonnées sont strictement positives, donc <span class="math inline">\(I_1=I_2=]0,+\infty[\)</span>. L’application <span class="math inline">\(h\)</span> et son inverse sont de classe <span class="math inline">\(\mathcal C^1\)</span> sur leurs domaines. Notons <span class="math inline">\(J(u,v)\)</span> le déterminant jacobien de l’inverse.</p>
+<p>Ces valeurs sont strictement positives. Leur somme vaut <span class="math inline">\(u\)</span> et leur quotient vaut <span class="math inline">\(v\)</span>. Cette solution est unique. On a ainsi <span class="math inline">\(I_1=I_2=]0,+\infty[\)</span> et <span class="math inline">\(h\)</span> est bijective sur ce domaine d’arrivée. Son inverse est</p>
+<p><span class="math display">\[
+h^{-1}(u,v)=
+\left(\frac{uv}{1+v},\frac{u}{1+v}\right).
+\]</span></p>
+<p>L’application <span class="math inline">\(h\)</span> et son inverse sont de classe <span class="math inline">\(\mathcal C^1\)</span> sur leurs domaines, car les dénominateurs <span class="math inline">\(y\)</span> et <span class="math inline">\(1+v\)</span> y sont strictement positifs. Notons <span class="math inline">\(J(u,v)\)</span> la matrice jacobienne de l’inverse. La première colonne donne les dérivées par rapport à <span class="math inline">\(u\)</span>. La seconde donne les dérivées par rapport à <span class="math inline">\(v\)</span>.</p>
 <p><span class="math display">\[
 \begin{aligned}
 &amp;J(u,v)\\
 &amp;=
-\begin{vmatrix}
+\begin{pmatrix}
 \dfrac{v}{1+v} &amp; \dfrac{u}{(1+v)^2}\\[6pt]
 \dfrac{1}{1+v} &amp; -\dfrac{u}{(1+v)^2}
-\end{vmatrix}\\
+\end{pmatrix}.
+\end{aligned}
+\]</span></p>
+<p>En calculant le déterminant de cette matrice, on obtient</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;\det J(u,v)\\
+&amp;=-\frac{uv}{(1+v)^3}-\frac{u}{(1+v)^3}\\
 &amp;=-\frac{u}{(1+v)^2}.
 \end{aligned}
 \]</span></p>
 </section>
 <section id="densité-et-indépendance-de-u-et-v" class="level4">
 <h4 class="anchored" data-anchor-id="densité-et-indépendance-de-u-et-v">3. Densité et indépendance de <span class="math inline">\(U\)</span> et <span class="math inline">\(V\)</span></h4>
-<p>Soient <span class="math inline">\(u,v&gt;0\)</span>. En évaluant la densité jointe au point <span class="math inline">\(h^{-1}(u,v)\)</span>, la somme des coordonnées vaut <span class="math inline">\(u\)</span>. On multiplie cette densité par <span class="math inline">\(|J(u,v)|\)</span>.</p>
+<p>Soient <span class="math inline">\(u,v&gt;0\)</span>. Pour calculer la densité jointe de <span class="math inline">\((U,V)\)</span>, on évalue <span class="math inline">\(f_{X,Y}\)</span> au point <span class="math inline">\(h^{-1}(u,v)\)</span>, où la somme des coordonnées vaut <span class="math inline">\(u\)</span>. On multiplie ensuite par la valeur absolue du déterminant jacobien, soit <span class="math inline">\(u/(1+v)^2\)</span>.</p>
 <p><span class="math display">\[
-f_{U,V}(u,v)=\lambda^2 u e^{-\lambda u}\,\frac{1}{(1+v)^2}.
+\begin{aligned}
+&amp;f_{U,V}(u,v)\\
+&amp;=f_{X,Y}\bigl(h^{-1}(u,v)\bigr)
+  \bigl|\det J(u,v)\bigr|\\
+&amp;=\lambda^2 e^{-\lambda u}\frac{u}{(1+v)^2}\\
+&amp;=\bigl(\lambda^2 u e^{-\lambda u}\bigr)
+  \frac{1}{(1+v)^2}.
+\end{aligned}
 \]</span></p>
-<p>La densité jointe est nulle si <span class="math inline">\(u\le0\)</span> ou <span class="math inline">\(v\le0\)</span>. Le premier facteur, prolongé par zéro pour <span class="math inline">\(u\le0\)</span>, est la densité Gamma de forme <span class="math inline">\(2\)</span> et de taux <span class="math inline">\(\lambda\)</span>. Le second facteur est positif et intégrable sur <span class="math inline">\(]0,+\infty[\)</span>. Il est borné par <span class="math inline">\(1\)</span> près de zéro et par <span class="math inline">\(v^{-2}\)</span> pour <span class="math inline">\(v\ge1\)</span>. Sa masse vaut</p>
+<p>La densité jointe est nulle si <span class="math inline">\(u\le0\)</span> ou <span class="math inline">\(v\le0\)</span>. Pour conclure à l’indépendance, on vérifie que les deux facteurs sont des densités. Le premier, prolongé par zéro pour <span class="math inline">\(u\le0\)</span>, est la densité Gamma de forme <span class="math inline">\(2\)</span> et de taux <span class="math inline">\(\lambda\)</span>. Le second est positif et intégrable sur <span class="math inline">\(]0,+\infty[\)</span>. Il est borné par <span class="math inline">\(1\)</span> sur <span class="math inline">\(]0,1]\)</span> et par <span class="math inline">\(v^{-2}\)</span> pour <span class="math inline">\(v\ge1\)</span>. Sa masse vaut</p>
 <p><span class="math display">\[
 \begin{aligned}
 \int_0^{+\infty}\frac{dv}{(1+v)^2}
@@ -557,31 +608,49 @@ f_{U,V}(u,v)=\lambda^2 u e^{-\lambda u}\,\frac{1}{(1+v)^2}.
 <div class="td-method">
 <p><strong>Avant de résoudre l’exercice.</strong> Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.</p>
 </div>
-<p><strong>Valeurs possibles.</strong> <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span> prennent leurs valeurs dans <span class="math inline">\(]0,1[\)</span>. La somme <span class="math inline">\(S\)</span> prend ses valeurs dans <span class="math inline">\(]0,2[\)</span>, et la différence <span class="math inline">\(D\)</span> dans <span class="math inline">\(]-1,1[\)</span>. Comme <span class="math inline">\(Y&gt;0\)</span> presque sûrement, le rapport <span class="math inline">\(R\)</span> est défini et prend ses valeurs dans <span class="math inline">\(]0,+\infty[\)</span>. On retrouve ces intervalles dans les calculs qui suivent.</p>
-<p>On utilise la méthode de la fonction test. Soit <span class="math inline">\(\varphi:\mathbb R\to\mathbb R\)</span> une fonction continue et bornée. On calcule l’espérance de <span class="math inline">\(\varphi(S)\)</span>, <span class="math inline">\(\varphi(D)\)</span> ou <span class="math inline">\(\varphi(R)\)</span> et on l’écrit sous la forme d’une intégrale en <span class="math inline">\(t\)</span>, la coordonnée de la variable étudiée. Le facteur qui multiplie <span class="math inline">\(\varphi(t)\)</span> donne la densité lorsque cette identité vaut pour toute fonction test.</p>
-<p>La densité jointe de <span class="math inline">\((X,Y)\)</span> vaut <span class="math inline">\(1\)</span> sur <span class="math inline">\(]0,1[^2\)</span> et <span class="math inline">\(0\)</span> ailleurs. Toutes les espérances de fonctions tests ci-dessous existent puisque <span class="math inline">\(\varphi\)</span> est bornée. Les intégrales correspondantes sur le carré sont absolument convergentes. On peut donc appliquer le théorème de transfert puis changer l’ordre d’intégration après le changement de variable.</p>
+<p><strong>Valeurs possibles.</strong> <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span> prennent leurs valeurs dans <span class="math inline">\(]0,1[\)</span> presque sûrement. En additionnant, on trouve <span class="math inline">\(0&lt;S&lt;2\)</span>. En soustrayant, on trouve <span class="math inline">\(-1&lt;D&lt;1\)</span>. Le rapport <span class="math inline">\(R\)</span> est strictement positif puisque <span class="math inline">\(X,Y&gt;0\)</span> presque sûrement. Les calculs vont montrer quelles valeurs de <span class="math inline">\(X\)</span> ou de <span class="math inline">\(Y\)</span> sont compatibles avec une valeur donnée de <span class="math inline">\(S\)</span>, <span class="math inline">\(D\)</span> ou <span class="math inline">\(R\)</span>.</p>
+<p>On utilise la méthode de la fonction test, aussi appelée méthode de la fonction muette. Soit <span class="math inline">\(\varphi:\mathbb R\to\mathbb R\)</span> une fonction continue et bornée. Si l’espérance de <span class="math inline">\(\varphi\)</span> appliquée à une variable s’écrit, pour toute fonction test, comme l’intégrale de <span class="math inline">\(\varphi(t)\)</span> multipliée par une densité, cette densité est celle de la variable étudiée.</p>
+<p>Par indépendance, la densité jointe de <span class="math inline">\((X,Y)\)</span> vaut <span class="math inline">\(1\)</span> sur <span class="math inline">\(]0,1[^2\)</span> et <span class="math inline">\(0\)</span> ailleurs. Les espérances de <span class="math inline">\(\varphi(S)\)</span>, <span class="math inline">\(\varphi(D)\)</span> et <span class="math inline">\(\varphi(R)\)</span> existent puisque <span class="math inline">\(\varphi\)</span> est bornée. Les intégrales correspondantes sur le carré sont absolument convergentes, et le restent après chaque changement de variable. On peut donc appliquer le théorème de transfert puis utiliser Fubini pour changer l’ordre d’intégration.</p>
 <section id="densité-de-la-somme" class="level4">
 <h4 class="anchored" data-anchor-id="densité-de-la-somme">1. Densité de la somme</h4>
-<p>Fixons <span class="math inline">\(x\in]0,1[\)</span>. Pour <span class="math inline">\(y\in]0,1[\)</span>, posons <span class="math inline">\(t=x+y\)</span>. On a <span class="math inline">\(y=t-x\)</span> et la dérivée de <span class="math inline">\(y\)</span> par rapport à <span class="math inline">\(t\)</span> vaut <span class="math inline">\(1\)</span>. À présent, fixons <span class="math inline">\(t\)</span>. La condition <span class="math inline">\(0&lt;y&lt;1\)</span> donne <span class="math inline">\(t-1&lt;x&lt;t\)</span>. En tenant compte de <span class="math inline">\(0&lt;x&lt;1\)</span>, les valeurs possibles de <span class="math inline">\(x\)</span> vérifient</p>
+<p>Fixons <span class="math inline">\(x\in]0,1[\)</span>. Quand <span class="math inline">\(y\)</span> parcourt <span class="math inline">\(]0,1[\)</span>, la somme <span class="math inline">\(t=x+y\)</span> parcourt <span class="math inline">\(]x,x+1[\)</span>. On a <span class="math inline">\(dy=dt\)</span>. Le théorème de transfert, suivi de ce changement de variable dans l’intégrale intérieure, donne</p>
 <p><span class="math display">\[
-\max(0,t-1)&lt;x&lt;\min(1,t).
+\begin{aligned}
+&amp;\mathbb E[\varphi(S)]\\
+&amp;=\int_0^1\int_0^1\varphi(x+y)\,dy\,dx\\
+&amp;=\int_0^1\int_x^{x+1}\varphi(t)\,dt\,dx.
+\end{aligned}
 \]</span></p>
-<p>Pour <span class="math inline">\(0&lt;t\le1\)</span>, cet intervalle a pour longueur <span class="math inline">\(t\)</span>. Pour <span class="math inline">\(1&lt;t&lt;2\)</span>, sa longueur vaut <span class="math inline">\(2-t\)</span>. En dehors de <span class="math inline">\(]0,2[\)</span>, l’intervalle est vide. En partant de <span class="math inline">\(\mathbb E[\varphi(S)]=\int_0^1\int_0^1\varphi(x+y)\,dy\,dx\)</span>, on obtient</p>
+<p>On fixe maintenant <span class="math inline">\(t\in]0,2[\)</span>. La condition <span class="math inline">\(x&lt;t&lt;x+1\)</span> donne <span class="math inline">\(t-1&lt;x&lt;t\)</span>. On la combine avec <span class="math inline">\(0&lt;x&lt;1\)</span>.</p>
+<ul>
+<li>Si <span class="math inline">\(0&lt;t\le1\)</span>, les valeurs de <span class="math inline">\(x\)</span> vont de <span class="math inline">\(0\)</span> à <span class="math inline">\(t\)</span>. L’intervalle a pour longueur <span class="math inline">\(t\)</span>.</li>
+<li>Si <span class="math inline">\(1&lt;t&lt;2\)</span>, les valeurs de <span class="math inline">\(x\)</span> vont de <span class="math inline">\(t-1\)</span> à <span class="math inline">\(1\)</span>. L’intervalle a pour longueur <span class="math inline">\(2-t\)</span>.</li>
+</ul>
+<p>Après inversion des intégrales par Fubini, la longueur de chaque intervalle multiplie <span class="math inline">\(\varphi(t)\)</span>.</p>
 <p><span class="math display">\[
 \begin{aligned}
 \mathbb E[\varphi(S)]&amp;=\int_0^1\varphi(t)t\,dt\\
 &amp;\quad+\int_1^2\varphi(t)(2-t)\,dt.
 \end{aligned}
 \]</span></p>
-<p>On retrouve la densité de la somme annoncée dans l’énoncé.</p>
+<p>On lit ainsi les deux morceaux de la densité de <span class="math inline">\(S\)</span>. Elle vaut zéro hors de <span class="math inline">\(]0,2[\)</span>.</p>
 </section>
 <section id="densité-de-la-différence" class="level4">
 <h4 class="anchored" data-anchor-id="densité-de-la-différence">2. Densité de la différence</h4>
-<p>Fixons <span class="math inline">\(x\in]0,1[\)</span>. Pour <span class="math inline">\(y\in]0,1[\)</span>, posons <span class="math inline">\(t=x-y\)</span>. On a <span class="math inline">\(y=x-t\)</span>. La valeur absolue de la dérivée de <span class="math inline">\(y\)</span> par rapport à <span class="math inline">\(t\)</span> vaut <span class="math inline">\(1\)</span>. Pour <span class="math inline">\(t\)</span> fixé, la condition <span class="math inline">\(0&lt;y&lt;1\)</span> donne <span class="math inline">\(t&lt;x&lt;t+1\)</span>. Avec <span class="math inline">\(0&lt;x&lt;1\)</span>, on obtient</p>
+<p>Fixons <span class="math inline">\(x\in]0,1[\)</span>. Pour <span class="math inline">\(y\in]0,1[\)</span>, posons <span class="math inline">\(t=x-y\)</span>. Quand <span class="math inline">\(y\)</span> croît de <span class="math inline">\(0\)</span> à <span class="math inline">\(1\)</span>, <span class="math inline">\(t\)</span> décroît de <span class="math inline">\(x\)</span> à <span class="math inline">\(x-1\)</span>. Comme <span class="math inline">\(dy=-dt\)</span>, le signe change quand on remet les bornes dans l’ordre croissant.</p>
 <p><span class="math display">\[
-\max(0,t)&lt;x&lt;\min(1,t+1).
+\begin{aligned}
+&amp;\mathbb E[\varphi(D)]\\
+&amp;=\int_0^1\int_0^1\varphi(x-y)\,dy\,dx\\
+&amp;=\int_0^1\int_{x-1}^{x}\varphi(t)\,dt\,dx.
+\end{aligned}
 \]</span></p>
-<p>Cet intervalle a pour longueur <span class="math inline">\(1+t\)</span> si <span class="math inline">\(-1&lt;t\le0\)</span>, et <span class="math inline">\(1-t\)</span> si <span class="math inline">\(0&lt;t&lt;1\)</span>. Il est vide en dehors de <span class="math inline">\(]-1,1[\)</span>. En partant de <span class="math inline">\(\mathbb E[\varphi(D)]=\int_0^1\int_0^1\varphi(x-y)\,dy\,dx\)</span>, on obtient</p>
+<p>Fixons maintenant <span class="math inline">\(t\in]-1,1[\)</span>. La condition <span class="math inline">\(x-1&lt;t&lt;x\)</span> donne <span class="math inline">\(t&lt;x&lt;t+1\)</span>. On la combine avec <span class="math inline">\(0&lt;x&lt;1\)</span>.</p>
+<ul>
+<li>Si <span class="math inline">\(-1&lt;t\le0\)</span>, les valeurs de <span class="math inline">\(x\)</span> vont de <span class="math inline">\(0\)</span> à <span class="math inline">\(1+t\)</span>. L’intervalle a pour longueur <span class="math inline">\(1+t\)</span>.</li>
+<li>Si <span class="math inline">\(0&lt;t&lt;1\)</span>, les valeurs de <span class="math inline">\(x\)</span> vont de <span class="math inline">\(t\)</span> à <span class="math inline">\(1\)</span>. L’intervalle a pour longueur <span class="math inline">\(1-t\)</span>.</li>
+</ul>
+<p>En intégrant d’abord en <span class="math inline">\(x\)</span>, on trouve</p>
 <p><span class="math display">\[
 \begin{aligned}
 &amp;\mathbb E[\varphi(D)]\\
@@ -589,23 +658,36 @@ f_{U,V}(u,v)=\lambda^2 u e^{-\lambda u}\,\frac{1}{(1+v)^2}.
 &amp;\quad+\int_0^1\varphi(t)(1-t)\,dt.
 \end{aligned}
 \]</span></p>
-<p>On retrouve la densité de la différence annoncée dans l’énoncé.</p>
+<p>Les facteurs <span class="math inline">\(1+t\)</span> et <span class="math inline">\(1-t\)</span> donnent la densité de <span class="math inline">\(D\)</span> sur leurs intervalles respectifs. Elle vaut zéro hors de <span class="math inline">\(]-1,1[\)</span>.</p>
 </section>
 <section id="densité-du-rapport" class="level4">
 <h4 class="anchored" data-anchor-id="densité-du-rapport">3. Densité du rapport</h4>
-<p>Fixons <span class="math inline">\(x\in]0,1[\)</span>. Pour <span class="math inline">\(y\in]0,1[\)</span>, posons <span class="math inline">\(t=x/y\)</span>. Alors <span class="math inline">\(t&gt;x\)</span> et <span class="math inline">\(y=x/t\)</span>. La valeur absolue de la dérivée de <span class="math inline">\(y\)</span> par rapport à <span class="math inline">\(t\)</span> est <span class="math inline">\(x/t^2\)</span>. Pour <span class="math inline">\(t&gt;0\)</span> fixé, les valeurs possibles de <span class="math inline">\(x\)</span> vérifient <span class="math inline">\(0&lt;x&lt;\min(1,t)\)</span>.</p>
-<p>Pour chaque <span class="math inline">\(t&gt;0\)</span>, l’intégrande <span class="math inline">\(x/t^2\)</span> est borné sur l’intervalle <span class="math inline">\(]0,\min(1,t)[\)</span>, de longueur finie. Notons <span class="math inline">\(g(t)\)</span> son intégrale sur cet intervalle.</p>
+<p>Pour le rapport, fixons <span class="math inline">\(y\in]0,1[\)</span>. Pour <span class="math inline">\(x\in]0,1[\)</span>, posons <span class="math inline">\(t=x/y\)</span>. On a <span class="math inline">\(x=ty\)</span> et <span class="math inline">\(dx=y\,dt\)</span>. Quand <span class="math inline">\(x\)</span> parcourt <span class="math inline">\(]0,1[\)</span>, <span class="math inline">\(t\)</span> parcourt <span class="math inline">\(]0,1/y[\)</span>. Le théorème de transfert donne alors</p>
 <p><span class="math display">\[
 \begin{aligned}
-g(t)&amp;=\int_0^{\min(1,t)}\frac{x}{t^2}\,dx\\
-&amp;=\frac{\min(1,t)^2}{2t^2}.
+&amp;\mathbb E[\varphi(R)]\\
+&amp;=\int_0^1\int_0^1\varphi(x/y)\,dx\,dy\\
+&amp;=\int_0^1\int_0^{1/y}\varphi(t)y\,dt\,dy.
 \end{aligned}
 \]</span></p>
-<p>En partant de <span class="math inline">\(\mathbb E[\varphi(R)]=\int_0^1\int_0^1\varphi(x/y)\,dy\,dx\)</span>, on obtient</p>
+<p>Fixons maintenant <span class="math inline">\(t&gt;0\)</span>. On cherche les valeurs de <span class="math inline">\(y\in]0,1[\)</span> qui vérifient <span class="math inline">\(t&lt;1/y\)</span>. Cela revient à demander <span class="math inline">\(y&lt;1/t\)</span>. Dans les deux cas ci-dessous, le facteur <span class="math inline">\(y\)</span> est borné par <span class="math inline">\(1\)</span> et l’intervalle d’intégration en <span class="math inline">\(y\)</span> a une longueur finie.</p>
+<p><strong>Si <span class="math inline">\(0&lt;t\le1\)</span></strong>, la condition <span class="math inline">\(y&lt;1/t\)</span> est satisfaite sur tout <span class="math inline">\(]0,1[\)</span>. Le facteur qui multiplie <span class="math inline">\(\varphi(t)\)</span> vaut</p>
 <p><span class="math display">\[
-\mathbb E[\varphi(R)]=\int_0^{+\infty}\varphi(t)g(t)\,dt.
+\int_0^1 y\,dy=\frac12.
 \]</span></p>
-<p>On prolonge <span class="math inline">\(g\)</span> par zéro pour <span class="math inline">\(t\le0\)</span>. Pour <span class="math inline">\(0&lt;t\le1\)</span>, on a <span class="math inline">\(g(t)=1/2\)</span>. Pour <span class="math inline">\(t&gt;1\)</span>, on a <span class="math inline">\(g(t)=1/(2t^2)\)</span>. On retrouve ainsi la densité du rapport annoncée dans l’énoncé.</p>
+<p><strong>Si <span class="math inline">\(t&gt;1\)</span></strong>, il faut <span class="math inline">\(0&lt;y&lt;1/t\)</span>. Le facteur qui multiplie <span class="math inline">\(\varphi(t)\)</span> vaut</p>
+<p><span class="math display">\[
+\int_0^{1/t} y\,dy=\frac{1}{2t^2}.
+\]</span></p>
+<p>En changeant l’ordre d’intégration, on obtient donc</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathbb E[\varphi(R)]
+&amp;=\int_0^1\varphi(t)\frac12\,dt\\
+&amp;\quad+\int_1^{+\infty}\varphi(t)\frac1{2t^2}\,dt.
+\end{aligned}
+\]</span></p>
+<p>On retrouve les deux morceaux de la densité du rapport. Elle vaut zéro pour <span class="math inline">\(t\le0\)</span>.</p>
 </section>
 </section>
 </section>
@@ -623,10 +705,10 @@ g(t)&amp;=\int_0^{\min(1,t)}\frac{x}{t^2}\,dx\\
 <div class="td-method">
 <p><strong>Avant de résoudre l’exercice.</strong> Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.</p>
 </div>
-<p><strong>Valeurs possibles.</strong> Notons <span class="math inline">\(D_R\)</span> le disque de centre <span class="math inline">\(0\)</span> et de rayon <span class="math inline">\(R\)</span>. Le couple <span class="math inline">\((X,Y)\)</span> prend ses valeurs dans <span class="math inline">\(D_R\)</span>. Chaque coordonnée prend ses valeurs dans <span class="math inline">\([-R,R]\)</span>, avec la contrainte commune <span class="math inline">\(X^2+Y^2\le R^2\)</span>. La distance <span class="math inline">\(U\)</span> prend ses valeurs dans <span class="math inline">\([0,R]\)</span>.</p>
+<p><strong>Valeurs possibles.</strong> Notons <span class="math inline">\(D_R\)</span> le disque de centre <span class="math inline">\(0\)</span> et de rayon <span class="math inline">\(R\)</span>. Le couple <span class="math inline">\((X,Y)\)</span> appartient à <span class="math inline">\(D_R\)</span> presque sûrement. Ainsi, <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span> prennent chacun leurs valeurs dans <span class="math inline">\([-R,R]\)</span>, avec la contrainte commune <span class="math inline">\(X^2+Y^2\le R^2\)</span>. La distance <span class="math inline">\(U=\sqrt{X^2+Y^2}\)</span> prend donc ses valeurs dans <span class="math inline">\([0,R]\)</span>.</p>
 <section id="densité-jointe" class="level4">
 <h4 class="anchored" data-anchor-id="densité-jointe">1. Densité jointe</h4>
-<p>Soit <span class="math inline">\((x,y)\in\mathbb R^2\)</span>. La densité est constante sur le disque et vaut zéro ailleurs. Comme le disque a une aire finie <span class="math inline">\(\pi R^2\)</span>, une telle fonction est intégrable. Pour avoir une masse totale égale à <span class="math inline">\(1\)</span>, on prend</p>
+<p>Soit <span class="math inline">\((x,y)\in\mathbb R^2\)</span>. La loi est uniforme sur le disque, donc sa densité est constante sur <span class="math inline">\(D_R\)</span> et vaut zéro ailleurs. Notons <span class="math inline">\(c\)</span> la valeur de cette constante. La densité est intégrable puisque le disque a une aire finie <span class="math inline">\(\pi R^2\)</span>. En intégrant la constante <span class="math inline">\(c\)</span> sur le disque, la masse totale vaut <span class="math inline">\(c\pi R^2\)</span>. En imposant <span class="math inline">\(c\pi R^2=1\)</span>, on obtient</p>
 <p><span class="math display">\[
 f_{X,Y}(x,y)=\frac{1}{\pi R^2}
 \qquad \text{sur } D_R.
@@ -634,16 +716,23 @@ f_{X,Y}(x,y)=\frac{1}{\pi R^2}
 </section>
 <section id="lois-marginales-espérances-et-indépendance" class="level4">
 <h4 class="anchored" data-anchor-id="lois-marginales-espérances-et-indépendance">2. Lois marginales, espérances et indépendance</h4>
-<p>Soit <span class="math inline">\(x\in[-R,R]\)</span>. Posons <span class="math inline">\(s(x)=\sqrt{R^2-x^2}\)</span>. Quand on fixe la première coordonnée à <span class="math inline">\(x\)</span>, la seconde coordonnée <span class="math inline">\(y\)</span> parcourt l’intervalle <span class="math inline">\([-s(x),s(x)]\)</span>. La densité jointe est constante sur cet intervalle de longueur finie. On peut l’intégrer pour obtenir</p>
+<p>Échanger les coordonnées laisse le disque et la densité jointe inchangés. Les deux lois marginales sont donc identiques. Calculons celle de <span class="math inline">\(X\)</span>.</p>
+<p>Soit <span class="math inline">\(x\in[-R,R]\)</span>. Les valeurs de <span class="math inline">\(y\)</span> qui vérifient <span class="math inline">\(x^2+y^2\le R^2\)</span> satisfont <span class="math inline">\(-s(x)\le y\le s(x)\)</span>, où l’on pose <span class="math inline">\(s(x)=\sqrt{R^2-x^2}\)</span>. À <span class="math inline">\(x\)</span> fixé, on intègre une constante sur cet intervalle de longueur finie. L’intégrale par rapport à <span class="math inline">\(y\)</span> est donc bien définie.</p>
 <p><span class="math display">\[
 \begin{aligned}
-f_X(x)&amp;=\frac1{\pi R^2}\int_{-s(x)}^{s(x)} dy\\
+f_X(x)&amp;=\int_{\mathbb R} f_{X,Y}(x,y)\,dy\\
+&amp;=\frac1{\pi R^2}\int_{-s(x)}^{s(x)} dy\\
+&amp;=\frac{2s(x)}{\pi R^2}\\
 &amp;=\frac{2\sqrt{R^2-x^2}}{\pi R^2}.
 \end{aligned}
 \]</span></p>
-<p>Pour <span class="math inline">\(|x|&gt;R\)</span>, on a <span class="math inline">\(f_X(x)=0\)</span>. Échanger les coordonnées laisse le disque et la densité jointe inchangés. Pour tout <span class="math inline">\(y\in\mathbb R\)</span>, la densité de <span class="math inline">\(Y\)</span> est donc <span class="math inline">\(f_Y(y)=f_X(y)\)</span>.</p>
-<p>On a <span class="math inline">\(|X|\le R\)</span> et <span class="math inline">\(|Y|\le R\)</span>. Les deux variables sont donc intégrables. Leurs densités sont paires, ce qui donne <span class="math inline">\(\mathbb E[X]=\mathbb E[Y]=0\)</span>.</p>
-<p>Soient maintenant <span class="math inline">\(x\)</span> et <span class="math inline">\(y\)</span> dans <span class="math inline">\(]R/\sqrt{2},R[\)</span>. On a <span class="math inline">\(x^2+y^2&gt;R^2\)</span>, donc <span class="math inline">\(f_{X,Y}(x,y)=0\)</span>. Chaque densité marginale est pourtant strictement positive à la valeur correspondante. Le produit des marginales diffère ainsi de la densité jointe sur un rectangle d’aire positive. Les variables <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span> sont donc dépendantes.</p>
+<p>Pour <span class="math inline">\(|x|&gt;R\)</span>, la densité jointe vaut zéro pour tout <span class="math inline">\(y\)</span>, donc <span class="math inline">\(f_X(x)=0\)</span>. Par symétrie, pour tout <span class="math inline">\(y\in\mathbb R\)</span>, on peut prendre <span class="math inline">\(f_Y(y)=f_X(y)\)</span>.</p>
+<p>On a <span class="math inline">\(|X|\le R\)</span> et <span class="math inline">\(|Y|\le R\)</span>. Les deux variables sont donc intégrables. Comme <span class="math inline">\(f_X\)</span> est paire, la fonction qui associe <span class="math inline">\(xf_X(x)\)</span> à <span class="math inline">\(x\)</span> est impaire. Son intégrale sur l’intervalle symétrique <span class="math inline">\([-R,R]\)</span> est nulle. Ainsi,</p>
+<p><span class="math display">\[
+\mathbb E[X]=\int_{-R}^R x f_X(x)\,dx=0.
+\]</span></p>
+<p>Comme <span class="math inline">\(Y\)</span> a la même loi, on a aussi <span class="math inline">\(\mathbb E[Y]=0\)</span>.</p>
+<p>L’indépendance demanderait que la densité jointe soit égale au produit des densités marginales presque partout. Soient maintenant <span class="math inline">\(x\)</span> et <span class="math inline">\(y\)</span> dans <span class="math inline">\(]R/\sqrt{2},R[\)</span>. On a <span class="math inline">\(x^2+y^2&gt;R^2\)</span>, donc <span class="math inline">\(f_{X,Y}(x,y)=0\)</span>. Les deux marginales <span class="math inline">\(f_X(x)\)</span> et <span class="math inline">\(f_Y(y)\)</span> sont strictement positives pour ces valeurs. Le produit des marginales diffère ainsi de la densité jointe sur un carré d’aire positive. Les variables <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span> sont donc dépendantes.</p>
 </section>
 <section id="produit-et-covariance" class="level4">
 <h4 class="anchored" data-anchor-id="produit-et-covariance">3. Produit et covariance</h4>
@@ -651,7 +740,7 @@ f_X(x)&amp;=\frac1{\pi R^2}\int_{-s(x)}^{s(x)} dy\\
 <p><span class="math display">\[
 h(r,\theta)=(r\cos\theta,r\sin\theta).
 \]</span></p>
-<p>Elle est bijective sur l’intérieur du disque privé du rayon d’angle <span class="math inline">\(0\)</span>. Le rayon et le bord du disque ont une aire nulle. Notons <span class="math inline">\(J_h(r,\theta)\)</span> la matrice jacobienne de <span class="math inline">\(h\)</span>.</p>
+<p>Chaque point à l’intérieur du disque, hors du rayon d’angle <span class="math inline">\(0\)</span>, a une seule distance <span class="math inline">\(r\)</span> à l’origine et un seul angle <span class="math inline">\(\theta\)</span> dans l’intervalle choisi. C’est la bijection utilisée pour intégrer. Le rayon et le bord du disque ont une aire nulle. Notons <span class="math inline">\(J_h(r,\theta)\)</span> la matrice jacobienne de <span class="math inline">\(h\)</span>.</p>
 <p><span class="math display">\[
 \begin{aligned}
 &amp;J_h(r,\theta)\\
@@ -661,33 +750,39 @@ h(r,\theta)=(r\cos\theta,r\sin\theta).
 \end{pmatrix}.
 \end{aligned}
 \]</span></p>
-<p>Son déterminant vaut <span class="math inline">\(r\)</span>. En coordonnées polaires, le produit des coordonnées vaut <span class="math inline">\(r^2\cos\theta\sin\theta\)</span>. Après multiplication par le jacobien et la densité, on peut séparer l’intégrale en une partie radiale et une partie angulaire. Les deux intégrandes sont bornés sur des intervalles de longueur finie. Notons <span class="math inline">\(A\)</span> l’intégrale angulaire.</p>
+<p>Le déterminant vaut <span class="math inline">\(r(\cos^2\theta+\sin^2\theta)=r\)</span>. Il est strictement positif sur le domaine choisi. Le théorème de transfert donne l’intégrale de <span class="math inline">\(xyf_{X,Y}(x,y)\)</span> sur le disque. En coordonnées polaires, <span class="math inline">\(xy\)</span> devient <span class="math inline">\(r^2\cos\theta\sin\theta\)</span>. Le déterminant ajoute un facteur <span class="math inline">\(r\)</span>. On obtient donc un facteur radial <span class="math inline">\(r^3\)</span> et un facteur angulaire <span class="math inline">\(\cos\theta\sin\theta\)</span>. Ils sont bornés sur des intervalles de longueur finie, ce qui permet de séparer leurs intégrales.</p>
+<p>Notons <span class="math inline">\(A\)</span> l’intégrale angulaire. On a</p>
 <p><span class="math display">\[
 \begin{aligned}
 A&amp;=\int_0^{2\pi}\cos\theta\sin\theta\,d\theta\\
 &amp;=\left[\frac{\sin^2\theta}{2}\right]_0^{2\pi}=0.
 \end{aligned}
 \]</span></p>
-<p>Le théorème de transfert et le changement de variables donnent alors</p>
+<p>L’intégrale radiale vaut <span class="math inline">\(\int_0^R r^3\,dr=[r^4/4]_0^R=R^4/4\)</span>. On peut maintenant évaluer l’espérance du produit.</p>
 <p><span class="math display">\[
 \begin{aligned}
-\mathbb E[XY]&amp;=\frac{A}{\pi R^2}\int_0^R r^3\,dr\\
-&amp;=0.
+\mathbb E[XY]&amp;=\frac{1}{\pi R^2}\frac{R^4}{4}\,A=0.
 \end{aligned}
 \]</span></p>
-<p>Comme les deux espérances marginales valent zéro, on obtient <span class="math inline">\(\operatorname{Cov}(X,Y)=0\)</span>. On a donc ici deux variables dépendantes de covariance nulle.</p>
+<p>Les espérances marginales valent zéro. Dans la formule de covariance, le produit de ces espérances vaut donc zéro, tout comme <span class="math inline">\(\mathbb E[XY]\)</span>. Ainsi, <span class="math inline">\(\operatorname{Cov}(X,Y)=0\)</span>. On a ici deux variables dépendantes de covariance nulle.</p>
 </section>
 <section id="densité-de-la-distance-à-lorigine" class="level4">
 <h4 class="anchored" data-anchor-id="densité-de-la-distance-à-lorigine">4. Densité de la distance à l’origine</h4>
-<p>Soit <span class="math inline">\(\varphi:\mathbb R\to\mathbb R\)</span> une fonction continue et bornée. La variable <span class="math inline">\(\varphi(U)\)</span> est intégrable. Dans les coordonnées polaires définies à la question précédente, <span class="math inline">\(U\)</span> vaut <span class="math inline">\(r\)</span>. La fonction <span class="math inline">\(\varphi(r)r\)</span> est bornée pour <span class="math inline">\(0\le r\le R\)</span>. Elle est donc intégrable sur le domaine de coordonnées polaires. L’intégration en <span class="math inline">\(\theta\)</span> donne le facteur <span class="math inline">\(2\pi\)</span>, d’où</p>
+<p>Soit <span class="math inline">\(\varphi:\mathbb R\to\mathbb R\)</span> une fonction continue et bornée. La variable <span class="math inline">\(\varphi(U)\)</span> est intégrable. Le théorème de transfert donne une intégrale sur <span class="math inline">\(D_R\)</span>. Dans les coordonnées polaires définies à la question précédente, la distance <span class="math inline">\(\sqrt{x^2+y^2}\)</span> vaut <span class="math inline">\(r\)</span>. L’intégrande <span class="math inline">\(\varphi(r)r\)</span> est borné pour <span class="math inline">\(0\le r\le R\)</span>. Il est donc intégrable sur le domaine de coordonnées polaires.</p>
 <p><span class="math display">\[
 \begin{aligned}
-&amp;\mathbb E[\varphi(U)]\\
-&amp;=\frac{2\pi}{\pi R^2}\int_0^R\varphi(r)r\,dr\\
-&amp;=\int_0^R\varphi(r)\frac{2r}{R^2}\,dr.
+&amp;\pi R^2\mathbb E[\varphi(U)]\\
+&amp;=\iint_{D_R}\varphi\!\left(\sqrt{x^2+y^2}\right)\,dx\,dy\\
+&amp;=\int_0^R\int_0^{2\pi}\varphi(r)r\,d\theta\,dr\\
+&amp;=2\pi\int_0^R\varphi(r)r\,dr.
 \end{aligned}
 \]</span></p>
-<p>Cette identité vaut pour toute fonction test <span class="math inline">\(\varphi\)</span>. La densité de <span class="math inline">\(U\)</span> vaut donc <span class="math inline">\(2r/R^2\)</span> pour <span class="math inline">\(r\in[0,R]\)</span> et zéro ailleurs.</p>
+<p>Le facteur <span class="math inline">\(2\pi\)</span> vient de l’intégration en <span class="math inline">\(\theta\)</span>. En divisant par <span class="math inline">\(\pi R^2\)</span>, on retrouve l’espérance sous la forme voulue.</p>
+<p><span class="math display">\[
+\mathbb E[\varphi(U)]
+=\int_0^R\varphi(r)\frac{2r}{R^2}\,dr.
+\]</span></p>
+<p>La fonction <span class="math inline">\(2r/R^2\)</span> sur <span class="math inline">\([0,R]\)</span>, prolongée par zéro ailleurs, est positive ou nulle et intégrable car elle est bornée sur cet intervalle. Sa masse vaut <span class="math inline">\(1\)</span>, comme on le voit en prenant <span class="math inline">\(\varphi=1\)</span>. L’identité vaut pour toute fonction test <span class="math inline">\(\varphi\)</span>. Cette fonction est donc la densité de <span class="math inline">\(U\)</span>.</p>
 
 
 </section>
