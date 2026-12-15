@@ -1,0 +1,400 @@
+---
+pagetitle: "Vecteurs aléatoires discrets et continus — Exercices 5 à 9"
+---
+
+[Enseignement · ENSAI 1re année](../../ensai1A.qmd){.td-course-link}
+
+# 6. Vecteurs aléatoires discrets et continus
+
+[Exercices 1 à 4](VectAleaDis-1-4.qmd)
+
+## Exercice 5
+
+Soit $c\in\mathbb R$. Pour tout couple $(x,y)\in\mathbb R^2$, on définit
+
+$$
+f(x,y)=
+\begin{cases}
+c+2xy, & (x,y)\in[0,1]^2,\\
+0, & \text{ailleurs}.
+\end{cases}
+$$
+
+1. Déterminer $c$ pour que $f$ soit une densité de probabilité.
+2. Soit $(X,Y)$ un vecteur aléatoire de densité $f$ pour cette valeur de $c$. Les variables $X$ et $Y$ sont-elles indépendantes ? Expliquer pourquoi elles ont la même loi marginale et déterminer cette loi.
+3. Calculer la fonction de répartition de $(X,Y)$.
+
+### Correction Exercice 5
+
+::: {.td-method}
+**Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.
+:::
+
+**Valeurs possibles.** Le vecteur $(X,Y)$ prend ses valeurs dans $[0,1]^2$ presque sûrement. Chaque coordonnée prend donc ses valeurs dans $[0,1]$. Une fois la densité normalisée, tout rectangle de surface positive dans ce carré aura une probabilité strictement positive.
+
+#### 1. Normalisation de la densité
+
+Soient $x$ et $y$ les coordonnées d’un point de $[0,1]^2$. Comme $0\le 2xy\le 2$, on a $|f(x,y)|\le |c|+2$. La fonction $f$ est bornée et nulle hors d’un carré de surface finie. Elle est donc intégrable. On calcule sa masse totale.
+
+$$
+\int_0^1\int_0^1 (c+2xy)\,dy\,dx
+=\int_0^1(c+x)\,dx
+=c+\frac12.
+$$
+
+Pour que cette masse vaille $1$, il faut $c=1/2$. Avec cette valeur, $f$ est positive ou nulle partout. C’est donc bien une densité.
+
+#### 2. Lois marginales et indépendance
+
+Pour tout $(x,y)\in\mathbb R^2$, on a $f(x,y)=f(y,x)$. Échanger les coordonnées laisse donc la loi jointe inchangée. En particulier, $X$ et $Y$ ont la même loi.
+
+Soit $x\in[0,1]$. On fixe cette valeur et on intègre sur les valeurs $y\in[0,1]$. L’intégrande est borné par $5/2$ sur cet intervalle de longueur finie.
+
+$$
+f_X(x)=\int_0^1\left(\frac12+2xy\right)dy=\frac12+x.
+$$
+
+Pour $y\in[0,1]$, on a de même $f_Y(y)=1/2+y$. Chaque densité marginale est nulle en dehors de $[0,1]$.
+
+Soient maintenant $x,y\in[0,1]$. Pour tester l’indépendance, on compare la densité jointe au produit des densités marginales.
+
+$$
+f(x,y)-f_X(x)f_Y(y)=\left(x-\frac12\right)\left(y-\frac12\right).
+$$
+
+Cette différence est strictement positive sur le carré $]1/2,1[^2$, qui est de surface positive. L’égalité nécessaire à l’indépendance échoue donc sur ce carré. Les variables $X$ et $Y$ sont dépendantes.
+
+#### 3. Fonction de répartition jointe
+
+Soient $s,t\in\mathbb R$ deux seuils. On cherche $F_{X,Y}(s,t)=\mathbb P(X\le s,\ Y\le t)$. Posons
+
+$$
+a=\min(1,\max(0,s)),\qquad b=\min(1,\max(0,t)).
+$$
+
+Les bornes $a$ et $b$ ramènent les seuils dans $[0,1]$. Si $s\le0$ ou $t\le0$, la probabilité est nulle. Dans les autres cas, on intègre sur $[0,a]\times[0,b]$. Dans les deux cas, on peut écrire la même formule. La densité est intégrable sur ce rectangle puisqu’elle est bornée.
+
+$$
+\begin{aligned}
+F_{X,Y}(s,t)
+&=\int_0^a\int_0^b\left(\frac12+2xy\right)dy\,dx\\
+&=\int_0^a\left(\frac b2+xb^2\right)dx
+=\frac{ab}{2}+\frac{a^2b^2}{2}.
+\end{aligned}
+$$
+
+Par exemple, si $s,t\ge1$, alors $a=b=1$ et la formule donne $1$.
+
+## Exercice 6
+
+Soient $a,b>0$ et $c\in\mathbb R$. Pour tout $(x,y)\in\mathbb R^2$, on définit
+
+$$
+f(x,y)=
+\begin{cases}
+c(x+y), & (x,y)\in[0,a]\times[0,b],\\
+0, & \text{ailleurs}.
+\end{cases}
+$$
+
+1. Déterminer $c$ pour que $f$ soit une densité de probabilité.
+2. Soit $(X,Y)$ un vecteur aléatoire de densité $f$ pour cette valeur de $c$. Soient $p,q\in\mathbb N$, avec $\mathbb N=\{0,1,2,\ldots\}$. Justifier que $X^pY^q$ est intégrable et calculer son espérance.
+3. En déduire la matrice de variance-covariance de $(X,Y)$ pour $a=1$ et $b=2$.
+
+### Correction Exercice 6
+
+::: {.td-method}
+**Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.
+:::
+
+**Valeurs possibles.** Le couple $(X,Y)$ prend ses valeurs dans $[0,a]\times[0,b]$ presque sûrement. On a donc $0\le X\le a$ et $0\le Y\le b$ presque sûrement.
+
+#### 1. Normalisation de la densité
+
+Soient $x\in[0,a]$ et $y\in[0,b]$. On a $|c(x+y)|\le |c|(a+b)$. La fonction $f$ est donc intégrable puisqu’elle est bornée et nulle hors d’un rectangle de surface finie.
+
+$$
+\begin{aligned}
+\int_0^a\int_0^b c(x+y)\,dy\,dx
+&=c\int_0^a\left(bx+\frac{b^2}{2}\right)dx\\
+&=c\,\frac{ab(a+b)}2.
+\end{aligned}
+$$
+
+La masse totale vaut $1$ exactement pour $c=2/[ab(a+b)]$. Cette constante est positive. Elle donne une fonction $f$ positive ou nulle, donc une densité de probabilité.
+
+#### 2. Moments mixtes
+
+Soient $p,q\in\mathbb N$. On a $0\le X^pY^q\le a^p b^q$ presque sûrement. La variable $X^pY^q$ est donc intégrable. Dans l’intégrale du théorème de transfert, $x$ parcourt $[0,a]$ et $y$ parcourt $[0,b]$. On sépare les deux termes obtenus en développant $x^py^q(x+y)$.
+
+$$
+\begin{aligned}
+\mathbb E[X^pY^q]
+&=c\int_0^a\int_0^b x^py^q(x+y)\,dy\,dx\\
+&=c\left(\frac{a^{p+2}b^{q+1}}{(p+2)(q+1)}
++\frac{a^{p+1}b^{q+2}}{(p+1)(q+2)}\right)\\
+&=\frac{2a^p b^q}{a+b}\left(
+\frac{a}{(p+2)(q+1)}+\frac{b}{(p+1)(q+2)}
+\right).
+\end{aligned}
+$$
+
+#### 3. Matrice de variance-covariance
+
+On fixe maintenant $a=1$ et $b=2$. La formule précédente donne les moments utilisés dans la matrice.
+
+| $(p,q)$ | Moment | Valeur |
+|:---:|:---:|:---:|
+| $(1,0)$ | $\mathbb E[X]$ | $5/9$ |
+| $(0,1)$ | $\mathbb E[Y]$ | $11/9$ |
+| $(2,0)$ | $\mathbb E[X^2]$ | $7/18$ |
+| $(0,2)$ | $\mathbb E[Y^2]$ | $16/9$ |
+| $(1,1)$ | $\mathbb E[XY]$ | $2/3$ |
+
+On calcule les deux variances, puis la covariance.
+
+$$
+\begin{aligned}
+\operatorname{Var}(X)
+&=\mathbb E[X^2]-(\mathbb E[X])^2=\frac{13}{162},\\
+\operatorname{Var}(Y)
+&=\mathbb E[Y^2]-(\mathbb E[Y])^2=\frac{23}{81},\\
+\operatorname{Cov}(X,Y)
+&=\mathbb E[XY]-\mathbb E[X]\mathbb E[Y]=-\frac1{81}.
+\end{aligned}
+$$
+
+Dans l’ordre $X,Y$, on obtient
+
+$$
+\begin{pmatrix}
+\dfrac{13}{162} & -\dfrac1{81}\\[4pt]
+-\dfrac1{81} & \dfrac{23}{81}
+\end{pmatrix}.
+$$
+
+## Exercice 7
+
+Soit $c\in\mathbb R$. Pour tout triplet $(x,y,z)\in\mathbb R^3$, on définit
+
+$$
+f(x,y,z)=
+\begin{cases}
+c\,e^{-x-y-3z}, & x,y,z>0,\\
+0, & \text{ailleurs}.
+\end{cases}
+$$
+
+1. Déterminer $c$ pour que $f$ soit une densité de probabilité.
+2. Soit $(X,Y,Z)$ un vecteur aléatoire de densité $f$ pour cette valeur de $c$. Les trois variables sont-elles indépendantes ? Reconnaître leurs lois à partir de la densité jointe.
+3. Posons $T=X/(X+Y)$ et $U=X+Y$. Déterminer la densité de $(T,U)$. En déduire les lois de $T$ et de $U$, puis montrer leur indépendance.
+
+### Correction Exercice 7
+
+::: {.td-method}
+**Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.
+:::
+
+**Valeurs possibles.** Chacune des variables $X$, $Y$ et $Z$ prend ses valeurs dans $]0,+\infty[$. En particulier, $U=X+Y>0$ et $0<T=X/(X+Y)<1$ presque sûrement.
+
+#### 1. Normalisation de la densité
+
+Soient $x,y,z>0$. Les facteurs $e^{-x}$, $e^{-y}$ et $3e^{-3z}$ sont les densités des lois exponentielles de taux $1$, $1$ et $3$ sur la demi-droite positive. Leur produit est intégrable et de masse $1$ par Tonelli. Comme $f$ vaut $c/3$ fois ce produit sur le domaine, sa masse totale vaut $c/3$. La valeur $c=3$ donne une fonction positive ou nulle de masse $1$.
+
+#### 2. Lois et indépendance de $X$, $Y$ et $Z$
+
+Soit $r\in\mathbb R$. Notons $g_1(r)=e^{-r}\mathbf 1_{\{r>0\}}$ et $g_3(r)=3e^{-3r}\mathbf 1_{\{r>0\}}$, où $\mathbf 1_{\{r>0\}}$ vaut $1$ si $r>0$ et $0$ sinon. Pour tout $(x,y,z)\in\mathbb R^3$, on a
+
+$$
+f(x,y,z)=g_1(x)g_1(y)g_3(z).
+$$
+
+Les trois facteurs sont des densités, ce qui établit l’indépendance mutuelle. Les variables $X$ et $Y$ suivent chacune la loi exponentielle de taux $1$, et $Z$ suit la loi exponentielle de taux $3$.
+
+#### 3. Densité et indépendance de $T$ et $U$
+
+Soient $x,y>0$. On note $t=x/(x+y)$ et $u=x+y$. Réciproquement, pour chaque $t\in]0,1[$ et chaque $u>0$, les seules coordonnées compatibles sont
+
+$$
+x=tu,\qquad y=(1-t)u.
+$$
+
+Elles sont toutes deux strictement positives. Le changement de coordonnées est donc bijectif entre $]0,+\infty[^2$ et $]0,1[\times]0,+\infty[$. L’application et son inverse sont de classe $\mathcal C^1$ sur leurs domaines. Notons $J(t,u)$ le déterminant jacobien de l’inverse.
+
+$$
+J(t,u)=
+\begin{vmatrix}
+u & t\\
+-u & 1-t
+\end{vmatrix}
+=u.
+$$
+
+La densité de $(X,Y)$ vaut $e^{-x-y}$ sur le quadrant positif, par indépendance. Pour $0<t<1$ et $u>0$, la formule de changement de variables donne
+
+$$
+f_{T,U}(t,u)=e^{-(tu+(1-t)u)}|J(t,u)|=u e^{-u}.
+$$
+
+La densité est nulle en dehors de ce domaine. Sur leurs domaines respectifs, le facteur constant $1$ est la densité uniforme sur $]0,1[$ et le facteur $u e^{-u}$ est la densité Gamma de forme $2$ et de taux $1$. Chaque facteur vaut zéro hors de son domaine. Leur produit est la densité jointe sur tout le plan. Ainsi, $T$ est uniforme sur $]0,1[$, $U$ suit une loi Gamma, et les deux variables sont indépendantes.
+
+## Exercice 8
+
+Soient $X$ et $Y$ deux variables aléatoires indépendantes suivant chacune une loi exponentielle de taux $\lambda>0$. On pose $U=X+Y$ et $V=X/Y$.
+
+1. Donner la densité de $(X,Y)$.
+2. Pour $x,y>0$, soit $h(x,y)=(x+y,x/y)$. Déterminer l’image de $h$ sous la forme $I_1\times I_2$. Montrer que $h$ est bijective sur cette image, donner son inverse et calculer le déterminant jacobien de l’inverse.
+3. Déterminer la densité de $(U,V)$ par changement de variables. Caractériser la loi de $U$ et montrer que $U$ et $V$ sont indépendantes.
+
+### Correction Exercice 8
+
+::: {.td-method}
+**Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.
+:::
+
+**Valeurs possibles.** $X$ et $Y$ prennent leurs valeurs dans $]0,+\infty[$. Le quotient $V$ est défini puisque $Y>0$ presque sûrement. La somme $U$ et le quotient $V$ sont strictement positifs. La question 2 montre que tout couple de réels strictement positifs peut être obtenu en faisant varier les valeurs de $X$ et de $Y$.
+
+#### 1. Densité jointe de $X$ et $Y$
+
+Soient $x,y>0$. Par indépendance, la densité jointe est le produit des densités exponentielles.
+
+$$
+f_{X,Y}(x,y)=\lambda e^{-\lambda x}\lambda e^{-\lambda y}
+=\lambda^2e^{-\lambda(x+y)}.
+$$
+
+Elle vaut zéro si $x\le0$ ou $y\le0$.
+
+#### 2. Changement de coordonnées et jacobien
+
+Soient $x,y>0$. Posons $u=x+y$ et $v=x/y$. On a $u>0$ et $v>0$. Réciproquement, soient $u,v>0$. De $x=vy$ et $x+y=u$, on déduit l’unique solution
+
+$$
+(x,y)=h^{-1}(u,v)
+=\left(\frac{uv}{1+v},\frac{u}{1+v}\right).
+$$
+
+Les deux coordonnées sont strictement positives, donc $I_1=I_2=]0,+\infty[$. L’application $h$ et son inverse sont de classe $\mathcal C^1$ sur leurs domaines. Notons $J(u,v)$ le déterminant jacobien de l’inverse.
+
+$$
+J(u,v)=
+\begin{vmatrix}
+\dfrac{v}{1+v} & \dfrac{u}{(1+v)^2}\\[6pt]
+\dfrac{1}{1+v} & -\dfrac{u}{(1+v)^2}
+\end{vmatrix}
+=-\frac{u}{(1+v)^2}.
+$$
+
+#### 3. Densité et indépendance de $U$ et $V$
+
+Soient $u,v>0$. En évaluant la densité jointe au point $h^{-1}(u,v)$, la somme des coordonnées vaut $u$. On multiplie cette densité par $|J(u,v)|$.
+
+$$
+f_{U,V}(u,v)=\lambda^2 u e^{-\lambda u}\,\frac{1}{(1+v)^2}.
+$$
+
+La densité jointe est nulle si $u\le0$ ou $v\le0$. Le premier facteur, prolongé par zéro pour $u\le0$, est la densité Gamma de forme $2$ et de taux $\lambda$. Le second facteur est positif et intégrable sur $]0,+\infty[$. Il est borné par $1$ près de zéro et par $v^{-2}$ pour $v\ge1$. Sa masse vaut
+
+$$
+\int_0^{+\infty}\frac{dv}{(1+v)^2}
+=\left[-\frac1{1+v}\right]_0^{+\infty}=1.
+$$
+
+Après prolongement par zéro pour $v\le0$, c’est une densité. La densité jointe se factorise donc en deux densités sur tout le plan. Cela établit l’indépendance et donne les marginales. La variable $U$ suit la loi Gamma indiquée, et $V$ a pour densité $(1+v)^{-2}$ sur $]0,+\infty[$, la loi de Pareto de type II de forme et d’échelle égales à $1$.
+
+## Exercice 9
+
+Soient $X$ et $Y$ deux variables aléatoires indépendantes de loi uniforme sur $]0,1[$. Posons $S=X+Y$, $D=X-Y$ et $R=X/Y$. Soit $t\in\mathbb R$.
+
+1. Montrer que $S$ a pour densité
+
+   $$
+   f_S(t)=
+   \begin{cases}
+   t, & 0<t\le1,\\
+   2-t, & 1<t<2,\\
+   0, & \text{ailleurs}.
+   \end{cases}
+   $$
+
+2. Montrer que $D$ a pour densité
+
+   $$
+   f_D(t)=
+   \begin{cases}
+   1+t, & -1<t\le0,\\
+   1-t, & 0<t<1,\\
+   0, & \text{ailleurs}.
+   \end{cases}
+   $$
+
+3. Montrer que $R$ a pour densité
+
+   $$
+   f_R(t)=
+   \begin{cases}
+   1/2, & 0<t\le1,\\
+   1/(2t^2), & t>1,\\
+   0, & \text{ailleurs}.
+   \end{cases}
+   $$
+
+### Correction Exercice 9
+
+::: {.td-method}
+**Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.
+:::
+
+**Valeurs possibles.** $X$ et $Y$ prennent leurs valeurs dans $]0,1[$. La somme $S$ prend ses valeurs dans $]0,2[$, et la différence $D$ dans $]-1,1[$. Comme $Y>0$ presque sûrement, le rapport $R$ est défini et prend ses valeurs dans $]0,+\infty[$. On retrouve ces intervalles dans les calculs qui suivent.
+
+On utilise la méthode de la fonction test. Soit $\varphi:\mathbb R\to\mathbb R$ une fonction continue et bornée. On calcule l’espérance de $\varphi(S)$, $\varphi(D)$ ou $\varphi(R)$ et on l’écrit sous la forme d’une intégrale en $t$, la coordonnée de la variable étudiée. Le facteur qui multiplie $\varphi(t)$ donne la densité lorsque cette identité vaut pour toute fonction test.
+
+La densité jointe de $(X,Y)$ vaut $1$ sur $]0,1[^2$ et $0$ ailleurs. Toutes les espérances de fonctions tests ci-dessous existent puisque $\varphi$ est bornée. Les intégrales correspondantes sur le carré sont absolument convergentes. On peut donc appliquer le théorème de transfert puis changer l’ordre d’intégration après le changement de variable.
+
+#### 1. Densité de la somme
+
+Fixons $x\in]0,1[$. Pour $y\in]0,1[$, posons $t=x+y$. On a $y=t-x$ et la dérivée de $y$ par rapport à $t$ vaut $1$. À présent, fixons $t$. La condition $0<y<1$ donne $t-1<x<t$. En tenant compte de $0<x<1$, les valeurs possibles de $x$ vérifient
+
+$$
+\max(0,t-1)<x<\min(1,t).
+$$
+
+Pour $0<t\le1$, cet intervalle a pour longueur $t$. Pour $1<t<2$, sa longueur vaut $2-t$. En dehors de $]0,2[$, l’intervalle est vide. En partant de $\mathbb E[\varphi(S)]=\int_0^1\int_0^1\varphi(x+y)\,dy\,dx$, on obtient
+
+$$
+\mathbb E[\varphi(S)]
+=\int_0^1\varphi(t)t\,dt+\int_1^2\varphi(t)(2-t)\,dt.
+$$
+
+On retrouve la densité de la somme annoncée dans l’énoncé.
+
+#### 2. Densité de la différence
+
+Fixons $x\in]0,1[$. Pour $y\in]0,1[$, posons $t=x-y$. On a $y=x-t$. La valeur absolue de la dérivée de $y$ par rapport à $t$ vaut $1$. Pour $t$ fixé, la condition $0<y<1$ donne $t<x<t+1$. Avec $0<x<1$, on obtient
+
+$$
+\max(0,t)<x<\min(1,t+1).
+$$
+
+Cet intervalle a pour longueur $1+t$ si $-1<t\le0$, et $1-t$ si $0<t<1$. Il est vide en dehors de $]-1,1[$. En partant de $\mathbb E[\varphi(D)]=\int_0^1\int_0^1\varphi(x-y)\,dy\,dx$, on obtient
+
+$$
+\mathbb E[\varphi(D)]
+=\int_{-1}^{0}\varphi(t)(1+t)\,dt+\int_0^1\varphi(t)(1-t)\,dt.
+$$
+
+On retrouve la densité de la différence annoncée dans l’énoncé.
+
+#### 3. Densité du rapport
+
+Fixons $x\in]0,1[$. Pour $y\in]0,1[$, posons $t=x/y$. Alors $t>x$ et $y=x/t$. La valeur absolue de la dérivée de $y$ par rapport à $t$ est $x/t^2$. Pour $t>0$ fixé, les valeurs possibles de $x$ vérifient $0<x<\min(1,t)$.
+
+En partant de $\mathbb E[\varphi(R)]=\int_0^1\int_0^1\varphi(x/y)\,dy\,dx$, on obtient
+
+$$
+\mathbb E[\varphi(R)]
+=\int_0^{+\infty}\varphi(t)
+\left(\int_0^{\min(1,t)}\frac{x}{t^2}\,dx\right)dt.
+$$
+
+Pour chaque $t>0$, l’intégrande en $x$ est borné sur un intervalle de longueur finie. Son intégrale vaut $\min(1,t)^2/(2t^2)$. Cela donne $1/2$ pour $0<t\le1$ et $1/(2t^2)$ pour $t>1$. Pour $t\le0$, la densité est nulle. On retrouve ainsi la densité du rapport annoncée dans l’énoncé.
