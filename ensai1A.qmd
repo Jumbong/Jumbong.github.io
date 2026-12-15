@@ -89,6 +89,7 @@ Exercices corrigés des travaux dirigés. Les corrections sont mises en ligne ap
 - [Exercice 7](1A/VecteursAleatoiresDiscrests/VectAleaDis-5-9.qmd#exercice-7)
 - [Exercice 8](1A/VecteursAleatoiresDiscrests/VectAleaDis-5-9.qmd#exercice-8)
 - [Exercice 9](1A/VecteursAleatoiresDiscrests/VectAleaDis-5-9.qmd#exercice-9)
+- [Exercice 10](1A/VecteursAleatoiresDiscrests/VectAleaDis-5-9.qmd#exercice-10)
 
 :::
 ::::

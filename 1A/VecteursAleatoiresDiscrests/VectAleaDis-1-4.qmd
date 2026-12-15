@@ -268,4 +268,4 @@ $$
 
 Lorsque le total reste aléatoire, on écrit $\mathbb E[Y\mid S]=S\mu/(\lambda+\mu)$, avec $S=X+Y$.
 
-[Exercices 5 à 9](VectAleaDis-5-9.qmd)
+[Exercices 5 à 10](VectAleaDis-5-9.qmd)

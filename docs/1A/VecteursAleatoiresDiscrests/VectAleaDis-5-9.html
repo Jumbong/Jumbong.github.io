@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Vecteurs aléatoires discrets et continus — Exercices 5 à 9 – Junior Jumbong</title>
+<title>Vecteurs aléatoires discrets et continus — Exercices 5 à 10 – Junior Jumbong</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -169,6 +169,7 @@ window.Quarto = {
   <li><a href="#exercice-7" id="toc-exercice-7" class="nav-link" data-scroll-target="#exercice-7">Exercice 7</a></li>
   <li><a href="#exercice-8" id="toc-exercice-8" class="nav-link" data-scroll-target="#exercice-8">Exercice 8</a></li>
   <li><a href="#exercice-9" id="toc-exercice-9" class="nav-link" data-scroll-target="#exercice-9">Exercice 9</a></li>
+  <li><a href="#exercice-10" id="toc-exercice-10" class="nav-link" data-scroll-target="#exercice-10">Exercice 10</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -537,6 +538,88 @@ g(t)&amp;=\int_0^{\min(1,t)}\frac{x}{t^2}\,dx\\
 \mathbb E[\varphi(R)]=\int_0^{+\infty}\varphi(t)g(t)\,dt.
 \]</span></p>
 <p>On prolonge <span class="math inline">\(g\)</span> par zéro pour <span class="math inline">\(t\le0\)</span>. Pour <span class="math inline">\(0&lt;t\le1\)</span>, on a <span class="math inline">\(g(t)=1/2\)</span>. Pour <span class="math inline">\(t&gt;1\)</span>, on a <span class="math inline">\(g(t)=1/(2t^2)\)</span>. On retrouve ainsi la densité du rapport annoncée dans l’énoncé.</p>
+</section>
+</section>
+</section>
+<section id="exercice-10" class="level2">
+<h2 class="anchored" data-anchor-id="exercice-10">Exercice 10</h2>
+<p>Soit <span class="math inline">\(R&gt;0\)</span>. Le vecteur aléatoire <span class="math inline">\((X,Y)\)</span> suit la loi uniforme sur le disque centré à l’origine et de rayon <span class="math inline">\(R\)</span>.</p>
+<ol type="1">
+<li>Donner une densité de <span class="math inline">\((X,Y)\)</span>.</li>
+<li>Déterminer les densités marginales de <span class="math inline">\(X\)</span> et de <span class="math inline">\(Y\)</span>, puis calculer leurs espérances. Les variables <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span> sont-elles indépendantes ?</li>
+<li>Calculer <span class="math inline">\(\mathbb E[XY]\)</span> en passant en coordonnées polaires. En déduire que <span class="math inline">\(\operatorname{Cov}(X,Y)=0\)</span>.</li>
+<li>Soit <span class="math inline">\(U=\sqrt{X^2+Y^2}\)</span> la distance du point <span class="math inline">\((X,Y)\)</span> à l’origine. Déterminer la densité de <span class="math inline">\(U\)</span>.</li>
+</ol>
+<section id="correction-exercice-10" class="level3">
+<h3 class="anchored" data-anchor-id="correction-exercice-10">Correction Exercice 10</h3>
+<div class="td-method">
+<p><strong>Avant de résoudre l’exercice.</strong> Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.</p>
+</div>
+<p><strong>Valeurs possibles.</strong> Notons <span class="math inline">\(D_R\)</span> le disque de centre <span class="math inline">\(0\)</span> et de rayon <span class="math inline">\(R\)</span>. Le couple <span class="math inline">\((X,Y)\)</span> prend ses valeurs dans <span class="math inline">\(D_R\)</span>. Chaque coordonnée prend ses valeurs dans <span class="math inline">\([-R,R]\)</span>, avec la contrainte commune <span class="math inline">\(X^2+Y^2\le R^2\)</span>. La distance <span class="math inline">\(U\)</span> prend ses valeurs dans <span class="math inline">\([0,R]\)</span>.</p>
+<section id="densité-jointe" class="level4">
+<h4 class="anchored" data-anchor-id="densité-jointe">1. Densité jointe</h4>
+<p>Soit <span class="math inline">\((x,y)\in\mathbb R^2\)</span>. La densité est constante sur le disque et vaut zéro ailleurs. Comme le disque a une aire finie <span class="math inline">\(\pi R^2\)</span>, une telle fonction est intégrable. Pour avoir une masse totale égale à <span class="math inline">\(1\)</span>, on prend</p>
+<p><span class="math display">\[
+f_{X,Y}(x,y)=\frac{1}{\pi R^2}
+\qquad \text{sur } D_R.
+\]</span></p>
+</section>
+<section id="lois-marginales-espérances-et-indépendance" class="level4">
+<h4 class="anchored" data-anchor-id="lois-marginales-espérances-et-indépendance">2. Lois marginales, espérances et indépendance</h4>
+<p>Soit <span class="math inline">\(x\in[-R,R]\)</span>. Posons <span class="math inline">\(s(x)=\sqrt{R^2-x^2}\)</span>. Quand on fixe la première coordonnée à <span class="math inline">\(x\)</span>, la seconde coordonnée <span class="math inline">\(y\)</span> parcourt l’intervalle <span class="math inline">\([-s(x),s(x)]\)</span>. La densité jointe est constante sur cet intervalle de longueur finie. On peut l’intégrer pour obtenir</p>
+<p><span class="math display">\[
+\begin{aligned}
+f_X(x)&amp;=\frac1{\pi R^2}\int_{-s(x)}^{s(x)} dy\\
+&amp;=\frac{2\sqrt{R^2-x^2}}{\pi R^2}.
+\end{aligned}
+\]</span></p>
+<p>Pour <span class="math inline">\(|x|&gt;R\)</span>, on a <span class="math inline">\(f_X(x)=0\)</span>. Échanger les coordonnées laisse le disque et la densité jointe inchangés. Pour tout <span class="math inline">\(y\in\mathbb R\)</span>, la densité de <span class="math inline">\(Y\)</span> est donc <span class="math inline">\(f_Y(y)=f_X(y)\)</span>.</p>
+<p>On a <span class="math inline">\(|X|\le R\)</span> et <span class="math inline">\(|Y|\le R\)</span>. Les deux variables sont donc intégrables. Leurs densités sont paires, ce qui donne <span class="math inline">\(\mathbb E[X]=\mathbb E[Y]=0\)</span>.</p>
+<p>Soient maintenant <span class="math inline">\(x\)</span> et <span class="math inline">\(y\)</span> dans <span class="math inline">\(]R/\sqrt{2},R[\)</span>. On a <span class="math inline">\(x^2+y^2&gt;R^2\)</span>, donc <span class="math inline">\(f_{X,Y}(x,y)=0\)</span>. Chaque densité marginale est pourtant strictement positive à la valeur correspondante. Le produit des marginales diffère ainsi de la densité jointe sur un rectangle d’aire positive. Les variables <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span> sont donc dépendantes.</p>
+</section>
+<section id="produit-et-covariance" class="level4">
+<h4 class="anchored" data-anchor-id="produit-et-covariance">3. Produit et covariance</h4>
+<p>Le produit <span class="math inline">\(XY\)</span> est intégrable puisque <span class="math inline">\(|XY|\le R^2\)</span>. Soient <span class="math inline">\(r\in]0,R[\)</span> la distance à l’origine et <span class="math inline">\(\theta\in]0,2\pi[\)</span> l’angle. Le passage en coordonnées polaires est donné par l’application</p>
+<p><span class="math display">\[
+h(r,\theta)=(r\cos\theta,r\sin\theta).
+\]</span></p>
+<p>Elle est bijective sur l’intérieur du disque privé du rayon d’angle <span class="math inline">\(0\)</span>. Le rayon et le bord du disque ont une aire nulle. Notons <span class="math inline">\(J_h(r,\theta)\)</span> la matrice jacobienne de <span class="math inline">\(h\)</span>.</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;J_h(r,\theta)\\
+&amp;=\begin{pmatrix}
+\cos\theta &amp; -r\sin\theta\\
+\sin\theta &amp; r\cos\theta
+\end{pmatrix}.
+\end{aligned}
+\]</span></p>
+<p>Son déterminant vaut <span class="math inline">\(r\)</span>. En coordonnées polaires, le produit des coordonnées vaut <span class="math inline">\(r^2\cos\theta\sin\theta\)</span>. Après multiplication par le jacobien et la densité, on peut séparer l’intégrale en une partie radiale et une partie angulaire. Les deux intégrandes sont bornés sur des intervalles de longueur finie. Notons <span class="math inline">\(A\)</span> l’intégrale angulaire.</p>
+<p><span class="math display">\[
+\begin{aligned}
+A&amp;=\int_0^{2\pi}\cos\theta\sin\theta\,d\theta\\
+&amp;=\left[\frac{\sin^2\theta}{2}\right]_0^{2\pi}=0.
+\end{aligned}
+\]</span></p>
+<p>Le théorème de transfert et le changement de variables donnent alors</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathbb E[XY]&amp;=\frac{A}{\pi R^2}\int_0^R r^3\,dr\\
+&amp;=0.
+\end{aligned}
+\]</span></p>
+<p>Comme les deux espérances marginales valent zéro, on obtient <span class="math inline">\(\operatorname{Cov}(X,Y)=0\)</span>. On a donc ici deux variables dépendantes de covariance nulle.</p>
+</section>
+<section id="densité-de-la-distance-à-lorigine" class="level4">
+<h4 class="anchored" data-anchor-id="densité-de-la-distance-à-lorigine">4. Densité de la distance à l’origine</h4>
+<p>Soit <span class="math inline">\(\varphi:\mathbb R\to\mathbb R\)</span> une fonction continue et bornée. La variable <span class="math inline">\(\varphi(U)\)</span> est intégrable. Dans les coordonnées polaires définies à la question précédente, <span class="math inline">\(U\)</span> vaut <span class="math inline">\(r\)</span>. La fonction <span class="math inline">\(\varphi(r)r\)</span> est bornée pour <span class="math inline">\(0\le r\le R\)</span>. Elle est donc intégrable sur le domaine de coordonnées polaires. L’intégration en <span class="math inline">\(\theta\)</span> donne le facteur <span class="math inline">\(2\pi\)</span>, d’où</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;\mathbb E[\varphi(U)]\\
+&amp;=\frac{2\pi}{\pi R^2}\int_0^R\varphi(r)r\,dr\\
+&amp;=\int_0^R\varphi(r)\frac{2r}{R^2}\,dr.
+\end{aligned}
+\]</span></p>
+<p>Cette identité vaut pour toute fonction test <span class="math inline">\(\varphi\)</span>. La densité de <span class="math inline">\(U\)</span> vaut donc <span class="math inline">\(2r/R^2\)</span> pour <span class="math inline">\(r\in[0,R]\)</span> et zéro ailleurs.</p>
 
 
 </section>

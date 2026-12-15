@@ -1,5 +1,5 @@
 ---
-pagetitle: "Vecteurs aléatoires discrets et continus — Exercices 5 à 9"
+pagetitle: "Vecteurs aléatoires discrets et continus — Exercices 5 à 10"
 ---
 
 [Enseignement · ENSAI 1re année](../../ensai1A.qmd){.td-course-link}
@@ -390,3 +390,100 @@ $$
 $$
 
 On prolonge $g$ par zéro pour $t\le0$. Pour $0<t\le1$, on a $g(t)=1/2$. Pour $t>1$, on a $g(t)=1/(2t^2)$. On retrouve ainsi la densité du rapport annoncée dans l’énoncé.
+
+## Exercice 10
+
+Soit $R>0$. Le vecteur aléatoire $(X,Y)$ suit la loi uniforme sur le disque centré à l’origine et de rayon $R$.
+
+1. Donner une densité de $(X,Y)$.
+2. Déterminer les densités marginales de $X$ et de $Y$, puis calculer leurs espérances. Les variables $X$ et $Y$ sont-elles indépendantes ?
+3. Calculer $\mathbb E[XY]$ en passant en coordonnées polaires. En déduire que $\operatorname{Cov}(X,Y)=0$.
+4. Soit $U=\sqrt{X^2+Y^2}$ la distance du point $(X,Y)$ à l’origine. Déterminer la densité de $U$.
+
+### Correction Exercice 10
+
+::: {.td-method}
+**Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.
+:::
+
+**Valeurs possibles.** Notons $D_R$ le disque de centre $0$ et de rayon $R$. Le couple $(X,Y)$ prend ses valeurs dans $D_R$. Chaque coordonnée prend ses valeurs dans $[-R,R]$, avec la contrainte commune $X^2+Y^2\le R^2$. La distance $U$ prend ses valeurs dans $[0,R]$.
+
+#### 1. Densité jointe
+
+Soit $(x,y)\in\mathbb R^2$. La densité est constante sur le disque et vaut zéro ailleurs. Comme le disque a une aire finie $\pi R^2$, une telle fonction est intégrable. Pour avoir une masse totale égale à $1$, on prend
+
+$$
+f_{X,Y}(x,y)=\frac{1}{\pi R^2}
+\qquad \text{sur } D_R.
+$$
+
+#### 2. Lois marginales, espérances et indépendance
+
+Soit $x\in[-R,R]$. Posons $s(x)=\sqrt{R^2-x^2}$. Quand on fixe la première coordonnée à $x$, la seconde coordonnée $y$ parcourt l’intervalle $[-s(x),s(x)]$. La densité jointe est constante sur cet intervalle de longueur finie. On peut l’intégrer pour obtenir
+
+$$
+\begin{aligned}
+f_X(x)&=\frac1{\pi R^2}\int_{-s(x)}^{s(x)} dy\\
+&=\frac{2\sqrt{R^2-x^2}}{\pi R^2}.
+\end{aligned}
+$$
+
+Pour $|x|>R$, on a $f_X(x)=0$. Échanger les coordonnées laisse le disque et la densité jointe inchangés. Pour tout $y\in\mathbb R$, la densité de $Y$ est donc $f_Y(y)=f_X(y)$.
+
+On a $|X|\le R$ et $|Y|\le R$. Les deux variables sont donc intégrables. Leurs densités sont paires, ce qui donne $\mathbb E[X]=\mathbb E[Y]=0$.
+
+Soient maintenant $x$ et $y$ dans $]R/\sqrt{2},R[$. On a $x^2+y^2>R^2$, donc $f_{X,Y}(x,y)=0$. Chaque densité marginale est pourtant strictement positive à la valeur correspondante. Le produit des marginales diffère ainsi de la densité jointe sur un rectangle d’aire positive. Les variables $X$ et $Y$ sont donc dépendantes.
+
+#### 3. Produit et covariance
+
+Le produit $XY$ est intégrable puisque $|XY|\le R^2$. Soient $r\in]0,R[$ la distance à l’origine et $\theta\in]0,2\pi[$ l’angle. Le passage en coordonnées polaires est donné par l’application
+
+$$
+h(r,\theta)=(r\cos\theta,r\sin\theta).
+$$
+
+Elle est bijective sur l’intérieur du disque privé du rayon d’angle $0$. Le rayon et le bord du disque ont une aire nulle. Notons $J_h(r,\theta)$ la matrice jacobienne de $h$.
+
+$$
+\begin{aligned}
+&J_h(r,\theta)\\
+&=\begin{pmatrix}
+\cos\theta & -r\sin\theta\\
+\sin\theta & r\cos\theta
+\end{pmatrix}.
+\end{aligned}
+$$
+
+Son déterminant vaut $r$. En coordonnées polaires, le produit des coordonnées vaut $r^2\cos\theta\sin\theta$. Après multiplication par le jacobien et la densité, on peut séparer l’intégrale en une partie radiale et une partie angulaire. Les deux intégrandes sont bornés sur des intervalles de longueur finie. Notons $A$ l’intégrale angulaire.
+
+$$
+\begin{aligned}
+A&=\int_0^{2\pi}\cos\theta\sin\theta\,d\theta\\
+&=\left[\frac{\sin^2\theta}{2}\right]_0^{2\pi}=0.
+\end{aligned}
+$$
+
+Le théorème de transfert et le changement de variables donnent alors
+
+$$
+\begin{aligned}
+\mathbb E[XY]&=\frac{A}{\pi R^2}\int_0^R r^3\,dr\\
+&=0.
+\end{aligned}
+$$
+
+Comme les deux espérances marginales valent zéro, on obtient $\operatorname{Cov}(X,Y)=0$. On a donc ici deux variables dépendantes de covariance nulle.
+
+#### 4. Densité de la distance à l’origine
+
+Soit $\varphi:\mathbb R\to\mathbb R$ une fonction continue et bornée. La variable $\varphi(U)$ est intégrable. Dans les coordonnées polaires définies à la question précédente, $U$ vaut $r$. La fonction $\varphi(r)r$ est bornée pour $0\le r\le R$. Elle est donc intégrable sur le domaine de coordonnées polaires. L’intégration en $\theta$ donne le facteur $2\pi$, d’où
+
+$$
+\begin{aligned}
+&\mathbb E[\varphi(U)]\\
+&=\frac{2\pi}{\pi R^2}\int_0^R\varphi(r)r\,dr\\
+&=\int_0^R\varphi(r)\frac{2r}{R^2}\,dr.
+\end{aligned}
+$$
+
+Cette identité vaut pour toute fonction test $\varphi$. La densité de $U$ vaut donc $2r/R^2$ pour $r\in[0,R]$ et zéro ailleurs.
