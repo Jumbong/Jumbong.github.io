@@ -225,7 +225,8 @@ c+2xy, &amp; x,y\in[0,1],\\
 </section>
 <section id="lois-marginales-et-indépendance" class="level4">
 <h4 class="anchored" data-anchor-id="lois-marginales-et-indépendance">2. Lois marginales et indépendance</h4>
-<p>Pour décider si <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span> sont indépendantes, on compare la densité jointe au produit des densités marginales. Commençons par calculer ces densités.</p>
+<p>La densité jointe ne peut pas s’écrire comme le produit des densités marginales. Or l’indépendance de <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span> exige cette factorisation presque partout. Les variables <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span> sont donc dépendantes.</p>
+<p><strong>Illustration par le calcul des densités marginales.</strong> Calculons ces densités pour voir où la factorisation échoue.</p>
 <p>Soient <span class="math inline">\(x,y\in\mathbb R\)</span>. On a <span class="math inline">\(f_{\mathbf X}(x,y)=f_{\mathbf X}(y,x)\)</span>. Échanger les coordonnées laisse donc la loi jointe inchangée. Ainsi, <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span> ont la même loi marginale.</p>
 <p>Soit maintenant <span class="math inline">\(x\in[0,1]\)</span>. Pour calculer <span class="math inline">\(f_X(x)\)</span>, on fixe <span class="math inline">\(x\)</span> et on intègre par rapport à <span class="math inline">\(y\)</span>. La densité jointe vaut zéro pour <span class="math inline">\(y\notin[0,1]\)</span> et elle est bornée par <span class="math inline">\(5/2\)</span> sur <span class="math inline">\([0,1]\)</span>. L’intégrale est donc bien définie.</p>
 <p><span class="math display">\[
@@ -245,7 +246,7 @@ f_X(x)&amp;=\int_{\mathbb R} f_{\mathbf X}(x,y)\,dy\\
 &amp;=\left(x-\frac12\right)\left(y-\frac12\right).
 \end{aligned}
 \]</span></p>
-<p>Cette différence est strictement positive sur le carré <span class="math inline">\(]1/2,1[^2\)</span>, qui est de surface positive. L’égalité nécessaire à l’indépendance échoue donc sur ce carré. Les variables <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span> sont dépendantes.</p>
+<p>Cette différence est strictement positive sur le carré <span class="math inline">\(]1/2,1[^2\)</span>, qui a une aire positive. La densité jointe et le produit des marginales donnent donc des masses différentes sur ce carré.</p>
 </section>
 <section id="fonction-de-répartition-jointe" class="level4">
 <h4 class="anchored" data-anchor-id="fonction-de-répartition-jointe">3. Fonction de répartition jointe</h4>

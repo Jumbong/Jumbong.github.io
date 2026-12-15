@@ -55,7 +55,9 @@ L’égalité $c+1/2=1$ donne $c=1/2$. Avec cette valeur, $f(x,y)\ge1/2$ sur le 
 
 #### 2. Lois marginales et indépendance
 
-Pour décider si $X$ et $Y$ sont indépendantes, on compare la densité jointe au produit des densités marginales. Commençons par calculer ces densités.
+La densité jointe ne peut pas s’écrire comme le produit des densités marginales. Or l’indépendance de $X$ et $Y$ exige cette factorisation presque partout. Les variables $X$ et $Y$ sont donc dépendantes.
+
+**Illustration par le calcul des densités marginales.** Calculons ces densités pour voir où la factorisation échoue.
 
 Soient $x,y\in\mathbb R$. On a $f_{\mathbf X}(x,y)=f_{\mathbf X}(y,x)$. Échanger les coordonnées laisse donc la loi jointe inchangée. Ainsi, $X$ et $Y$ ont la même loi marginale.
 
@@ -82,7 +84,7 @@ $$
 \end{aligned}
 $$
 
-Cette différence est strictement positive sur le carré $]1/2,1[^2$, qui est de surface positive. L’égalité nécessaire à l’indépendance échoue donc sur ce carré. Les variables $X$ et $Y$ sont dépendantes.
+Cette différence est strictement positive sur le carré $]1/2,1[^2$, qui a une aire positive. La densité jointe et le produit des marginales donnent donc des masses différentes sur ce carré.
 
 #### 3. Fonction de répartition jointe
 
