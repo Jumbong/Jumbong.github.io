@@ -270,51 +270,56 @@ e^{-\lambda}\frac{\lambda^n}{n!}, &amp; 0\le k\le n,\\[6pt]
 <div class="td-method">
 <p><strong>Avant de résoudre l’exercice.</strong> Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.</p>
 </div>
-<p><strong>Valeurs possibles.</strong> <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span> peuvent chacune prendre n’importe quelle valeur de <span class="math inline">\(\mathbb N\)</span>. Pour le couple, seules les valeurs <span class="math inline">\((k,n)\)</span> telles que <span class="math inline">\(k,n\in\mathbb N\)</span> et <span class="math inline">\(k\le n\)</span> ont une probabilité positive. En particulier, <span class="math inline">\(X\le Y\)</span> presque sûrement.</p>
+<p><strong>Valeurs possibles.</strong> Soient <span class="math inline">\(k\)</span> et <span class="math inline">\(n\)</span> deux entiers naturels. D’après la loi jointe, l’événement <span class="math inline">\(\{X=k,Y=n\}\)</span> a une probabilité strictement positive exactement lorsque <span class="math inline">\(k\le n\)</span>. Chaque valeur <span class="math inline">\(k\)</span> de <span class="math inline">\(X\)</span> est possible avec <span class="math inline">\(Y=k\)</span>, et chaque valeur <span class="math inline">\(n\)</span> de <span class="math inline">\(Y\)</span> est possible avec <span class="math inline">\(X=0\)</span>. Ainsi, <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span> peuvent chacune prendre toutes les valeurs de <span class="math inline">\(\mathbb N\)</span> et <span class="math inline">\(0\le X\le Y\)</span> presque sûrement.</p>
 <section id="lois-marginales-1" class="level4">
 <h4 class="anchored" data-anchor-id="lois-marginales-1">1. Lois marginales</h4>
-<p>Soit <span class="math inline">\(n\in\mathbb N\)</span>. On fixe cette valeur de <span class="math inline">\(Y\)</span> et on somme sur <span class="math inline">\(k\in\{0,\ldots,n\}\)</span>. La formule du binôme donne</p>
+<p>Soit <span class="math inline">\(n\in\mathbb N\)</span>. Pour trouver la probabilité que <span class="math inline">\(Y\)</span> vaille <span class="math inline">\(n\)</span>, on additionne les probabilités jointes pour les valeurs compatibles <span class="math inline">\(k=0,\ldots,n\)</span> de <span class="math inline">\(X\)</span>.</p>
 <p><span class="math display">\[
 \begin{aligned}
 \mathbb P(Y=n)
+&amp;=\sum_{k=0}^n\mathbb P(X=k,Y=n)\\
 &amp;=e^{-\lambda}\frac{\lambda^n}{n!}
   \sum_{k=0}^n\binom nk p^k(1-p)^{n-k}\\
-&amp;=e^{-\lambda}\frac{\lambda^n}{n!}.
+&amp;=e^{-\lambda}\frac{\lambda^n}{n!},
 \end{aligned}
 \]</span></p>
-<p>Ainsi, <span class="math inline">\(Y\)</span> suit une loi de Poisson de paramètre <span class="math inline">\(\lambda\)</span>.</p>
-<p>Soit maintenant <span class="math inline">\(k\in\mathbb N\)</span>. On fixe cette valeur de <span class="math inline">\(X\)</span> et on somme sur les entiers <span class="math inline">\(n\ge k\)</span>. La série converge puisque ses termes sont positifs ou nuls et que la somme des probabilités jointes vaut <span class="math inline">\(1\)</span>. On pose <span class="math inline">\(j=n-k\)</span>, qui parcourt <span class="math inline">\(\mathbb N\)</span>.</p>
+<p>car la somme vaut <span class="math inline">\((p+(1-p))^n=1\)</span> par la formule du binôme. Ainsi, <span class="math inline">\(Y\)</span> suit une loi de Poisson de paramètre <span class="math inline">\(\lambda\)</span>.</p>
+<p>Soit maintenant <span class="math inline">\(k\in\mathbb N\)</span>. On fixe la valeur de <span class="math inline">\(X\)</span> et on somme sur les valeurs <span class="math inline">\(n\ge k\)</span> de <span class="math inline">\(Y\)</span>. La série converge, car elle additionne des probabilités d’événements disjoints et ses sommes partielles sont majorées par <span class="math inline">\(1\)</span>. Pour chaque entier <span class="math inline">\(n\ge k\)</span>, on utilise <span class="math inline">\(\binom nk/n!=1/(k!(n-k)!)\)</span>. On pose <span class="math inline">\(j=n-k\)</span>. Quand <span class="math inline">\(n\)</span> parcourt les entiers à partir de <span class="math inline">\(k\)</span>, <span class="math inline">\(j\)</span> parcourt <span class="math inline">\(\mathbb N\)</span>.</p>
 <p><span class="math display">\[
 \begin{aligned}
 \mathbb P(X=k)
-&amp;=\sum_{n=k}^{+\infty}
-   \binom nk p^k(1-p)^{n-k}e^{-\lambda}\frac{\lambda^n}{n!}\\
+&amp;=\sum_{n=k}^{+\infty}\mathbb P(X=k,Y=n)\\
 &amp;=e^{-\lambda}\frac{(p\lambda)^k}{k!}
    \sum_{j=0}^{+\infty}\frac{((1-p)\lambda)^j}{j!}\\
 &amp;=e^{-p\lambda}\frac{(p\lambda)^k}{k!}.
 \end{aligned}
 \]</span></p>
-<p>On a utilisé <span class="math inline">\(\binom nk/n!=1/(k!(n-k)!)\)</span>, puis la série de l’exponentielle. Ainsi, <span class="math inline">\(X\)</span> suit une loi de Poisson de paramètre <span class="math inline">\(p\lambda\)</span>.</p>
+<p>La dernière égalité vient de la série de l’exponentielle. Ainsi, <span class="math inline">\(X\)</span> suit une loi de Poisson de paramètre <span class="math inline">\(p\lambda\)</span>.</p>
 </section>
 <section id="loi-conditionnelle-et-moments" class="level4">
 <h4 class="anchored" data-anchor-id="loi-conditionnelle-et-moments">2. Loi conditionnelle et moments</h4>
-<p>Soit <span class="math inline">\(n\in\mathbb N\)</span>. On a <span class="math inline">\(\mathbb P(Y=n)&gt;0\)</span>. Sachant <span class="math inline">\(Y=n\)</span>, la variable <span class="math inline">\(X\)</span> prend ses valeurs dans <span class="math inline">\(\{0,\ldots,n\}\)</span>. Soit <span class="math inline">\(k\)</span> dans cet ensemble. La définition de la probabilité conditionnelle donne</p>
+<p>Soit <span class="math inline">\(n\in\mathbb N\)</span>. Comme <span class="math inline">\(\mathbb P(Y=n)&gt;0\)</span>, on peut conditionner sur <span class="math inline">\(Y=n\)</span>. Sous cette condition, <span class="math inline">\(X\)</span> peut prendre chacune des valeurs <span class="math inline">\(0,\ldots,n\)</span>. Soit <span class="math inline">\(k\in\{0,\ldots,n\}\)</span>. La définition de la probabilité conditionnelle donne</p>
 <p><span class="math display">\[
 \mathbb P(X=k\mid Y=n)
 =\frac{\mathbb P(X=k,Y=n)}{\mathbb P(Y=n)}
 =\binom nk p^k(1-p)^{n-k}.
 \]</span></p>
-<p>On reconnaît une loi binomiale de paramètres <span class="math inline">\(n\)</span> et <span class="math inline">\(p\)</span>. Ainsi, <span class="math inline">\(\mathbb E[X\mid Y=n]=np\)</span>.</p>
-<p>Comme <span class="math inline">\(0\le X\le Y\)</span> presque sûrement et <span class="math inline">\(\mathbb E[Y^2]=\lambda+\lambda^2&lt;+\infty\)</span>, les variables <span class="math inline">\(X\)</span> et <span class="math inline">\(XY\)</span> sont intégrables. Sachant que <span class="math inline">\(Y=n\)</span>, on a <span class="math inline">\(\mathbb E[XY\mid Y=n]=n\mathbb E[X\mid Y=n]=pn^2\)</span>. La formule de l’espérance totale donne</p>
+<p>Pour tout entier <span class="math inline">\(k&gt;n\)</span>, cette probabilité vaut zéro. On reconnaît une loi binomiale de paramètres <span class="math inline">\(n\)</span> et <span class="math inline">\(p\)</span>. Son espérance est <span class="math inline">\(\mathbb E[X\mid Y=n]=np\)</span>.</p>
+<p>Avant de calculer les espérances, vérifions l’intégrabilité. Comme <span class="math inline">\(Y\)</span> suit une loi de Poisson, <span class="math inline">\(\mathbb E[Y]=\lambda\)</span> et <span class="math inline">\(\mathbb E[Y^2]=\lambda+\lambda^2\)</span>. On a <span class="math inline">\(0\le X\le Y\)</span> et <span class="math inline">\(0\le XY\le Y^2\)</span> presque sûrement. Ainsi, <span class="math inline">\(X\)</span> et <span class="math inline">\(XY\)</span> sont intégrables.</p>
+<p>Sachant que <span class="math inline">\(Y=n\)</span>, le produit <span class="math inline">\(XY\)</span> vaut <span class="math inline">\(nX\)</span>. Ses valeurs sont donc les produits <span class="math inline">\(nk\)</span> pour <span class="math inline">\(k\in\{0,\ldots,n\}\)</span>. On obtient <span class="math inline">\(\mathbb E[XY\mid Y=n]=n\mathbb E[X\mid Y=n]=pn^2\)</span>. En appliquant la formule de l’espérance totale à <span class="math inline">\(XY\)</span> et à <span class="math inline">\(X\)</span>, on trouve</p>
 <p><span class="math display">\[
-\mathbb E[XY]=p\mathbb E[Y^2]=p(\lambda+\lambda^2),
-\qquad
-\mathbb E[X]=p\mathbb E[Y]=p\lambda.
+\begin{aligned}
+\mathbb E[XY]&amp;=p\mathbb E[Y^2]=p(\lambda+\lambda^2),\\
+\mathbb E[X]&amp;=p\mathbb E[Y]=p\lambda.
+\end{aligned}
 \]</span></p>
-<p>On en déduit</p>
+<p>On peut maintenant calculer la covariance.</p>
 <p><span class="math display">\[
+\begin{aligned}
 \operatorname{Cov}(X,Y)
-=p(\lambda+\lambda^2)-(p\lambda)\lambda=p\lambda.
+&amp;=\mathbb E[XY]-\mathbb E[X]\mathbb E[Y]\\
+&amp;=p(\lambda+\lambda^2)-(p\lambda)\lambda=p\lambda.
+\end{aligned}
 \]</span></p>
 </section>
 </section>
@@ -331,20 +336,21 @@ e^{-\lambda}\frac{\lambda^n}{n!}, &amp; 0\le k\le n,\\[6pt]
 <div class="td-method">
 <p><strong>Avant de résoudre l’exercice.</strong> Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.</p>
 </div>
-<p><strong>Valeurs possibles.</strong> Le nombre de chutes <span class="math inline">\(X\)</span> peut être n’importe quel entier naturel. Le nombre de fractures <span class="math inline">\(Y\)</span> est entier et vérifie <span class="math inline">\(0\le Y\le X\)</span> presque sûrement.</p>
+<p><strong>Valeurs possibles.</strong> Le nombre de chutes <span class="math inline">\(X\)</span> peut être n’importe quel entier naturel. Le nombre de fractures <span class="math inline">\(Y\)</span> est aussi un entier naturel. Puisqu’une chute peut entraîner au plus une fracture dans ce modèle, <span class="math inline">\(0\le Y\le X\)</span> presque sûrement.</p>
 <section id="loi-conditionnelle" class="level4">
 <h4 class="anchored" data-anchor-id="loi-conditionnelle">1. Loi conditionnelle</h4>
-<p>Soit <span class="math inline">\(n\in\mathbb N\)</span>. Comme <span class="math inline">\(\mathbb P(X=n)&gt;0\)</span>, on peut conditionner sur cet événement. Il y a alors exactement <span class="math inline">\(n\)</span> chutes. Pour chaque <span class="math inline">\(j\in\{1,\ldots,n\}\)</span>, notons <span class="math inline">\(I_j\)</span> l’indicatrice de fracture lors de la <span class="math inline">\(j\)</span>-ième chute. Elle vaut <span class="math inline">\(1\)</span> si la chute entraîne une fracture et <span class="math inline">\(0\)</span> sinon. Sachant <span class="math inline">\(X=n\)</span>, les indicatrices sont indépendantes et chacune vaut <span class="math inline">\(1\)</span> avec probabilité <span class="math inline">\(p\)</span>.</p>
-<p>On a <span class="math inline">\(Y=\sum_{j=1}^n I_j\)</span> sachant <span class="math inline">\(X=n\)</span>. La variable <span class="math inline">\(Y\)</span> prend donc ses valeurs dans <span class="math inline">\(\{0,\ldots,n\}\)</span> et suit une loi binomiale de paramètres <span class="math inline">\(n\)</span> et <span class="math inline">\(p\)</span> sous cette condition. Soit <span class="math inline">\(k\in\{0,\ldots,n\}\)</span>. Pour <span class="math inline">\(0&lt;p&lt;1\)</span>, on a</p>
+<p>Soit <span class="math inline">\(n\in\mathbb N\)</span>. Comme <span class="math inline">\(\mathbb P(X=n)&gt;0\)</span>, on peut conditionner sur <span class="math inline">\(X=n\)</span>. Si <span class="math inline">\(n=0\)</span>, il n’y a aucune chute et <span class="math inline">\(Y\)</span> vaut <span class="math inline">\(0\)</span>. Supposons maintenant <span class="math inline">\(n\ge 1\)</span> et numérotons les chutes de <span class="math inline">\(1\)</span> à <span class="math inline">\(n\)</span>.</p>
+<p>Pour chaque numéro <span class="math inline">\(j\in\{1,\ldots,n\}\)</span>, notons <span class="math inline">\(I_j\)</span> l’indicatrice d’une fracture de la hanche lors de la chute numéro <span class="math inline">\(j\)</span>. Elle vaut <span class="math inline">\(1\)</span> si cette chute entraîne une fracture et <span class="math inline">\(0\)</span> sinon. Sachant <span class="math inline">\(X=n\)</span>, les indicatrices sont indépendantes et chacune suit une loi de Bernoulli de paramètre <span class="math inline">\(p\)</span>. Le nombre de fractures est leur somme <span class="math inline">\(Y=\sum_{j=1}^n I_j\)</span>. Sachant <span class="math inline">\(X=n\)</span>, il suit donc une loi binomiale de paramètres <span class="math inline">\(n\)</span> et <span class="math inline">\(p\)</span>, ce qui vaut aussi pour <span class="math inline">\(n=0\)</span>.</p>
+<p>Si <span class="math inline">\(0&lt;p&lt;1\)</span>, les valeurs possibles de <span class="math inline">\(Y\)</span> sachant <span class="math inline">\(X=n\)</span> sont exactement <span class="math inline">\(0,\ldots,n\)</span>. Soit <span class="math inline">\(k\in\{0,\ldots,n\}\)</span>. On a</p>
 <p><span class="math display">\[
 \mathbb P(Y=k\mid X=n)=\binom nk p^k(1-p)^{n-k}.
 \]</span></p>
-<p>Si <span class="math inline">\(n=0\)</span> ou si <span class="math inline">\(p=0\)</span>, alors <span class="math inline">\(Y=0\)</span> presque sûrement sachant <span class="math inline">\(X=n\)</span>. Si <span class="math inline">\(p=1\)</span>, alors <span class="math inline">\(Y=n\)</span> presque sûrement sachant <span class="math inline">\(X=n\)</span>.</p>
+<p>Si <span class="math inline">\(p=0\)</span>, alors <span class="math inline">\(Y\)</span> vaut toujours <span class="math inline">\(0\)</span>. Si <span class="math inline">\(p=1\)</span>, alors <span class="math inline">\(Y=X\)</span> et, sachant <span class="math inline">\(X=n\)</span>, la seule valeur possible de <span class="math inline">\(Y\)</span> est <span class="math inline">\(n\)</span>. Sur l’ensemble de l’année, lorsque <span class="math inline">\(p&gt;0\)</span>, <span class="math inline">\(Y\)</span> peut prendre tout entier naturel <span class="math inline">\(k\)</span>. En effet, il est possible d’avoir exactement <span class="math inline">\(k\)</span> chutes et que chacune entraîne une fracture.</p>
 </section>
 <section id="espérances-1" class="level4">
 <h4 class="anchored" data-anchor-id="espérances-1">2. Espérances</h4>
-<p>On a <span class="math inline">\(0\le Y\le X\)</span> presque sûrement et <span class="math inline">\(X\)</span> est intégrable, puisque <span class="math inline">\(\mathbb E[X]=\lambda\)</span>. Donc <span class="math inline">\(Y\)</span> est intégrable. L’espérance de la loi binomiale donne <span class="math inline">\(\mathbb E[Y\mid X=n]=np\)</span>. On peut donc écrire <span class="math inline">\(\mathbb E[Y\mid X]=pX\)</span>.</p>
-<p>Avec la formule de l’espérance totale, on obtient</p>
+<p>Comme <span class="math inline">\(X\)</span> suit une loi de Poisson, <span class="math inline">\(\mathbb E[X]=\lambda&lt;+\infty\)</span>. La borne <span class="math inline">\(0\le Y\le X\)</span> montre que <span class="math inline">\(Y\)</span> est intégrable. Soit <span class="math inline">\(n\in\mathbb N\)</span>. L’espérance de la loi binomiale donne <span class="math inline">\(\mathbb E[Y\mid X=n]=np\)</span>. Ce nombre dépend de la valeur <span class="math inline">\(n\)</span> observée. Sans fixer cette valeur, l’espérance conditionnelle s’écrit <span class="math inline">\(\mathbb E[Y\mid X]=pX\)</span>.</p>
+<p>Pour obtenir le nombre moyen de fractures sur l’année, on applique la formule de l’espérance totale.</p>
 <p><span class="math display">\[
 \mathbb E[Y]
 =\mathbb E\bigl[\mathbb E[Y\mid X]\bigr]
@@ -365,16 +371,19 @@ e^{-\lambda}\frac{\lambda^n}{n!}, &amp; 0\le k\le n,\\[6pt]
 <div class="td-method">
 <p><strong>Avant de résoudre l’exercice.</strong> Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.</p>
 </div>
-<p><strong>Valeurs possibles.</strong> <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span> peuvent prendre toutes les valeurs de <span class="math inline">\(\mathbb N\)</span>. On note <span class="math inline">\(S=X+Y\)</span> le nombre total de communications. Il prend aussi ses valeurs dans <span class="math inline">\(\mathbb N\)</span>.</p>
+<p><strong>Valeurs possibles.</strong> Le nombre d’appels <span class="math inline">\(X\)</span> et le nombre de textos <span class="math inline">\(Y\)</span> peuvent chacun prendre toutes les valeurs de <span class="math inline">\(\mathbb N\)</span>. Notons <span class="math inline">\(S=X+Y\)</span> le nombre total de communications. Comme <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span> sont indépendantes et suivent des lois de Poisson, <span class="math inline">\(S\)</span> suit une loi de Poisson de paramètre <span class="math inline">\(\lambda+\mu\)</span>. Il peut donc aussi prendre tout entier naturel.</p>
 <section id="loi-conditionnelle-du-nombre-de-textos" class="level4">
 <h4 class="anchored" data-anchor-id="loi-conditionnelle-du-nombre-de-textos">1. Loi conditionnelle du nombre de textos</h4>
-<p>Soit <span class="math inline">\(n\in\mathbb N\)</span>. Comme <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span> sont indépendantes, <span class="math inline">\(S\)</span> suit une loi de Poisson de paramètre <span class="math inline">\(\lambda+\mu\)</span>. On a donc <span class="math inline">\(\mathbb P(S=n)&gt;0\)</span>.</p>
-<p>Sachant que <span class="math inline">\(S=n\)</span>, le nombre de textos <span class="math inline">\(Y\)</span> peut prendre les valeurs <span class="math inline">\(0,\ldots,n\)</span>. Soit <span class="math inline">\(k\in\{0,\ldots,n\}\)</span>. L’événement <span class="math inline">\(\{Y=k,S=n\}\)</span> signifie que <span class="math inline">\(Y=k\)</span> et <span class="math inline">\(X=n-k\)</span>. L’indépendance donne</p>
+<p>Soit <span class="math inline">\(n\in\mathbb N\)</span>. On a <span class="math inline">\(\mathbb P(S=n)&gt;0\)</span>, donc on peut conditionner sur <span class="math inline">\(S=n\)</span>. Une fois le total fixé, le nombre de textos <span class="math inline">\(Y\)</span> peut prendre les valeurs <span class="math inline">\(0,\ldots,n\)</span>. Soit <span class="math inline">\(k\in\{0,\ldots,n\}\)</span> une valeur du nombre de textos. Il doit alors y avoir exactement <span class="math inline">\(n-k\)</span> appels.</p>
+<p>Dans la formule de probabilité conditionnelle, on remplace donc l’événement <span class="math inline">\(\{Y=k,S=n\}\)</span> par <span class="math inline">\(\{Y=k,X=n-k\}\)</span>. Puis on utilise l’indépendance de <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span>.</p>
 <p><span class="math display">\[
+\begin{aligned}
 \mathbb P(Y=k\mid S=n)
-=\frac{\mathbb P(X=n-k)\mathbb P(Y=k)}{\mathbb P(S=n)}.
+&amp;=\frac{\mathbb P(X=n-k,Y=k)}{\mathbb P(S=n)}\\
+&amp;=\frac{\mathbb P(X=n-k)\mathbb P(Y=k)}{\mathbb P(S=n)}.
+\end{aligned}
 \]</span></p>
-<p>On remplace les trois probabilités par leurs expressions. Les facteurs exponentiels se simplifient et il reste</p>
+<p>On remplace les trois probabilités par les masses de Poisson correspondantes. Au numérateur, les facteurs <span class="math inline">\(e^{-\lambda}\)</span> et <span class="math inline">\(e^{-\mu}\)</span> donnent <span class="math inline">\(e^{-(\lambda+\mu)}\)</span>, qui se simplifie avec le même facteur au dénominateur.</p>
 <p><span class="math display">\[
 \begin{aligned}
 \mathbb P(Y=k\mid S=n)
@@ -385,15 +394,15 @@ e^{-\lambda}\frac{\lambda^n}{n!}, &amp; 0\le k\le n,\\[6pt]
 \left(\frac{\lambda}{\lambda+\mu}\right)^{n-k}.
 \end{aligned}
 \]</span></p>
-<p>Sachant <span class="math inline">\(S=n\)</span>, la variable <span class="math inline">\(Y\)</span> suit donc une loi binomiale de paramètres <span class="math inline">\(n\)</span> et <span class="math inline">\(\mu/(\lambda+\mu)\)</span>. Le numérateur <span class="math inline">\(\mu\)</span> est le paramètre de la loi du nombre de textos.</p>
+<p>Pour tout entier <span class="math inline">\(k&gt;n\)</span>, la probabilité conditionnelle vaut zéro. Sachant <span class="math inline">\(S=n\)</span>, la variable <span class="math inline">\(Y\)</span> suit donc une loi binomiale de paramètres <span class="math inline">\(n\)</span> et <span class="math inline">\(\mu/(\lambda+\mu)\)</span>. Le numérateur <span class="math inline">\(\mu\)</span> correspond aux textos et le dénominateur <span class="math inline">\(\lambda+\mu\)</span> au total des communications.</p>
 </section>
 <section id="nombre-moyen-de-textos" class="level4">
 <h4 class="anchored" data-anchor-id="nombre-moyen-de-textos">2. Nombre moyen de textos</h4>
-<p>Le nombre <span class="math inline">\(Y\)</span> est intégrable, puisqu’il suit une loi de Poisson de moyenne <span class="math inline">\(\mu\)</span>. L’espérance de la loi binomiale donne</p>
+<p>Le nombre de textos <span class="math inline">\(Y\)</span> est intégrable, car il suit une loi de Poisson de moyenne <span class="math inline">\(\mu\)</span>. Soit <span class="math inline">\(n\in\mathbb N\)</span> le nombre total de communications observé. L’espérance de la loi binomiale donne</p>
 <p><span class="math display">\[
 \mathbb E[Y\mid S=n]=n\frac{\mu}{\lambda+\mu}.
 \]</span></p>
-<p>On peut aussi écrire <span class="math inline">\(\mathbb E[Y\mid X+Y]=(X+Y)\mu/(\lambda+\mu)\)</span>.</p>
+<p>Lorsque le total reste aléatoire, on écrit <span class="math inline">\(\mathbb E[Y\mid S]=S\mu/(\lambda+\mu)\)</span>, avec <span class="math inline">\(S=X+Y\)</span>.</p>
 
 
 </section>

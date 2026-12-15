@@ -108,41 +108,41 @@ $$
 **Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.
 :::
 
-**Valeurs possibles.** $X$ et $Y$ peuvent chacune prendre n’importe quelle valeur de $\mathbb N$. Pour le couple, seules les valeurs $(k,n)$ telles que $k,n\in\mathbb N$ et $k\le n$ ont une probabilité positive. En particulier, $X\le Y$ presque sûrement.
+**Valeurs possibles.** Soient $k$ et $n$ deux entiers naturels. D’après la loi jointe, l’événement $\{X=k,Y=n\}$ a une probabilité strictement positive exactement lorsque $k\le n$. Chaque valeur $k$ de $X$ est possible avec $Y=k$, et chaque valeur $n$ de $Y$ est possible avec $X=0$. Ainsi, $X$ et $Y$ peuvent chacune prendre toutes les valeurs de $\mathbb N$ et $0\le X\le Y$ presque sûrement.
 
 #### 1. Lois marginales
 
-Soit $n\in\mathbb N$. On fixe cette valeur de $Y$ et on somme sur $k\in\{0,\ldots,n\}$. La formule du binôme donne
+Soit $n\in\mathbb N$. Pour trouver la probabilité que $Y$ vaille $n$, on additionne les probabilités jointes pour les valeurs compatibles $k=0,\ldots,n$ de $X$.
 
 $$
 \begin{aligned}
 \mathbb P(Y=n)
+&=\sum_{k=0}^n\mathbb P(X=k,Y=n)\\
 &=e^{-\lambda}\frac{\lambda^n}{n!}
   \sum_{k=0}^n\binom nk p^k(1-p)^{n-k}\\
-&=e^{-\lambda}\frac{\lambda^n}{n!}.
+&=e^{-\lambda}\frac{\lambda^n}{n!},
 \end{aligned}
 $$
 
-Ainsi, $Y$ suit une loi de Poisson de paramètre $\lambda$.
+car la somme vaut $(p+(1-p))^n=1$ par la formule du binôme. Ainsi, $Y$ suit une loi de Poisson de paramètre $\lambda$.
 
-Soit maintenant $k\in\mathbb N$. On fixe cette valeur de $X$ et on somme sur les entiers $n\ge k$. La série converge puisque ses termes sont positifs ou nuls et que la somme des probabilités jointes vaut $1$. On pose $j=n-k$, qui parcourt $\mathbb N$.
+Soit maintenant $k\in\mathbb N$. On fixe la valeur de $X$ et on somme sur les valeurs $n\ge k$ de $Y$. La série converge, car elle additionne des probabilités d’événements disjoints et ses sommes partielles sont majorées par $1$. Pour chaque entier $n\ge k$, on utilise $\binom nk/n!=1/(k!(n-k)!)$. On pose $j=n-k$. Quand $n$ parcourt les entiers à partir de $k$, $j$ parcourt $\mathbb N$.
 
 $$
 \begin{aligned}
 \mathbb P(X=k)
-&=\sum_{n=k}^{+\infty}
-   \binom nk p^k(1-p)^{n-k}e^{-\lambda}\frac{\lambda^n}{n!}\\
+&=\sum_{n=k}^{+\infty}\mathbb P(X=k,Y=n)\\
 &=e^{-\lambda}\frac{(p\lambda)^k}{k!}
    \sum_{j=0}^{+\infty}\frac{((1-p)\lambda)^j}{j!}\\
 &=e^{-p\lambda}\frac{(p\lambda)^k}{k!}.
 \end{aligned}
 $$
 
-On a utilisé $\binom nk/n!=1/(k!(n-k)!)$, puis la série de l’exponentielle. Ainsi, $X$ suit une loi de Poisson de paramètre $p\lambda$.
+La dernière égalité vient de la série de l’exponentielle. Ainsi, $X$ suit une loi de Poisson de paramètre $p\lambda$.
 
 #### 2. Loi conditionnelle et moments
 
-Soit $n\in\mathbb N$. On a $\mathbb P(Y=n)>0$. Sachant $Y=n$, la variable $X$ prend ses valeurs dans $\{0,\ldots,n\}$. Soit $k$ dans cet ensemble. La définition de la probabilité conditionnelle donne
+Soit $n\in\mathbb N$. Comme $\mathbb P(Y=n)>0$, on peut conditionner sur $Y=n$. Sous cette condition, $X$ peut prendre chacune des valeurs $0,\ldots,n$. Soit $k\in\{0,\ldots,n\}$. La définition de la probabilité conditionnelle donne
 
 $$
 \mathbb P(X=k\mid Y=n)
@@ -150,21 +150,27 @@ $$
 =\binom nk p^k(1-p)^{n-k}.
 $$
 
-On reconnaît une loi binomiale de paramètres $n$ et $p$. Ainsi, $\mathbb E[X\mid Y=n]=np$.
+Pour tout entier $k>n$, cette probabilité vaut zéro. On reconnaît une loi binomiale de paramètres $n$ et $p$. Son espérance est $\mathbb E[X\mid Y=n]=np$.
 
-Comme $0\le X\le Y$ presque sûrement et $\mathbb E[Y^2]=\lambda+\lambda^2<+\infty$, les variables $X$ et $XY$ sont intégrables. Sachant que $Y=n$, on a $\mathbb E[XY\mid Y=n]=n\mathbb E[X\mid Y=n]=pn^2$. La formule de l’espérance totale donne
+Avant de calculer les espérances, vérifions l’intégrabilité. Comme $Y$ suit une loi de Poisson, $\mathbb E[Y]=\lambda$ et $\mathbb E[Y^2]=\lambda+\lambda^2$. On a $0\le X\le Y$ et $0\le XY\le Y^2$ presque sûrement. Ainsi, $X$ et $XY$ sont intégrables.
 
-$$
-\mathbb E[XY]=p\mathbb E[Y^2]=p(\lambda+\lambda^2),
-\qquad
-\mathbb E[X]=p\mathbb E[Y]=p\lambda.
-$$
-
-On en déduit
+Sachant que $Y=n$, le produit $XY$ vaut $nX$. Ses valeurs sont donc les produits $nk$ pour $k\in\{0,\ldots,n\}$. On obtient $\mathbb E[XY\mid Y=n]=n\mathbb E[X\mid Y=n]=pn^2$. En appliquant la formule de l’espérance totale à $XY$ et à $X$, on trouve
 
 $$
+\begin{aligned}
+\mathbb E[XY]&=p\mathbb E[Y^2]=p(\lambda+\lambda^2),\\
+\mathbb E[X]&=p\mathbb E[Y]=p\lambda.
+\end{aligned}
+$$
+
+On peut maintenant calculer la covariance.
+
+$$
+\begin{aligned}
 \operatorname{Cov}(X,Y)
-=p(\lambda+\lambda^2)-(p\lambda)\lambda=p\lambda.
+&=\mathbb E[XY]-\mathbb E[X]\mathbb E[Y]\\
+&=p(\lambda+\lambda^2)-(p\lambda)\lambda=p\lambda.
+\end{aligned}
 $$
 
 ## Exercice 3
@@ -180,25 +186,27 @@ Dans une maison de retraite, le nombre de chutes $X$ au cours d’une année sui
 **Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.
 :::
 
-**Valeurs possibles.** Le nombre de chutes $X$ peut être n’importe quel entier naturel. Le nombre de fractures $Y$ est entier et vérifie $0\le Y\le X$ presque sûrement.
+**Valeurs possibles.** Le nombre de chutes $X$ peut être n’importe quel entier naturel. Le nombre de fractures $Y$ est aussi un entier naturel. Puisqu’une chute peut entraîner au plus une fracture dans ce modèle, $0\le Y\le X$ presque sûrement.
 
 #### 1. Loi conditionnelle
 
-Soit $n\in\mathbb N$. Comme $\mathbb P(X=n)>0$, on peut conditionner sur cet événement. Il y a alors exactement $n$ chutes. Pour chaque $j\in\{1,\ldots,n\}$, notons $I_j$ l’indicatrice de fracture lors de la $j$-ième chute. Elle vaut $1$ si la chute entraîne une fracture et $0$ sinon. Sachant $X=n$, les indicatrices sont indépendantes et chacune vaut $1$ avec probabilité $p$.
+Soit $n\in\mathbb N$. Comme $\mathbb P(X=n)>0$, on peut conditionner sur $X=n$. Si $n=0$, il n’y a aucune chute et $Y$ vaut $0$. Supposons maintenant $n\ge 1$ et numérotons les chutes de $1$ à $n$.
 
-On a $Y=\sum_{j=1}^n I_j$ sachant $X=n$. La variable $Y$ prend donc ses valeurs dans $\{0,\ldots,n\}$ et suit une loi binomiale de paramètres $n$ et $p$ sous cette condition. Soit $k\in\{0,\ldots,n\}$. Pour $0<p<1$, on a
+Pour chaque numéro $j\in\{1,\ldots,n\}$, notons $I_j$ l’indicatrice d’une fracture de la hanche lors de la chute numéro $j$. Elle vaut $1$ si cette chute entraîne une fracture et $0$ sinon. Sachant $X=n$, les indicatrices sont indépendantes et chacune suit une loi de Bernoulli de paramètre $p$. Le nombre de fractures est leur somme $Y=\sum_{j=1}^n I_j$. Sachant $X=n$, il suit donc une loi binomiale de paramètres $n$ et $p$, ce qui vaut aussi pour $n=0$.
+
+Si $0<p<1$, les valeurs possibles de $Y$ sachant $X=n$ sont exactement $0,\ldots,n$. Soit $k\in\{0,\ldots,n\}$. On a
 
 $$
 \mathbb P(Y=k\mid X=n)=\binom nk p^k(1-p)^{n-k}.
 $$
 
-Si $n=0$ ou si $p=0$, alors $Y=0$ presque sûrement sachant $X=n$. Si $p=1$, alors $Y=n$ presque sûrement sachant $X=n$.
+Si $p=0$, alors $Y$ vaut toujours $0$. Si $p=1$, alors $Y=X$ et, sachant $X=n$, la seule valeur possible de $Y$ est $n$. Sur l’ensemble de l’année, lorsque $p>0$, $Y$ peut prendre tout entier naturel $k$. En effet, il est possible d’avoir exactement $k$ chutes et que chacune entraîne une fracture.
 
 #### 2. Espérances
 
-On a $0\le Y\le X$ presque sûrement et $X$ est intégrable, puisque $\mathbb E[X]=\lambda$. Donc $Y$ est intégrable. L’espérance de la loi binomiale donne $\mathbb E[Y\mid X=n]=np$. On peut donc écrire $\mathbb E[Y\mid X]=pX$.
+Comme $X$ suit une loi de Poisson, $\mathbb E[X]=\lambda<+\infty$. La borne $0\le Y\le X$ montre que $Y$ est intégrable. Soit $n\in\mathbb N$. L’espérance de la loi binomiale donne $\mathbb E[Y\mid X=n]=np$. Ce nombre dépend de la valeur $n$ observée. Sans fixer cette valeur, l’espérance conditionnelle s’écrit $\mathbb E[Y\mid X]=pX$.
 
-Avec la formule de l’espérance totale, on obtient
+Pour obtenir le nombre moyen de fractures sur l’année, on applique la formule de l’espérance totale.
 
 $$
 \mathbb E[Y]
@@ -219,20 +227,23 @@ Jean reçoit des appels et des textos au cours d’une journée. Le nombre d’a
 **Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.
 :::
 
-**Valeurs possibles.** $X$ et $Y$ peuvent prendre toutes les valeurs de $\mathbb N$. On note $S=X+Y$ le nombre total de communications. Il prend aussi ses valeurs dans $\mathbb N$.
+**Valeurs possibles.** Le nombre d’appels $X$ et le nombre de textos $Y$ peuvent chacun prendre toutes les valeurs de $\mathbb N$. Notons $S=X+Y$ le nombre total de communications. Comme $X$ et $Y$ sont indépendantes et suivent des lois de Poisson, $S$ suit une loi de Poisson de paramètre $\lambda+\mu$. Il peut donc aussi prendre tout entier naturel.
 
 #### 1. Loi conditionnelle du nombre de textos
 
-Soit $n\in\mathbb N$. Comme $X$ et $Y$ sont indépendantes, $S$ suit une loi de Poisson de paramètre $\lambda+\mu$. On a donc $\mathbb P(S=n)>0$.
+Soit $n\in\mathbb N$. On a $\mathbb P(S=n)>0$, donc on peut conditionner sur $S=n$. Une fois le total fixé, le nombre de textos $Y$ peut prendre les valeurs $0,\ldots,n$. Soit $k\in\{0,\ldots,n\}$ une valeur du nombre de textos. Il doit alors y avoir exactement $n-k$ appels.
 
-Sachant que $S=n$, le nombre de textos $Y$ peut prendre les valeurs $0,\ldots,n$. Soit $k\in\{0,\ldots,n\}$. L’événement $\{Y=k,S=n\}$ signifie que $Y=k$ et $X=n-k$. L’indépendance donne
+Dans la formule de probabilité conditionnelle, on remplace donc l’événement $\{Y=k,S=n\}$ par $\{Y=k,X=n-k\}$. Puis on utilise l’indépendance de $X$ et $Y$.
 
 $$
+\begin{aligned}
 \mathbb P(Y=k\mid S=n)
-=\frac{\mathbb P(X=n-k)\mathbb P(Y=k)}{\mathbb P(S=n)}.
+&=\frac{\mathbb P(X=n-k,Y=k)}{\mathbb P(S=n)}\\
+&=\frac{\mathbb P(X=n-k)\mathbb P(Y=k)}{\mathbb P(S=n)}.
+\end{aligned}
 $$
 
-On remplace les trois probabilités par leurs expressions. Les facteurs exponentiels se simplifient et il reste
+On remplace les trois probabilités par les masses de Poisson correspondantes. Au numérateur, les facteurs $e^{-\lambda}$ et $e^{-\mu}$ donnent $e^{-(\lambda+\mu)}$, qui se simplifie avec le même facteur au dénominateur.
 
 $$
 \begin{aligned}
@@ -245,14 +256,14 @@ $$
 \end{aligned}
 $$
 
-Sachant $S=n$, la variable $Y$ suit donc une loi binomiale de paramètres $n$ et $\mu/(\lambda+\mu)$. Le numérateur $\mu$ est le paramètre de la loi du nombre de textos.
+Pour tout entier $k>n$, la probabilité conditionnelle vaut zéro. Sachant $S=n$, la variable $Y$ suit donc une loi binomiale de paramètres $n$ et $\mu/(\lambda+\mu)$. Le numérateur $\mu$ correspond aux textos et le dénominateur $\lambda+\mu$ au total des communications.
 
 #### 2. Nombre moyen de textos
 
-Le nombre $Y$ est intégrable, puisqu’il suit une loi de Poisson de moyenne $\mu$. L’espérance de la loi binomiale donne
+Le nombre de textos $Y$ est intégrable, car il suit une loi de Poisson de moyenne $\mu$. Soit $n\in\mathbb N$ le nombre total de communications observé. L’espérance de la loi binomiale donne
 
 $$
 \mathbb E[Y\mid S=n]=n\frac{\mu}{\lambda+\mu}.
 $$
 
-On peut aussi écrire $\mathbb E[Y\mid X+Y]=(X+Y)\mu/(\lambda+\mu)$.
+Lorsque le total reste aléatoire, on écrit $\mathbb E[Y\mid S]=S\mu/(\lambda+\mu)$, avec $S=X+Y$.
