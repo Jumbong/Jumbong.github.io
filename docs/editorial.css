@@ -596,7 +596,7 @@ body.ensai-td {
   font-family: var(--editorial-sans);
 }
 
-.ensai-td main :is(.math.display, mjx-container[display="true"], .cell-output-display) {
+.ensai-td main :is(.math.display, mjx-container[display="true"], .cell-output-display, p:has(> math[display="block"])) {
   max-width: 100%;
   overflow-x: auto;
 }

@@ -1,5 +1,8 @@
 ---
 pagetitle: "Vecteurs aléatoires discrets et continus"
+format:
+  html:
+    html-math-method: mathml
 ---
 
 [Enseignement · ENSAI 1re année](../../ensai1A.qmd){.td-course-link}
@@ -28,7 +31,7 @@ La probabilité est nulle pour les autres couples.
 **Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.
 :::
 
-**Valeurs possibles.** $X$ prend deux valeurs et $Y$ en prend quatre. Les huit couples de $\{0,1\}\times\{0,1,2,3\}$ ont tous une probabilité strictement positive.
+**Valeurs possibles.** $X$ prend les valeurs de $\{0,1\}$ et $Y$ celles de $\{0,1,2,3\}$. Chacun des huit couples obtenus en combinant ces valeurs a une probabilité strictement positive.
 
 #### 1. Indépendance
 
@@ -37,8 +40,10 @@ On part de la fonction de masse jointe donnée dans l’énoncé. On cherche un 
 Soient $x\in\{0,1\}$ et $y\in\{0,1,2,3\}$. Posons $f_1(x)=(x+1)/3$ et $f_2(y)=1/4$ sur ces ensembles. On prolonge chaque fonction par zéro ailleurs. On obtient
 
 $$
-\mathbb P(X=x,Y=y)=\frac{x+1}{12}
-=\frac{x+1}{3}\cdot\frac14=f_1(x)f_2(y).
+\begin{aligned}
+&\mathbb P(X=x,Y=y)=\frac{x+1}{12}\\
+&=\frac{x+1}{3}\cdot\frac14=f_1(x)f_2(y).
+\end{aligned}
 $$
 
 La factorisation vaut aussi pour les autres couples de réels, où les deux membres valent zéro. Les facteurs sont positifs ou nuls. La somme des valeurs de $f_1$ vaut $1/3+2/3=1$, et celle de $f_2$ vaut $4\times(1/4)=1$. On a donc factorisé la loi jointe en deux fonctions de masse, ce qui établit l’indépendance de $X$ et $Y$.
@@ -48,19 +53,21 @@ La factorisation vaut aussi pour les autres couples de réels, où les deux memb
 Calculons maintenant les lois marginales. Soit $x\in\{0,1\}$. On fixe cette valeur et on somme sur $y\in\{0,1,2,3\}$.
 
 $$
-\mathbb P(X=x)
-=\sum_{y=0}^{3}\mathbb P(X=x,Y=y)
-=\sum_{y=0}^{3}\frac{x+1}{12}
-=\frac{x+1}{3}.
+\begin{aligned}
+&\mathbb P(X=x)\\
+&=\sum_{y=0}^{3}\mathbb P(X=x,Y=y)\\
+&=4\cdot\frac{x+1}{12}=\frac{x+1}{3}.
+\end{aligned}
 $$
 
 Soit maintenant $y\in\{0,1,2,3\}$. On fixe cette valeur et on somme sur $x\in\{0,1\}$.
 
 $$
-\mathbb P(Y=y)
-=\sum_{x=0}^{1}\mathbb P(X=x,Y=y)
-=\sum_{x=0}^{1}\frac{x+1}{12}
-=\frac{1}{12}+\frac{2}{12}=\frac14.
+\begin{aligned}
+&\mathbb P(Y=y)\\
+&=\sum_{x=0}^{1}\mathbb P(X=x,Y=y)\\
+&=\frac{1}{12}+\frac{2}{12}=\frac14.
+\end{aligned}
 $$
 
 - $X$ vaut $0$ avec probabilité $1/3$ et $1$ avec probabilité $2/3$. Elle suit une loi de Bernoulli de paramètre $2/3$.
@@ -68,36 +75,39 @@ $$
 
 #### 3. Espérances
 
-Le produit $XY$ prend ses valeurs dans $\{0,1,2,3\}$. Le quotient $X/(Y+1)$ prend ses valeurs dans $\{0,1/4,1/3,1/2,1\}$. Ces deux variables sont bornées, donc intégrables. Grâce à l’indépendance,
-
-$$
-\mathbb E[XY]=\mathbb E[X]\mathbb E[Y]
-=\frac23\cdot\frac{0+1+2+3}{4}=1.
-$$
-
-La variable $1/(Y+1)$ est une fonction de $Y$. Elle est donc indépendante de $X$. On peut écrire
+Posons $Z=1/(Y+1)$. Comme $Y+1$ prend les valeurs $1,2,3,4$, $Z$ prend les valeurs $1,1/2,1/3,1/4$. Le quotient $XZ=X/(Y+1)$ peut prendre ces quatre valeurs si $X=1$, et vaut $0$ si $X=0$. Le produit $XY$ prend ses valeurs dans $\{0,1,2,3\}$. Les variables $X$, $Y$, $Z$, $XY$ et $XZ$ sont bornées, donc intégrables. Grâce à l’indépendance de $X$ et $Y$,
 
 $$
 \begin{aligned}
-\mathbb E\left[\frac{X}{Y+1}\right]
-&=\mathbb E[X]\,\mathbb E\left[\frac{1}{Y+1}\right]\\
-&=\frac23\cdot\frac14\left(1+\frac12+\frac13+\frac14\right)
-=\frac{25}{72}.
+\mathbb E[XY]&=\mathbb E[X]\mathbb E[Y]\\
+&=\frac23\cdot\frac{0+1+2+3}{4}=1.
+\end{aligned}
+$$
+
+La variable $Z$ est une fonction de $Y$. Elle est donc indépendante de $X$. Comme les quatre valeurs de $Z$ ont chacune une probabilité $1/4$, on obtient
+
+$$
+\begin{aligned}
+\mathbb E[XZ]&=\mathbb E[X]\mathbb E[Z]\\
+&=\frac23\cdot\frac14
+\left(1+\frac12+\frac13+\frac14\right)\\
+&=\frac{25}{72}.
 \end{aligned}
 $$
 
 ## Exercice 2
 
-Soient $X$ et $Y$ deux variables aléatoires à valeurs dans $\mathbb N$. On fixe $p\in]0,1[$ et $\lambda>0$. Pour deux entiers $k,n\in\mathbb N$, leur fonction de masse jointe est
+Soient $X$ et $Y$ deux variables aléatoires à valeurs dans $\mathbb N$. On fixe $p\in]0,1[$ et $\lambda>0$. Soient $k,n\in\mathbb N$. Si $k\le n$, leur fonction de masse jointe est donnée par
 
 $$
-\mathbb P(X=k,Y=n)=
-\begin{cases}
-\displaystyle\binom{n}{k}p^k(1-p)^{n-k}
-e^{-\lambda}\frac{\lambda^n}{n!}, & 0\le k\le n,\\[6pt]
-0, & \text{ailleurs}.
-\end{cases}
+\begin{aligned}
+&\mathbb P(X=k,Y=n)\\
+&=\binom nk p^k(1-p)^{n-k}
+e^{-\lambda}\frac{\lambda^n}{n!}.
+\end{aligned}
 $$
+
+La probabilité vaut zéro si $k>n$.
 
 1. Déterminer les lois marginales de $X$ et de $Y$. Montrer que ce sont des lois de Poisson et préciser leurs paramètres.
 2. Déterminer la loi conditionnelle de $X$ sachant $Y$. En déduire $\mathbb E[XY]$, puis $\mathbb E[X]$ et $\operatorname{Cov}(X,Y)$.
@@ -116,10 +126,10 @@ Soit $n\in\mathbb N$. Pour trouver la probabilité que $Y$ vaille $n$, on additi
 
 $$
 \begin{aligned}
-\mathbb P(Y=n)
+&\mathbb P(Y=n)\\
 &=\sum_{k=0}^n\mathbb P(X=k,Y=n)\\
-&=e^{-\lambda}\frac{\lambda^n}{n!}
-  \sum_{k=0}^n\binom nk p^k(1-p)^{n-k}\\
+&=e^{-\lambda}\frac{\lambda^n}{n!}\\
+&\quad{}\times\sum_{k=0}^n\binom nk p^k(1-p)^{n-k}\\
 &=e^{-\lambda}\frac{\lambda^n}{n!},
 \end{aligned}
 $$
@@ -130,10 +140,10 @@ Soit maintenant $k\in\mathbb N$. On fixe la valeur de $X$ et on somme sur les va
 
 $$
 \begin{aligned}
-\mathbb P(X=k)
+&\mathbb P(X=k)\\
 &=\sum_{n=k}^{+\infty}\mathbb P(X=k,Y=n)\\
-&=e^{-\lambda}\frac{(p\lambda)^k}{k!}
-   \sum_{j=0}^{+\infty}\frac{((1-p)\lambda)^j}{j!}\\
+&=e^{-\lambda}\frac{(p\lambda)^k}{k!}\\
+&\quad{}\times\sum_{j=0}^{+\infty}\frac{((1-p)\lambda)^j}{j!}\\
 &=e^{-p\lambda}\frac{(p\lambda)^k}{k!}.
 \end{aligned}
 $$
@@ -145,20 +155,32 @@ La dernière égalité vient de la série de l’exponentielle. Ainsi, $X$ suit 
 Soit $n\in\mathbb N$. Comme $\mathbb P(Y=n)>0$, on peut conditionner sur $Y=n$. Sous cette condition, $X$ peut prendre chacune des valeurs $0,\ldots,n$. Soit $k\in\{0,\ldots,n\}$. La définition de la probabilité conditionnelle donne
 
 $$
-\mathbb P(X=k\mid Y=n)
-=\frac{\mathbb P(X=k,Y=n)}{\mathbb P(Y=n)}
-=\binom nk p^k(1-p)^{n-k}.
+\begin{aligned}
+&\mathbb P(X=k\mid Y=n)\\
+&=\frac{\mathbb P(X=k,Y=n)}{\mathbb P(Y=n)}\\
+&=\binom nk p^k(1-p)^{n-k}.
+\end{aligned}
 $$
 
-Pour tout entier $k>n$, cette probabilité vaut zéro. On reconnaît une loi binomiale de paramètres $n$ et $p$. Son espérance est $\mathbb E[X\mid Y=n]=np$.
+Pour tout entier $k>n$, cette probabilité vaut zéro. On reconnaît une loi binomiale de paramètres $n$ et $p$. À $n$ fixé, $X$ est bornée sous cette loi. Son espérance est donc définie et vaut $\mathbb E[X\mid Y=n]=np$.
 
-Avant de calculer les espérances, vérifions l’intégrabilité. Comme $Y$ suit une loi de Poisson, $\mathbb E[Y]=\lambda$ et $\mathbb E[Y^2]=\lambda+\lambda^2$. On a $0\le X\le Y$ et $0\le XY\le Y^2$ presque sûrement. Ainsi, $X$ et $XY$ sont intégrables.
+Avant d’appliquer la formule de l’espérance totale, vérifions l’intégrabilité sous la loi jointe. Comme $Y$ suit une loi de Poisson, $\mathbb E[Y]=\lambda$ et $\mathbb E[Y^2]=\lambda+\lambda^2$ sont finies. On a $0\le X\le Y$ et $0\le XY\le Y^2$ presque sûrement. Ainsi, $X$, $Y$ et $XY$ sont intégrables.
 
-Sachant que $Y=n$, le produit $XY$ vaut $nX$. Ses valeurs sont donc les produits $nk$ pour $k\in\{0,\ldots,n\}$. On obtient $\mathbb E[XY\mid Y=n]=n\mathbb E[X\mid Y=n]=pn^2$. En appliquant la formule de l’espérance totale à $XY$ et à $X$, on trouve
+Sachant que $Y=n$, le produit $XY$ vaut $nX$. Ses valeurs sont donc les produits $nk$ pour $k\in\{0,\ldots,n\}$. Comme $n$ est fixé, on le sort de l’espérance conditionnelle.
 
 $$
 \begin{aligned}
-\mathbb E[XY]&=p\mathbb E[Y^2]=p(\lambda+\lambda^2),\\
+&\mathbb E[XY\mid Y=n]\\
+&=n\mathbb E[X\mid Y=n]=pn^2.
+\end{aligned}
+$$
+
+En appliquant la formule de l’espérance totale à $XY$ et à $X$, on trouve
+
+$$
+\begin{aligned}
+\mathbb E[XY]&=p\mathbb E[Y^2]\\
+&=p(\lambda+\lambda^2),\\
 \mathbb E[X]&=p\mathbb E[Y]=p\lambda.
 \end{aligned}
 $$
@@ -167,9 +189,10 @@ On peut maintenant calculer la covariance.
 
 $$
 \begin{aligned}
-\operatorname{Cov}(X,Y)
+&\operatorname{Cov}(X,Y)\\
 &=\mathbb E[XY]-\mathbb E[X]\mathbb E[Y]\\
-&=p(\lambda+\lambda^2)-(p\lambda)\lambda=p\lambda.
+&=p(\lambda+\lambda^2)-(p\lambda)\lambda\\
+&=p\lambda.
 \end{aligned}
 $$
 
@@ -186,7 +209,7 @@ Dans une maison de retraite, le nombre de chutes $X$ au cours d’une année sui
 **Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.
 :::
 
-**Valeurs possibles.** Le nombre de chutes $X$ peut être n’importe quel entier naturel. Le nombre de fractures $Y$ est aussi un entier naturel. Puisqu’une chute peut entraîner au plus une fracture dans ce modèle, $0\le Y\le X$ presque sûrement.
+**Valeurs possibles.** Le nombre de chutes $X$ peut être n’importe quel entier naturel. Puisqu’une chute peut entraîner au plus une fracture, le nombre de fractures $Y$ est entier et vérifie $0\le Y\le X$ presque sûrement. Si $p=0$, alors $Y=0$ presque sûrement. Si $p>0$, chaque entier naturel $k$ est possible pour $Y$. Il suffit qu’il y ait exactement $k$ chutes et que chacune entraîne une fracture.
 
 #### 1. Loi conditionnelle
 
@@ -197,21 +220,25 @@ Pour chaque numéro $j\in\{1,\ldots,n\}$, notons $I_j$ l’indicatrice d’une f
 Si $0<p<1$, les valeurs possibles de $Y$ sachant $X=n$ sont exactement $0,\ldots,n$. Soit $k\in\{0,\ldots,n\}$. On a
 
 $$
-\mathbb P(Y=k\mid X=n)=\binom nk p^k(1-p)^{n-k}.
+\begin{aligned}
+&\mathbb P(Y=k\mid X=n)\\
+&=\binom nk p^k(1-p)^{n-k}.
+\end{aligned}
 $$
 
-Si $p=0$, alors $Y$ vaut toujours $0$. Si $p=1$, alors $Y=X$ et, sachant $X=n$, la seule valeur possible de $Y$ est $n$. Sur l’ensemble de l’année, lorsque $p>0$, $Y$ peut prendre tout entier naturel $k$. En effet, il est possible d’avoir exactement $k$ chutes et que chacune entraîne une fracture.
+Si $p=0$, la loi conditionnelle est concentrée en $0$. Si $p=1$, elle est concentrée en $n$.
 
 #### 2. Espérances
 
-Comme $X$ suit une loi de Poisson, $\mathbb E[X]=\lambda<+\infty$. La borne $0\le Y\le X$ montre que $Y$ est intégrable. Soit $n\in\mathbb N$. L’espérance de la loi binomiale donne $\mathbb E[Y\mid X=n]=np$. Ce nombre dépend de la valeur $n$ observée. Sans fixer cette valeur, l’espérance conditionnelle s’écrit $\mathbb E[Y\mid X]=pX$.
+Comme $X$ suit une loi de Poisson, $\mathbb E[X]=\lambda<+\infty$. La borne $0\le Y\le X$ montre que $Y$ est intégrable. Soit $n\in\mathbb N$. Sous la loi conditionnelle sachant $X=n$, $Y$ est bornée par $n$. L’espérance binomiale donne alors $\mathbb E[Y\mid X=n]=np$. Ce nombre dépend de la valeur $n$ observée. Sans fixer cette valeur, l’espérance conditionnelle s’écrit $\mathbb E[Y\mid X]=pX$.
 
 Pour obtenir le nombre moyen de fractures sur l’année, on applique la formule de l’espérance totale.
 
 $$
-\mathbb E[Y]
-=\mathbb E\bigl[\mathbb E[Y\mid X]\bigr]
-=p\mathbb E[X]=p\lambda.
+\begin{aligned}
+\mathbb E[Y]&=\mathbb E\bigl[\mathbb E[Y\mid X]\bigr]\\
+&=p\mathbb E[X]=p\lambda.
+\end{aligned}
 $$
 
 ## Exercice 4
@@ -237,35 +264,33 @@ Dans la formule de probabilité conditionnelle, on remplace donc l’événement
 
 $$
 \begin{aligned}
-\mathbb P(Y=k\mid S=n)
+&\mathbb P(Y=k\mid S=n)\\
 &=\frac{\mathbb P(X=n-k,Y=k)}{\mathbb P(S=n)}\\
 &=\frac{\mathbb P(X=n-k)\mathbb P(Y=k)}{\mathbb P(S=n)}.
 \end{aligned}
 $$
 
-On remplace les trois probabilités par les masses de Poisson correspondantes. Au numérateur, les facteurs $e^{-\lambda}$ et $e^{-\mu}$ donnent $e^{-(\lambda+\mu)}$, qui se simplifie avec le même facteur au dénominateur.
+On remplace les trois probabilités par leurs expressions. Le facteur $e^{-(\lambda+\mu)}$ se simplifie entre le numérateur et le dénominateur. Posons $p=\mu/(\lambda+\mu)$, de sorte que $1-p=\lambda/(\lambda+\mu)$.
 
 $$
 \begin{aligned}
-\mathbb P(Y=k\mid S=n)
+&\mathbb P(Y=k\mid S=n)\\
 &=\frac{n!}{k!(n-k)!}
  \frac{\mu^k\lambda^{n-k}}{(\lambda+\mu)^n}\\
-&=\binom nk
-\left(\frac{\mu}{\lambda+\mu}\right)^k
-\left(\frac{\lambda}{\lambda+\mu}\right)^{n-k}.
+&=\binom nk p^k(1-p)^{n-k}.
 \end{aligned}
 $$
 
-Pour tout entier $k>n$, la probabilité conditionnelle vaut zéro. Sachant $S=n$, la variable $Y$ suit donc une loi binomiale de paramètres $n$ et $\mu/(\lambda+\mu)$. Le numérateur $\mu$ correspond aux textos et le dénominateur $\lambda+\mu$ au total des communications.
+Pour tout entier $k>n$, la probabilité conditionnelle vaut zéro. Sachant $S=n$, $Y$ suit donc une loi binomiale de paramètres $n$ et $p$. Dans $p$, le numérateur $\mu$ correspond aux textos et le dénominateur $\lambda+\mu$ au total des communications.
 
 #### 2. Nombre moyen de textos
 
-Le nombre de textos $Y$ est intégrable, car il suit une loi de Poisson de moyenne $\mu$. Soit $n\in\mathbb N$ le nombre total de communications observé. L’espérance de la loi binomiale donne
+Le nombre de textos $Y$ est intégrable, car il suit une loi de Poisson de moyenne $\mu$. Soit $n\in\mathbb N$ le nombre total de communications observé. Sous la loi conditionnelle sachant $S=n$, $Y$ est bornée par $n$. Son espérance binomiale vaut
 
 $$
-\mathbb E[Y\mid S=n]=n\frac{\mu}{\lambda+\mu}.
+\mathbb E[Y\mid S=n]=np=n\frac{\mu}{\lambda+\mu}.
 $$
 
-Lorsque le total reste aléatoire, on écrit $\mathbb E[Y\mid S]=S\mu/(\lambda+\mu)$, avec $S=X+Y$.
+Lorsque le total reste aléatoire, on écrit $\mathbb E[Y\mid S]=pS$, avec $S=X+Y$.
 
 [Exercices 5 à 10](VectAleaDis-5-9.qmd)

@@ -1,5 +1,8 @@
 ---
 pagetitle: "Vecteurs aléatoires discrets et continus — Exercices 5 à 10"
+format:
+  html:
+    html-math-method: mathml
 ---
 
 [Enseignement · ENSAI 1re année](../../ensai1A.qmd){.td-course-link}
@@ -32,7 +35,7 @@ $$
 **Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.
 :::
 
-**Valeurs possibles.** La fonction $f$ est nulle hors du carré $[0,1]^2$. Une fois $c$ déterminé, le vecteur $\mathbf X$ prend donc ses valeurs dans ce carré presque sûrement. Chacune des variables $X$ et $Y$ prend ses valeurs dans $[0,1]$.
+**Valeurs possibles.** Une fois $f$ normalisée, $\mathbf X=(X,Y)^\top$ prend ses valeurs dans le carré $[0,1]^2$ presque sûrement. Chacune des coordonnées $X$ et $Y$ prend donc ses valeurs dans $[0,1]$.
 
 #### 1. Normalisation de la densité
 
@@ -57,7 +60,7 @@ L’égalité $c+1/2=1$ donne $c=1/2$. Avec cette valeur, $f(x,y)\ge1/2$ sur le 
 
 La densité jointe ne peut pas s’écrire comme le produit des densités marginales. Or l’indépendance de $X$ et $Y$ exige cette factorisation presque partout. Les variables $X$ et $Y$ sont donc dépendantes.
 
-**Illustration par le calcul des densités marginales.** Calculons ces densités pour voir où la factorisation échoue.
+**Illustration par le calcul des densités marginales.** Notons $f_X$ la densité de $X$ et $f_Y$ celle de $Y$. Calculons-les pour voir où la factorisation échoue.
 
 Soient $x,y\in\mathbb R$. On a $f_{\mathbf X}(x,y)=f_{\mathbf X}(y,x)$. Échanger les coordonnées laisse donc la loi jointe inchangée. Ainsi, $X$ et $Y$ ont la même loi marginale.
 
@@ -88,7 +91,7 @@ Cette différence est strictement positive sur le carré $]1/2,1[^2$, qui a une 
 
 #### 3. Fonction de répartition jointe
 
-Soient $t_1,t_2\in\mathbb R$ deux seuils. Posons $\mathbf t=(t_1,t_2)^\top$. Pour écrire $F_{\mathbf X}(\mathbf t)$, on intègre la densité jointe sur les points de coordonnées $x\le t_1$ et $y\le t_2$. La densité est intégrable sur ce domaine puisqu’elle est bornée et nulle hors du carré unité.
+Soient $t_1,t_2\in\mathbb R$ deux seuils, l’un pour $X$ et l’autre pour $Y$. Posons $\mathbf t=(t_1,t_2)^\top$ et notons $F_{\mathbf X}$ la fonction de répartition de $\mathbf X$. Pour calculer $F_{\mathbf X}(\mathbf t)$, on intègre sur les points de coordonnées $x\le t_1$ et $y\le t_2$. La densité jointe est intégrable sur ce domaine puisqu’elle est bornée et nulle hors du carré unité.
 
 $$
 \begin{aligned}
@@ -174,9 +177,9 @@ La masse totale vaut $1$ exactement pour $c=2/[ab(a+b)]$. Cette constante est po
 
 #### 2. Moments mixtes
 
-Soient $p,q\in\mathbb N$. On a $0\le X^pY^q\le a^p b^q$ presque sûrement. Cette borne assure que $\mathbb E[|X^pY^q|]$ est finie. On peut donc appliquer le théorème de transfert. Dans l’intégrale sur $D$, la variable $x$ parcourt $[0,a]$ et la variable $y$ parcourt $[0,b]$.
+Soient $p,q\in\mathbb N$ les exposants associés respectivement à $X$ et à $Y$. On utilise la convention $X^0=Y^0=1$. On a $0\le X^pY^q\le a^p b^q$ presque sûrement. Cette borne assure que $\mathbb E[|X^pY^q|]$ est finie. On peut donc appliquer le théorème de transfert.
 
-On utilise $f(x,y)=c(x+y)$ sur le rectangle. Le terme en $x$ donne $cx^{p+1}y^q$ et le terme en $y$ donne $cx^py^{q+1}$. On sépare les intégrales en $x$ et en $y$ dans chaque terme.
+Dans l’intégrale sur $D$, $x$ parcourt $[0,a]$ et $y$ parcourt $[0,b]$. Le produit $x^py^qf(x,y)$ est borné par $ca^pb^q(a+b)$ sur ce rectangle d’aire finie. En développant $f(x,y)=c(x+y)$, on obtient les deux termes $cx^{p+1}y^q$ et $cx^py^{q+1}$. Le théorème de Fubini permet de séparer les intégrales en $x$ et en $y$ dans chacun de ces termes.
 
 $$
 \begin{aligned}
@@ -233,10 +236,12 @@ On calcule les deux variances, puis la covariance.
 
 $$
 \begin{aligned}
-\operatorname{Var}(X)&=\mathbb E[X^2]-(\mathbb E[X])^2\\
+&\operatorname{Var}(X)\\
+&=\mathbb E[X^2]-(\mathbb E[X])^2\\
 &=\frac7{18}-\left(\frac59\right)^2\\
 &=\frac{13}{162},\\[3pt]
-\operatorname{Var}(Y)&=\mathbb E[Y^2]-(\mathbb E[Y])^2\\
+&\operatorname{Var}(Y)\\
+&=\mathbb E[Y^2]-(\mathbb E[Y])^2\\
 &=\frac{16}{9}-\left(\frac{11}{9}\right)^2\\
 &=\frac{23}{81}.
 \end{aligned}
@@ -290,14 +295,17 @@ I_z&=\int_0^{+\infty}e^{-3z}\,dz=\frac13.
 \end{aligned}
 $$
 
-Les deux premières intégrales s’obtiennent avec la primitive de l’exponentielle décroissante. Pour la troisième, une primitive de $e^{-3z}$ est $-e^{-3z}/3$, qui tend vers zéro quand $z$ tend vers $+\infty$. La masse totale de $f$ vaut donc $cI_x I_y I_z=c/3$. L’égalité $c/3=1$ donne $c=3$. Avec cette valeur, $f$ est positive ou nulle partout.
+Les deux premières intégrales s’obtiennent avec la primitive de l’exponentielle décroissante. Pour la troisième, une primitive de $e^{-3z}$ est $-e^{-3z}/3$, qui tend vers zéro quand $z$ tend vers $+\infty$. L’intégrale de $f$ sur $\mathbb R^3$ vaut donc $cI_x I_y I_z=c/3$. L’égalité $c/3=1$ donne $c=3$. Avec cette valeur, $f$ est positive ou nulle partout. On note $f_{X,Y,Z}$ la densité jointe obtenue.
 
 #### 2. Lois et indépendance de $X$, $Y$ et $Z$
 
 La densité jointe se factorise en trois densités. Cela établit l’indépendance mutuelle de $X$, $Y$ et $Z$. Pour lire les marginales, soit $r\in\mathbb R$. Notons $g_1(r)=e^{-r}$ et $g_3(r)=3e^{-3r}$ si $r>0$. On donne aux deux fonctions la valeur zéro pour $r\le0$. Ce sont les densités exponentielles de taux $1$ et $3$. Pour tout $(x,y,z)\in\mathbb R^3$, on vérifie que
 
 $$
-f(x,y,z)=g_1(x)g_1(y)g_3(z).
+\begin{aligned}
+&f_{X,Y,Z}(x,y,z)\\
+&=g_1(x)g_1(y)g_3(z).
+\end{aligned}
 $$
 
 Les variables $X$ et $Y$ ont donc chacune pour densité $g_1$ et $Z$ a pour densité $g_3$.
@@ -349,11 +357,11 @@ Soient $X$ et $Y$ deux variables aléatoires indépendantes suivant chacune une 
 **Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.
 :::
 
-**Valeurs possibles.** $X$ et $Y$ prennent leurs valeurs dans $]0,+\infty[$ presque sûrement. Le quotient $V$ est défini puisque $Y>0$ presque sûrement. La somme $U$ et le quotient $V$ sont strictement positifs. À la question 2, on déterminera quels couples $(u,v)$ peuvent être obtenus.
+**Valeurs possibles.** $X$ et $Y$ prennent leurs valeurs dans $]0,+\infty[$ presque sûrement. Le quotient $V=X/Y$ est donc défini presque sûrement. La somme $U=X+Y$ et le quotient $V$ sont strictement positifs. La question 2 vérifie que tout couple de valeurs strictement positives est possible pour $(U,V)$.
 
 #### 1. Densité jointe de $X$ et $Y$
 
-Soient $x,y>0$. Par indépendance, la densité jointe est le produit des densités exponentielles.
+Soient $x,y>0$. Notons $f_{X,Y}$ la densité jointe de $(X,Y)$. Par indépendance, elle est le produit des densités exponentielles.
 
 $$
 \begin{aligned}
@@ -409,8 +417,8 @@ Soient $u,v>0$. Pour calculer la densité jointe de $(U,V)$, on évalue $f_{X,Y}
 $$
 \begin{aligned}
 &f_{U,V}(u,v)\\
-&=f_{X,Y}\bigl(h^{-1}(u,v)\bigr)
-  \bigl|\det J(u,v)\bigr|\\
+&=f_{X,Y}\bigl(h^{-1}(u,v)\bigr)\\
+&\quad{}\times\bigl|\det J(u,v)\bigr|\\
 &=\lambda^2 e^{-\lambda u}\frac{u}{(1+v)^2}\\
 &=\bigl(\lambda^2 u e^{-\lambda u}\bigr)
   \frac{1}{(1+v)^2}.
@@ -443,11 +451,11 @@ Soient $X$ et $Y$ deux variables aléatoires indépendantes de loi uniforme sur 
 **Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.
 :::
 
-**Valeurs possibles.** $X$ et $Y$ prennent leurs valeurs dans $]0,1[$ presque sûrement. En additionnant, on trouve $0<S<2$. En soustrayant, on trouve $-1<D<1$. Le rapport $R$ est strictement positif puisque $X,Y>0$ presque sûrement. Les calculs vont montrer quelles valeurs de $X$ ou de $Y$ sont compatibles avec une valeur donnée de $S$, $D$ ou $R$.
+**Valeurs possibles.** $X$ et $Y$ prennent leurs valeurs dans $]0,1[$ presque sûrement. La somme $S=X+Y$ prend ses valeurs dans $]0,2[$, et la différence $D=X-Y$ dans $]-1,1[$. Le rapport $R=X/Y$ est défini et strictement positif presque sûrement. On va déterminer quelles valeurs de $X$ ou de $Y$ sont compatibles avec une valeur donnée de $S$, $D$ ou $R$.
 
 On utilise la méthode de la fonction test, aussi appelée méthode de la fonction muette. Soit $\varphi:\mathbb R\to\mathbb R$ une fonction continue et bornée. Si l’espérance de $\varphi$ appliquée à une variable s’écrit, pour toute fonction test, comme l’intégrale de $\varphi(t)$ multipliée par une densité, cette densité est celle de la variable étudiée.
 
-Par indépendance, la densité jointe de $(X,Y)$ vaut $1$ sur $]0,1[^2$ et $0$ ailleurs. Les espérances de $\varphi(S)$, $\varphi(D)$ et $\varphi(R)$ existent puisque $\varphi$ est bornée. Les intégrales correspondantes sur le carré sont absolument convergentes, et le restent après chaque changement de variable. On peut donc appliquer le théorème de transfert puis utiliser Fubini pour changer l’ordre d’intégration.
+Par indépendance, la densité jointe de $(X,Y)$ vaut $1$ sur $]0,1[^2$ et $0$ ailleurs. Notons $M$ une borne de $|\varphi|$. Les variables $\varphi(S)$, $\varphi(D)$ et $\varphi(R)$ sont intégrables, car leur valeur absolue ne dépasse pas $M$. Dans les intégrales du théorème de transfert, le carré a une aire de $1$, donc l’intégrale de la valeur absolue est au plus $M$. Le changement de variable conserve cette intégrale absolue. On pourra donc utiliser Fubini pour changer l’ordre d’intégration.
 
 #### 1. Densité de la somme
 
@@ -470,7 +478,8 @@ Après inversion des intégrales par Fubini, la longueur de chaque intervalle mu
 
 $$
 \begin{aligned}
-\mathbb E[\varphi(S)]&=\int_0^1\varphi(t)t\,dt\\
+&\mathbb E[\varphi(S)]\\
+&=\int_0^1\varphi(t)t\,dt\\
 &\quad+\int_1^2\varphi(t)(2-t)\,dt.
 \end{aligned}
 $$
@@ -479,7 +488,7 @@ On lit ainsi les deux morceaux de la densité de $S$. Elle vaut zéro hors de $]
 
 #### 2. Densité de la différence
 
-Fixons $x\in]0,1[$. Pour $y\in]0,1[$, posons $t=x-y$. Quand $y$ croît de $0$ à $1$, $t$ décroît de $x$ à $x-1$. Comme $dy=-dt$, le signe change quand on remet les bornes dans l’ordre croissant.
+Fixons $x\in]0,1[$. Pour $y\in]0,1[$, posons $t=x-y$. Quand $y$ croît de $0$ à $1$, $t$ décroît de $x$ à $x-1$. La substitution donne $dy=-dt$. En inversant les bornes, on absorbe ce signe moins.
 
 $$
 \begin{aligned}
@@ -574,7 +583,7 @@ $$
 
 Échanger les coordonnées laisse le disque et la densité jointe inchangés. Les deux lois marginales sont donc identiques. Calculons celle de $X$.
 
-Soit $x\in[-R,R]$. Les valeurs de $y$ qui vérifient $x^2+y^2\le R^2$ satisfont $-s(x)\le y\le s(x)$, où l’on pose $s(x)=\sqrt{R^2-x^2}$. À $x$ fixé, on intègre une constante sur cet intervalle de longueur finie. L’intégrale par rapport à $y$ est donc bien définie.
+Soit $x\in[-R,R]$. Posons $s(x)=\sqrt{R^2-x^2}$. Les valeurs de $y$ qui vérifient $x^2+y^2\le R^2$ sont celles de l’intervalle $[-s(x),s(x)]$. À $x$ fixé, on intègre une constante sur cet intervalle de longueur finie. L’intégrale par rapport à $y$ est donc bien définie.
 
 $$
 \begin{aligned}
@@ -640,7 +649,7 @@ Les espérances marginales valent zéro. Dans la formule de covariance, le produ
 
 #### 4. Densité de la distance à l’origine
 
-Soit $\varphi:\mathbb R\to\mathbb R$ une fonction continue et bornée. La variable $\varphi(U)$ est intégrable. Le théorème de transfert donne une intégrale sur $D_R$. Dans les coordonnées polaires définies à la question précédente, la distance $\sqrt{x^2+y^2}$ vaut $r$. L’intégrande $\varphi(r)r$ est borné pour $0\le r\le R$. Il est donc intégrable sur le domaine de coordonnées polaires.
+Soit $\varphi:\mathbb R\to\mathbb R$ une fonction continue et bornée. Comme $\varphi$ est bornée, $\varphi(U)$ est intégrable. Le théorème de transfert donne une intégrale sur $D_R$. Dans les coordonnées polaires définies à la question précédente, la distance $\sqrt{x^2+y^2}$ vaut $r$. Le facteur $r$ du déterminant jacobien donne l’intégrande $\varphi(r)r$, qui est borné sur le domaine de coordonnées polaires. Ce domaine a une aire finie, donc l’intégrande y est intégrable.
 
 $$
 \begin{aligned}
