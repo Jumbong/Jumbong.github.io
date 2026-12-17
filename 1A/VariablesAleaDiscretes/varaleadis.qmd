@@ -1,10 +1,15 @@
 ---
 pagetitle: "Exercices sur les variables aléatoires discrètes"
+format:
+  html:
+    html-math-method: mathml
 ---
 
 [Enseignement · ENSAI 1re année](../../ensai1A.qmd){.td-course-link}
 
 # 4. Variables aléatoires discrètes
+
+On note $\mathbb N=\{0,1,2,\ldots\}$.
 
 ::: {.td-preface}
 Compter des succès peut mener à des lois différentes selon le nombre d’essais, l’indépendance et ce que l’on observe. Dans ce TD, on choisit d’abord le modèle adapté, puis on en tire les moments, les probabilités conditionnelles ou les paramètres.
@@ -29,28 +34,30 @@ Dans chacune des situations, identifier si $X$ suit une loi binomiale. Si oui, d
 ### Correction Exercice 1
 
 ::: {.td-method}
-Avant d’écrire une loi binomiale, posons trois questions. Le nombre d’essais est-il fixé ? Les essais sont-ils indépendants ? La probabilité de succès est-elle la même à chaque essai ?
+**Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.
 :::
+
+**Valeurs possibles.** Dans chaque situation, $X$ est un entier positif ou nul. Si l’on compte des succès parmi $n$ essais, alors $X$ est au plus égal à $n$. On note $p$ la probabilité de succès d’un essai lorsqu’elle est la même pour tous les essais.
 
 #### 1. Dean et les pizzas
 
-Avec 7 jours et $p=0{,}25$ chaque jour, il reste une hypothèse : l’indépendance d’un jour à l’autre. Sous cette hypothèse, $X\sim\mathcal B(7,0{,}25)$.
+Un succès correspond à un jour où Dean choisit une pizza. La semaine comporte $n=7$ jours, donc $X$ prend ses valeurs dans $\{0,\ldots,7\}$. Si les choix sont indépendants d’un jour à l’autre, $X$ suit une loi binomiale de paramètres $7$ et $0{,}25$.
 
 #### 2. Jessica et les lancers francs
 
-Notons $N$ le nombre de lancers tentés. Si $N$ est aléatoire, la loi de $X$ dépend de celle de $N$. Sachant $N=n$, on peut écrire $X\mid(N=n)\sim\mathcal B(n,0{,}60)$ sous l’hypothèse que, conditionnellement à ce nombre de tentatives, les réussites sont indépendantes et de probabilité $0{,}60$ chacune.
+Notons $N$ le nombre de lancers tentés. Soit $n\in\mathbb N$ une valeur de $N$ de probabilité positive. Sachant $N=n$, $X$ prend ses valeurs dans $\{0,\ldots,n\}$. Si les lancers sont indépendants sous ce conditionnement et réussissent chacun avec probabilité $0{,}60$, alors la loi conditionnelle de $X$ est binomiale de paramètres $n$ et $0{,}60$. Pour trouver la loi de $X$ quand $N$ est aléatoire, il faut aussi connaître la loi de $N$.
 
 #### 3. Sam et les carambars
 
-Pour un tirage uniforme sans remise, après avoir prélevé un carambar, il en reste 99 parmi 299 bonbons. La probabilité du prochain succès dépend donc du premier tirage. Le nombre de carambars suit une loi hypergéométrique avec une population de taille $300$, dont $100$ carambars, et un échantillon de taille $10$.
+Un succès consiste à tirer un carambar. Le nombre $X$ de succès peut aller de $0$ à $10$. Pour un tirage uniforme sans remise, après avoir prélevé un carambar, il en reste $99$ parmi $299$ bonbons. La probabilité du succès suivant dépend donc du premier tirage. Le nombre de carambars suit une loi hypergéométrique avec une population de taille $300$, dont $100$ carambars, et un échantillon de taille $10$.
 
 #### 4. Marie et les pages paires ou impaires
 
-Si l’on compte les pages qui ont au moins une faute, on a deux groupes de 300 essais avec des probabilités différentes. Sous l’hypothèse d’indépendance entre les pages, le total est la somme de deux binomiales indépendantes, de paramètres $(300,0{,}01)$ et $(300,0{,}02)$. Pour compter les fautes elles-mêmes, il faudrait aussi connaître leur nombre par page lorsqu’une page contient plusieurs fautes.
+Notons $U$ et $V$ les nombres de pages avec au moins une faute parmi les pages paires et impaires. Chacun prend ses valeurs dans $\{0,\ldots,300\}$, et le nombre de pages touchées $U+V$ est au plus $600$. Si les pages sont indépendantes, $U$ et $V$ suivent des lois binomiales indépendantes de paramètres $(300,0{,}01)$ et $(300,0{,}02)$. Le nombre total de fautes $X$ coïncide avec $U+V$ si chaque page contient au plus une faute. Sinon, sa loi demande aussi de connaître le nombre de fautes sur une page touchée.
 
 #### 5. John et les fautes par page
 
-Chaque page apporte ici 0 ou 1 faute avec la même probabilité $p=0{,}01$. Si les pages sont indépendantes, les 600 pages donnent $X\sim\mathcal B(600,0{,}01)$.
+Chaque page apporte $0$ ou $1$ faute et la probabilité d’en avoir une vaut $p=0{,}01$. Le total $X$ prend ses valeurs dans $\{0,\ldots,600\}$. Si les pages sont indépendantes, $X$ suit une loi binomiale de paramètres $600$ et $0{,}01$.
 
 ::: {.td-takeaway}
 **À retenir.** Des essais indépendants avec des probabilités différentes donnent une somme de Bernoulli non identiques. Un tirage sans remise dans une population finie conduit ici à la loi hypergéométrique.
@@ -58,7 +65,7 @@ Chaque page apporte ici 0 ou 1 faute avec la même probabilité $p=0{,}01$. Si l
 
 ## Exercice 2
 
-Soit $X_1, \dots, X_n$ une suite de variables aléatoires indépendantes telles que, pour tout $k = 1, \dots, n$,
+Soit $n\ge1$ un entier. Soient $X_1,\ldots,X_n$ des variables aléatoires indépendantes telles que, pour tout $k\in\{1,\ldots,n\}$,
 
 $$
 \mathbb{P}(X_k=1)=\mathbb{P}(X_k=-1)=\frac12.
@@ -70,11 +77,13 @@ On parle de **marche aléatoire symétrique**, où le point de départ est $0$ a
 
 1. Calculer $E(S)$ et $V(S)$.
 
-Nous supposons maintenant que
+On conserve l’indépendance des pas et on fixe $p\in[0,1]$. Pour chaque $k\in\{1,\ldots,n\}$, on a maintenant
 
 $$
-\mathbb{P}(X_k=1)=p,\qquad
-\mathbb{P}(X_k=-1)=1-p,\qquad k=1,\ldots,n.
+\begin{aligned}
+\mathbb P(X_k=1)&=p,\\
+\mathbb P(X_k=-1)&=1-p.
+\end{aligned}
 $$
 
 Si $p > \dfrac{1}{2}$, on parle de **marche aléatoire à dérive positive**.
@@ -86,68 +95,53 @@ Si $p > \dfrac{1}{2}$, on parle de **marche aléatoire à dérive positive**.
 ### Correction — Exercice 2
 
 ::: {.td-method}
-Une marche à pas de longueur 1 dessine une trajectoire, mais sa position finale dépend seulement du nombre de pas vers la droite. Écrire chaque pas à partir d’une indicatrice de déplacement à droite ramène l’exercice aux moments d’une Bernoulli.
+**Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.
 :::
+
+**Valeurs possibles.** Pour chaque $i\in\{1,\ldots,n\}$, le pas $X_i$ est dans $\{-1,1\}$. S’il y a $j$ pas vers la droite, avec $0\le j\le n$, la position finale $S$ vaut $2j-n$. Pour $0<p<1$, toutes les valeurs $-n,-n+2,\ldots,n$ sont possibles. Pour $p=0$, $S=-n$ presque sûrement. Pour $p=1$, $S=n$ presque sûrement.
+
+Les pas sont bornés par $1$ en valeur absolue et $|S|\le n$. Les variables et leurs carrés sont donc intégrables avant de calculer les moyennes et les variances.
 
 #### 1) Calculer $E(S)$ et $V(S)$ dans le cas symétrique
 
-Pour chaque $X_i$ :
+Pour un indice $i\in\{1,\ldots,n\}$, les deux valeurs de $X_i$ sont équiprobables, donc $\mathbb E[X_i]=0$. Comme $X_i^2=1$, sa variance vaut $1$. On additionne les espérances par linéarité et les variances grâce à l’indépendance.
 
-- $\mathbb{E}(X_i) = 1 \cdot \frac{1}{2} + (-1) \cdot \frac{1}{2} = 0$,
-
-- $\mathbb{E}(X_i^2) = 1^2 = 1$ d’où $\operatorname{Var}(X_i) = \mathbb{E}(X_i^2) - \mathbb{E}(X_i)^2 = 1$.
-
-
-Par linéarité de l’espérance :
-$$\mathbb{E}(S) = \sum_{i=1}^n \mathbb{E}(X_i) = 0,$$
-
-Comme les $X_i$ sont indépendantes :
-$$\operatorname{Var}(S) = \sum_{i=1}^n \operatorname{Var}(X_i) = n.$$
+$$
+\begin{aligned}
+&\mathbb E[S]=\sum_{i=1}^n\mathbb E[X_i]=0,\\
+&\operatorname{Var}(S)\\
+&=\sum_{i=1}^n\operatorname{Var}(X_i)=n.
+\end{aligned}
+$$
 
 ---
 
 #### 2) Réécrire chaque pas à partir d’une Bernoulli {#montrer-que-lon-peut-réécrire-x-ay-b-avec-y-sim-bp}
 
-Posons $Y_i=\mathbf{1}_{\{X_i=1\}}$. Alors $Y_i$ vaut 1 avec probabilité $p$ et 0 avec probabilité $1-p$. Comme chaque $Y_i$ est une fonction de $X_i$ seul, les $Y_i$ sont indépendantes. Le cas $Y_i=0$ donne $b=-1$, et le cas $Y_i=1$ donne $a+b=1$. On obtient donc $X_i=2Y_i-1$.
+Pour tout $i\in\{1,\ldots,n\}$, posons $Y_i=\mathbf{1}_{\{X_i=1\}}$. Cette indicatrice vaut $1$ si le pas va à droite et $0$ sinon. C’est une Bernoulli de paramètre $p$. Comme chaque $Y_i$ est une fonction de $X_i$ seul, les $Y_i$ sont indépendantes. On choisit $b=-1$ pour le pas à gauche et $a+b=1$ pour le pas à droite. Ainsi, $X_i=2Y_i-1$, y compris pour $p=0$ ou $p=1$.
 
 ---
 
 #### 3) En déduire $E(S)$ et $V(S)$ dans le cas général
 
-On utilise $S=\sum_{i=1}^n X_i$ et $X_i=2Y_i-1$, où les $Y_i$ sont des variables de Bernoulli indépendantes de paramètre $p$.
-
-Par linéarité de l’espérance :
+Pour chaque $i\in\{1,\ldots,n\}$, la Bernoulli $Y_i$ a pour espérance $p$ et pour variance $p(1-p)$. En utilisant $X_i=2Y_i-1$, on obtient les deux moments d’un pas.
 
 $$
-\mathbb{E}(X_i) = \mathbb{E}{(2Y_i - 1)} =
-2\,\mathbb{E}(Y_i) - 1 = 2p - 1.
+\begin{aligned}
+&\mathbb E[X_i]=2p-1,\\
+&\operatorname{Var}(X_i)\\
+&=4\operatorname{Var}(Y_i)\\
+&=4p(1-p).
+\end{aligned}
 $$
 
-Calculons la variance :
-
-On sait que pour toute variable aléatoire $X = aY + b$, on a $\operatorname{Var}(X) = a^2\,\operatorname{Var}(Y)$. Donc :
-$$
-\operatorname{Var}(X_i) = \operatorname{Var}(2Y_i - 1) = 2^2\,\operatorname{Var}(Y_i) =
-   4\,\operatorname{Var}(Y_i) = 4\,p(1 - p).
-$$
-Donc :
-
-$$
-\mathbb{E}(S) = \sum_{i=1}^n \mathbb{E}(X_i) = n(2p - 1),
-$$
-
-$$
-\operatorname{Var}(S) = \sum_{i=1}^n \operatorname{Var}(X_i) = 4n\,p(1 - p).
-$$
+Les $n$ pas ont les mêmes moments et sont indépendants. Ainsi, $\mathbb E[S]=n(2p-1)$ et $\operatorname{Var}(S)=4np(1-p)$.
 
 ---
 
 #### Résumé final
 
-| Type de marche | $\mathbb{E}(S)$ | $\operatorname{Var}(S)$ |
-|---------------|----------------|-------------------------|
-| Symétrique ($p = \tfrac12$) | $0$ | $n$ |
-| Dérive positive ($p > \tfrac12$) | $n(2p - 1)$ | $4n\,p(1 - p)$ |
+Dans le cas symétrique, on retrouve la moyenne $0$ et la variance $n$ en remplaçant $p$ par $1/2$.
 
 ::: {.td-takeaway}
 **À retenir.** L’espérance additionne les dérives des pas. L’indépendance permet aussi d’additionner les variances, qui valent $4p(1-p)$ par pas.
@@ -155,7 +149,7 @@ $$
 
 ## Exercice 3
 
-Identifier les lois des variables aléatoires suivantes à partir de leur fonction génératrice des moments, donnée au voisinage de $0$.
+Soit $t\in\mathbb R$ au voisinage de $0$. Identifier les lois de $X$, $Y$ et $Z$ à partir de leurs fonctions génératrices des moments.
 
 1. $M_X(t) = 0.8 e^t + 0.2$
 
@@ -166,129 +160,26 @@ Identifier les lois des variables aléatoires suivantes à partir de leur foncti
 ### Correction — Exercice 3
 
 ::: {.td-method}
-Une fonction génératrice peut servir à reconnaître une loi. Ici, on cherche trois signatures : une combinaison de $1$ et $e^t$, la somme d’une série géométrique et une puissance entière.
+**Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.
 :::
+
+**Notations.** Pour une variable réelle $W$ et un seuil $t\in\mathbb R$, on note $M_W(t)=\mathbb E[e^{tW}]$ lorsque l’espérance est finie. Pour identifier $X$, $Y$ et $Z$, on compare leurs fonctions aux expressions connues au voisinage de $0$. Deux fonctions génératrices finies et égales sur un voisinage de $0$ caractérisent la même loi.
 
 #### Rappel : fonctions génératrices des moments
 
-1. **Loi de Bernoulli de paramètre $p$**
-
-On a
-$$
-\mathbb{P}(X = 1) = p, \qquad \mathbb{P}(X = 0) = 1 - p.
-$$
-
-Alors la fonction génératrice des moments est :
-$$
-M_X(t) = \mathbb{E}(e^{tX})
-= (1-p) e^{t \cdot 0} + p e^{t \cdot 1}
-= (1 - p) + p e^t.
-$$
-
-2. **Loi géométrique de paramètre $p$ sur $\{1,2,\dots\}$**
-
-On prend la convention
-$$
-\mathbb{P}(Y = k) = (1 - p)^{k-1} p, \quad k \ge 1.
-$$
-
-Alors
-$$
-M_Y(t) = \mathbb{E}(e^{tY})
-= \sum_{k=1}^{\infty} e^{tk} (1-p)^{k-1} p
-= p e^t \sum_{k=0}^{\infty} \big((1-p)e^t\big)^k.
-$$
-
-Pour $| (1-p)e^t | < 1$, c’est une série géométrique :
-$$
-\sum_{k=0}^{\infty} r^k = \frac{1}{1-r}.
-$$
-
-Pour $0<p<1$ et $t<-\log(1-p)$, on obtient
-$$
-M_Y(t) = \frac{p e^t}{1 - (1-p) e^t}.
-$$
-
-3. **Loi binomiale $\mathcal{B}(n,p)$**
-
-Soit $Z\sim\mathcal{B}(n,p)$. La variable $Z$ a la même loi que la somme
-$$
-X_1 + \cdots + X_n,
-$$
-où les $X_i$ sont indépendantes et suivent toutes une Bernoulli$(p)$.
-
-On sait que, pour une Bernoulli$(p)$,
-$$
-M_{X_i}(t) = (1-p) + p e^t.
-$$
-
-L’égalité en loi permet de calculer $M_Z$ à partir de cette somme. Par indépendance,
-$$
-M_Z(t) = \mathbb{E}(e^{tZ})
-= \mathbb{E}\big(e^{t(X_1 + \cdots + X_n)}\big)
-= \prod_{i=1}^n \mathbb{E}(e^{tX_i})
-= \big((1-p) + p e^t\big)^n.
-$$
-
----
+- **Bernoulli.** Soit $B$ une Bernoulli de paramètre $p\in]0,1[$. Elle prend les valeurs $0$ et $1$. Pour chaque réel $t$, $e^{tB}$ est bornée. En additionnant les contributions de ces deux valeurs, on obtient $M_B(t)=(1-p)+pe^t$.
+- **Géométrique.** Soit $G$ une géométrique de paramètre $p\in]0,1[$ qui compte le lancer réussi. Pour un entier $k\ge1$, $\mathbb P(G=k)=(1-p)^{k-1}p$. Posons $q=1-p$. Les termes de l’espérance de $e^{tG}$ forment une série géométrique de raison $qe^t$. Elle converge si $t<-\log q$, auquel cas $M_G(t)=pe^t/(1-qe^t)$.
+- **Binomiale.** Soit $K$ une binomiale de paramètres $n\ge1$ et $p\in]0,1[$. Elle compte les succès de $n$ essais indépendants et prend les valeurs $0,\ldots,n$. Pour chaque réel $t$, l’exponentielle $e^{tK}$ est bornée. Écrire $K$ comme somme de Bernoulli indépendantes permet de multiplier leurs fonctions génératrices. On trouve $M_K(t)=(1-p+pe^t)^n$.
 
 #### Identification des lois
 
-L’égalité de deux fonctions génératrices sur un voisinage de $0$ implique l’égalité des lois correspondantes.
-
-1. On a
-$$
-M_X(t) = 0.8 e^t + 0.2 = 0.2 + 0.8 e^t.
-$$
-
-En comparant avec $(1-p) + p e^t$, on obtient $p = 0.8$.
-
-> Donc $X$ suit une loi de Bernoulli de paramètre $0.8$ :
-> $$
-> X \sim \text{Bernoulli}(0.8).
-> $$
-
-2. On a
-$$
-M_Y(t) = \dfrac{0.1 e^t}{1 - 0.9 e^t}.
-$$
-
-En comparant avec
-$$
-M_Y(t) = \frac{p e^t}{1 - (1-p) e^t},
-$$
-on lit $p = 0.1$ et $1-p = 0.9$.
-
-> Donc $Y$ suit une loi géométrique de paramètre $p = 0.1$ (sur $\{1,2,\dots\}$) :
-> $$
-> Y \sim \text{Géométrique}(p = 0.1).
-> $$
-
-3. On a
-$$
-M_Z(t) = (0.3 e^t + 0.7)^{14}
-= \big( (1 - 0.3) + 0.3 e^t \big)^{14}.
-$$
-
-En comparant avec
-$$
-M_Z(t) = \big( (1-p) + p e^t \big)^n,
-$$
-on obtient $p = 0.3$ et $n = 14$.
-
-> Donc $Z$ suit une loi binomiale $\mathcal{B}(14, 0.3)$ :
-> $$
-> Z \sim \mathcal{B}(n = 14, p = 0.3).
-> $$
-
-::: {.td-takeaway}
-**À retenir.** Les trois lois sont une Bernoulli, une géométrique comptant le lancer réussi et une binomiale. Pour la géométrique, la présence de $e^t$ au numérateur indique que le support commence à 1.
-:::
+1. Dans $M_X$, le coefficient de $e^t$ vaut $0{,}8$. On reconnaît une Bernoulli de paramètre $0{,}8$. Les valeurs possibles sont $0$ et $1$.
+2. Dans $M_Y$, le numérateur est $0{,}1e^t$ et le dénominateur est $1-0{,}9e^t$. On reconnaît une géométrique de paramètre $0{,}1$. Les valeurs possibles sont $1,2,\ldots$.
+3. Dans $M_Z$, le coefficient de $e^t$ dans la parenthèse vaut $0{,}3$ et la puissance vaut $14$. On reconnaît une binomiale de paramètres $14$ et $0{,}3$. Les valeurs possibles sont les entiers de $0$ à $14$.
 
 ## Exercice 4
 
-Soit $X$ une variable aléatoire telle que
-$$\mathbb{P}(X = k) = \frac{k}{10} \quad \text{pour } k = 1, 2, 3, 4.$$
+Soit $X$ une variable aléatoire à valeurs dans $\{1,2,3,4\}$. Pour chaque $k$ de cet ensemble, $\mathbb P(X=k)=k/10$.
 
 Soit $Y$ une variable aléatoire indépendante de $X$, et suivant la même distribution.
 
@@ -297,118 +188,42 @@ Calculer la loi de probabilité de $X + Y$.
 ### Correction — Exercice 4
 
 ::: {.td-method}
-Pour que la somme vaille 5, plusieurs couples sont possibles. On les réunit par diagonale dans le tableau. La probabilité de chaque couple se calcule par un produit, grâce à l’indépendance.
+**Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.
 :::
 
-On a
-$$
-\mathbb{P}(X = k) = \frac{k}{10}, \quad k = 1,2,3,4,
-$$
-et $Y$ est indépendante de $X$ et de même loi.
+**Valeurs possibles.** $X$ et $Y$ prennent chacune les valeurs $1,2,3,4$. Posons $S=X+Y$. L’indépendance assure que chaque couple de valeurs a une probabilité strictement positive. Les sommes possibles sont donc les entiers de $2$ à $8$.
 
-
-|         | $Y=1$ | $Y=2$ | $Y=3$ | $Y=4$ |
-| ------- | ----- | ----- | ----- | ----- |
-| $X=1$   | 2     | 3     | 4     | 5     |
-| $X=2$   | 3     | 4     | 5     | 6     |
-| $X=3$   | 4     | 5     | 6     | 7     |
-| $X=4$   | 5     | 6     | 7     | 8     |
-
-
-La variable $S = X + Y$ prend des valeurs entières de $2$ à $8$.
-
-
-La variable aléatoire $X + Y$ prend ses valeurs dans $\{2, \dots, 8\}$.  
-
-Pour $k \in \{2, \dots, 8\}$, nous avons en utilisant la formule des probabilités totales :
+Soit $j\in\mathbb Z$. Notons $p_j=\mathbb P(X=j)=\mathbb P(Y=j)$. On a $p_j=j/10$ pour $j=1,2,3,4$, et $p_j=0$ ailleurs. Soit $k\in\{2,\ldots,8\}$. Si $Y=\ell$, avec $\ell\in\{1,2,3,4\}$, la somme vaut $k$ exactement si $X=k-\ell$. Par indépendance, ce couple a une masse $p_{k-\ell}p_\ell$. Les événements obtenus pour les différentes valeurs de $\ell$ sont disjoints, donc on additionne leurs masses.
 
 $$
-\mathbb{P}(X + Y = k)
-= \sum_{l=1}^{4} \mathbb{P}(X + Y = k \mid Y = l)\,\mathbb{P}(Y = l)
+\begin{aligned}
+\mathbb P(S=k)=\sum_{\ell=1}^{4}p_{k-\ell}p_\ell.
+\end{aligned}
 $$
 
-$$
-= \sum_{l=1}^{4} \mathbb{P}(X = k - l \mid Y = l)\,\mathbb{P}(Y = l)
-$$
+Par exemple, pour $k=5$, les couples $(1,4)$, $(2,3)$, $(3,2)$ et $(4,1)$ contribuent. Le produit des deux masses divise chaque produit d’entiers par $100$.
 
-$$
-= \sum_{l=1}^{4} \mathbb{P}(X = k - l)\,\mathbb{P}(Y = l) \quad \text{car $X$ et $Y$ sont indépendantes.}
-$$
+| $k$ | Calcul | Masse |
+|:---:|:---:|:---:|
+| $2$ | $1$ | $0{,}01$ |
+| $3$ | $2+2$ | $0{,}04$ |
+| $4$ | $3+4+3$ | $0{,}10$ |
+| $5$ | $4+6+6+4$ | $0{,}20$ |
+| $6$ | $8+9+8$ | $0{,}25$ |
+| $7$ | $12+12$ | $0{,}24$ |
+| $8$ | $16$ | $0{,}16$ |
 
-Pour tout $k\in\{2,\ldots,8\}$, seuls les indices $l$ tels que $1\le l\le4$ et $1\le k-l\le4$ contribuent à la somme.
-
-On note
-$$
-p_1 = 0.1,\quad p_2 = 0.2,\quad p_3 = 0.3,\quad p_4 = 0.4.
-$$
-
-On calcule alors, cas par cas :
-
-- Pour $k = 2$  
-  $$(X,Y) = (1,1) \quad\Rightarrow\quad \mathbb{P}(S=2) = p_1 p_1 = 0.1\times 0.1 = 0.01.$$
-
-- Pour $k = 3$  
-  $$(X,Y)\in\{(1,2),(2,1)\}$$
-  $$
-  \mathbb{P}(S=3) = p_1 p_2 + p_2 p_1 = 0.1\times 0.2 + 0.2\times 0.1 = 0.04.
-  $$
-
-- Pour $k = 4$
-
-  $$(X,Y)\in\{(1,3),(2,2),(3,1)\}$$
-  $$
-  \mathbb{P}(S=4) = p_1 p_3 + p_2 p_2 + p_3 p_1
-  = 0.1\times 0.3 + 0.2\times 0.2 + 0.3\times 0.1
-  = 0.10.
-  $$
-
-- Pour $k = 5$  
-  $$(X,Y)\in\{(1,4),(2,3),(3,2),(4,1)\}$$
-  $$
-  \mathbb{P}(S=5) = p_1 p_4 + p_2 p_3 + p_3 p_2 + p_4 p_1
-  = 0.04 + 0.06 + 0.06 + 0.04 = 0.20.
-  $$
-
-- Pour $k = 6$  
-  $$(X,Y)\in\{(2,4),(3,3),(4,2)\}$$
-  $$
-  \mathbb{P}(S=6) = p_2 p_4 + p_3 p_3 + p_4 p_2
-  = 0.2\times 0.4 + 0.3\times 0.3 + 0.4\times 0.2
-  = 0.08 + 0.09 + 0.08 = 0.25.
-  $$
-
-- Pour $k = 7$  
-  $$(X,Y)\in\{(3,4),(4,3)\}$$
-  $$
-  \mathbb{P}(S=7) = p_3 p_4 + p_4 p_3
-  = 0.3\times 0.4 + 0.4\times 0.3
-  = 0.24.
-  $$
-
-- Pour $k = 8$  
-  $$(X,Y) = (4,4) \quad\Rightarrow\quad \mathbb{P}(S=8) = p_4 p_4 = 0.4\times 0.4 = 0.16.$$
-
-On obtient donc la loi de $S = X+Y$ :
-
-$$
-\begin{array}{c|ccccccc}
-s      & 2    & 3    & 4    & 5    & 6    & 7    & 8    \\ \hline
-\mathbb{P}(S=s) & 0.01 & 0.04 & 0.10 & 0.20 & 0.25 & 0.24 & 0.16
-\end{array}
-$$
-
-(On vérifie que la somme vaut bien $1$: $0.01 + 0.04 + 0.10 + 0.20 + 0.25 + 0.24 + 0.16 = 1$.)
+La masse vaut zéro pour les autres sommes. La somme des sept probabilités du tableau vaut $1$.
 
 ::: {.td-takeaway}
-**À retenir.** Une diagonale regroupe tous les couples ayant la même somme. Additionner leurs masses est la version discrète du produit de convolution.
+**À retenir.** La somme qui regroupe les probabilités des couples ayant le même total est la convolution des deux lois discrètes.
 :::
 
 ## Exercice 5
 
 Un statisticien a modélisé le nombre de mots d’une recherche sur internet en utilisant une loi de Poisson. Supposons que la longueur moyenne est de 3 mots, et soit $X$ le nombre de mots d’une recherche. Comme une recherche ne peut pas être vide, nous utilisons une modélisation par une loi de probabilité restreinte définie par
 
-$$\mathbb{P}(X = k) = \mathbb{P}(Y = k \mid Y \neq 0),\qquad k\ge1,$$
-où $Y\sim\operatorname{Pois}(\lambda)$ avec $\lambda>0$.
+On suppose que $Y$ suit une loi de Poisson de paramètre $\lambda>0$. Pour chaque entier $k\ge1$, on pose $\mathbb P(X=k)=\mathbb P(Y=k\mid Y>0)$.
 
 1) Trouver la loi de $X$.  
 2) Donner la valeur de $\lambda$ correspondant à une longueur moyenne de 3 mots.  
@@ -417,25 +232,30 @@ où $Y\sim\operatorname{Pois}(\lambda)$ avec $\lambda>0$.
 ### Correction — Exercice 5
 
 ::: {.td-method}
-Une loi de Poisson donne une place aux recherches de zéro mot. Dès qu’on enlève ces recherches, les poids et la moyenne changent. On va donc retrouver le paramètre de Poisson à partir de la moyenne des recherches que l’on observe.
+**Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.
 :::
+
+**Valeurs possibles.** La variable $Y$ de loi de Poisson de paramètre $\lambda>0$ peut prendre tout entier naturel, y compris $0$. Le nombre de mots $X$ ne prend que des valeurs strictement positives. Sa loi est celle de $Y$ conditionnée par $\{Y>0\}$, de probabilité $1-e^{-\lambda}>0$.
 
 #### 1. Construire la loi des recherches non vides
 
 Notons $Y\sim\operatorname{Pois}(\lambda)$ avec $\lambda>0$. Pour $k\ge 1$, observer $Y=k$ implique déjà $Y\ne 0$. La probabilité conditionnelle devient
 $$
-P(X=k)
-=\frac{P(Y=k)}{P(Y\ne 0)}
-=\frac{e^{-\lambda}}{1-e^{-\lambda}}\frac{\lambda^k}{k!}.
+\begin{aligned}
+\mathbb P(X=k)&=\frac{\mathbb P(Y=k)}{\mathbb P(Y>0)}\\
+&=\frac{e^{-\lambda}}{1-e^{-\lambda}}\frac{\lambda^k}{k!}.
+\end{aligned}
 $$
 En divisant par $1-e^{-\lambda}$, on redistribue sur les valeurs positives la masse retirée à zéro.
 
 #### 2. Relier la moyenne à $\lambda$
 
-Dans le calcul de l’espérance de $Y$, la valeur 0 apporte une contribution nulle. Il reste la même somme au numérateur après troncature, divisée par la probabilité de garder une recherche.
+Comme $Y$ suit une loi de Poisson, son espérance vaut $\lambda$ et est finie. La somme des contributions $k\mathbb P(Y=k)$ pour les entiers $k\ge1$ vaut aussi $\lambda$, puisque $k=0$ ne contribue pas. En divisant cette somme par $1-e^{-\lambda}>0$, on obtient une quantité finie. La variable $X$ est donc intégrable et
 $$
-E(X)=\frac{\sum_{k\ge 1}kP(Y=k)}{P(Y\ne 0)}
-=\frac{\lambda}{1-e^{-\lambda}}.
+\begin{aligned}
+\mathbb E[X]&=\frac{\sum_{k\ge1} k\mathbb P(Y=k)}{\mathbb P(Y>0)}\\
+&=\frac{\lambda}{1-e^{-\lambda}}.
+\end{aligned}
 $$
 
 #### Détermination de $\lambda$ par le théorème du point fixe {#determination-de-lambda}
@@ -444,8 +264,7 @@ Pour une longueur moyenne de 3 mots, on cherche $\lambda>0$ tel que
 $$
 \frac{\lambda}{1-e^{-\lambda}}=3.
 $$
-Sur ce domaine, l’équation est équivalente à $\lambda=g(\lambda)$, où
-$g(t)=3(1-e^{-t})$. On appelle **point fixe** de $g$ un nombre que $g$ renvoie sur lui-même.
+Pour $t\in[0,+\infty[$, posons $g(t)=3(1-e^{-t})$. Sur le domaine $\lambda>0$, l’équation est équivalente à $\lambda=g(\lambda)$. On appelle **point fixe** de $g$ un nombre que $g$ renvoie sur lui-même.
 
 ::: {.callout-note}
 
@@ -484,9 +303,9 @@ $$
 
 #### 3. Calculer le risque d’une recherche de six mots ou plus
 
-Le complément de $\{X\ge6\}$ ne contient que les cinq longueurs possibles de 1 à 5. On additionne leurs masses et on retranche le total de 1.
+Le complément de $\{X\ge6\}$ regroupe les longueurs $k=1,\ldots,5$. On additionne leurs masses et on retranche le total de $1$.
 $$
-P(X\ge 6)
+\mathbb P(X\ge6)
 =1-\frac{e^{-\lambda}}{1-e^{-\lambda}}
 \sum_{k=1}^5\frac{\lambda^k}{k!}.
 $$
@@ -498,13 +317,13 @@ Avec $\lambda\approx 2{,}821439$, cette probabilité vaut environ $0{,}07124$, s
 
 ## Exercice 6
 
-La loi de probabilité jointe de deux variables $X$ et $Y$ est définie par
+Soient $X$ et $Y$ deux variables aléatoires entières. Soit $x\in\mathbb N$ et soit $y\in\{0,\ldots,x\}$. Leur masse jointe est donnée par
 
 $$
-\mathbb{P}(X = x, Y = y)
-= \frac{1}{e^{2} \, y! \, (x - y)!}
-\qquad \text{pour } x \in \mathbb{N} \text{ et } y = 0, \ldots, x.
+\mathbb P(X=x,Y=y)=\frac{e^{-2}}{y!(x-y)!}.
 $$
+
+Elle vaut zéro pour les autres couples.
 
 1) Trouver la loi de probabilité de $X$.  
 2) En déduire la loi de probabilité de $Y$ sachant que $X = x$.
@@ -512,125 +331,40 @@ $$
 ### Correction — Exercice 6
 
 ::: {.td-method}
-On connaît la probabilité d’un couple $(x,y)$, mais on veut d’abord la probabilité du seul $x$. En additionnant sur les $y$ possibles, on fait apparaître un coefficient binomial qui simplifie la somme et aide à reconnaître les deux lois.
+**Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.
 :::
 
-On utilise le coefficient binomial et la formule du binôme de Newton.
+**Valeurs possibles.** $X$ et $Y$ peuvent chacune prendre tout entier naturel. Pour des entiers $x,y\in\mathbb N$, le couple $(x,y)$ a une probabilité strictement positive exactement si $0\le y\le x$. Par exemple, $(x,0)$ est possible pour chaque $x$ et $(y,y)$ pour chaque $y$. On a donc $0\le Y\le X$ presque sûrement.
+
+#### 1. Loi marginale de $X$
+
+Soit $x\in\mathbb N$. On additionne les masses jointes pour les valeurs compatibles $y=0,\ldots,x$. Cette somme est finie. Pour chacun de ces entiers $y$, on utilise $1/[y!(x-y)!]=\binom xy/x!$.
 
 $$
-\binom{x}{y} = \frac{x!}{y! (x-y)!},
-$$
-et
-$$
-(a + b)^x = \sum_{y=0}^{x} \binom{x}{y} a^y b^{x-y}.
-$$
-
-Pour a = 1 et b = 1, on obtient :
-$$
-2^x = \sum_{y=0}^{x} \binom{x}{y}.
+\begin{aligned}
+&\mathbb P(X=x)\\
+&=\sum_{y=0}^{x}\mathbb P(X=x,Y=y)\\
+&=\frac{e^{-2}}{x!}\sum_{y=0}^{x}\binom xy\\
+&=e^{-2}\frac{2^x}{x!}.
+\end{aligned}
 $$
 
-1) Trouver la loi de probabilité de $X$
+La dernière égalité vient du développement de $(1+1)^x$. On reconnaît la loi de Poisson de paramètre $2$.
 
-Le support de X est $\mathbb{N}$.
+#### 2. Loi de $Y$ sachant $X=x$
 
-Pour tout $x \in \mathbb{N}$, on utilise la formule des probabilités totales :
-$$
-\mathbb{P}(X = x)
-= \mathbb{P}(X = x, \Omega)
-= \mathbb{P}(X = x, \bigcup_{y=0}^{x} \{Y = y\})
-= \sum_{y=0}^{x} \mathbb{P}(X = x, Y = y).
-$$
-
-- $\Omega$ est l’événement certain.
-- Les événements $\{Y=0\},\ldots,\{Y=x\}$ sont disjoints. Leur union contient l’événement $\{X=x\}$ à un ensemble de probabilité nulle près, puisque la masse jointe s’annule en dehors du support indiqué.
-- La formule générale de probabilité totale dit :
-  $$
-  \mathbb{P}(A) = \sum_i \mathbb{P}(A \cap B_i)
-  \quad \text{si les } B_i \text{ forment une partition}.
-  $$
-
-
-En théorie de probabilité, on écrit souvent $P(A, B)$ pour $P(A \cap B)$.
-
-On remplace par la loi jointe donnée :
-$$
-\mathbb{P}(X = x)
-= \sum_{y=0}^{x} \frac{1}{e^{2} \, y! \, (x - y)!}.
-$$
-
-On factorise :
-$$
-\mathbb{P}(X = x)
-= \frac{1}{e^{2}} \sum_{y=0}^{x} \frac{1}{y! \, (x - y)!}.
-$$
-
-Pour réécrire la somme, on utilise
-$$
-\binom{x}{y} = \frac{x!}{y! (x-y)!}.
-$$
-
-D’où :
-$$
-\frac{1}{y!(x-y)!} = \frac{1}{x!}\binom{x}{y}.
-$$
-
-Ainsi :
-$$
-\sum_{y=0}^{x} \frac{1}{y!(x-y)!}
-= \frac{1}{x!} \sum_{y=0}^{x} \binom{x}{y}.
-$$
-
-Or :
-$$
-\sum_{y=0}^{x} \binom{x}{y} = 2^x,
-$$
-car c’est le développement de $(1+1)^x$.
-
-Il vient
-$$
-\mathbb{P}(X = x)
-= \frac{1}{e^{2}} \cdot \frac{2^x}{x!}
-= e^{-2} \frac{2^x}{x!}.
-$$
-
-
-Nous reconnaissons la loi de Poisson de paramètre $\lambda = 2$.
-
+Soit $x\in\mathbb N$. On a $\mathbb P(X=x)>0$. Sous cette condition, $Y$ prend exactement les valeurs $0,\ldots,x$. Soit $y$ un entier dans cet ensemble.
 
 $$
-\boxed{X \sim \text{Poisson}(2)}.
+\begin{aligned}
+&\mathbb P(Y=y\mid X=x)\\
+&=\frac{\mathbb P(X=x,Y=y)}{\mathbb P(X=x)}\\
+&=\frac{x!}{2^x y!(x-y)!}
+=\binom xy \left(\frac12\right)^x.
+\end{aligned}
 $$
 
-2) Soient $x, y \in \mathbb{N}$. Nous avons
-
-$$
-\mathbb{P}(Y = y \mid X = x)
-= \frac{\mathbb{P}(X = x, Y = y)}{\mathbb{P}(X = x)},
-$$
-
-et cette probabilité est nulle si $y > x$.  
-Si $y \le x$, nous avons :
-
-$$
-\mathbb{P}(Y = y \mid X = x)
-= \frac{1}{e^{2} y! (x - y)!} \times \frac{e^{2} x!}{2^{x}}
-$$
-
-$$
-= \binom{x}{y} \left(\frac{1}{2}\right)^{y} \left(\frac{1}{2}\right)^{x - y}.
-$$
-
-On reconnaît la fonction de masse d’une loi binomiale de paramètres $x$ et $1/2$.
-
-Donc :
-$$
-\boxed{Y \mid X = x \sim \mathcal{B}\left(x, \frac{1}{2}\right)}.
-$$
-
-::: {.td-takeaway}
-**À retenir.** Marginaliser donne $X\sim\operatorname{Pois}(2)$. Après avoir fixé $X=x$, la même loi jointe révèle une répartition binomiale de paramètre $1/2$.
-:::
+Pour $y>x$, la probabilité conditionnelle vaut zéro. On reconnaît une loi binomiale de paramètres $x$ et $1/2$.
 
 ## Exercice 7
 
@@ -658,8 +392,10 @@ Nous supposons maintenant que les variables aléatoires $X_1,\ldots,X_n$ suivent
 ### Correction Exercice 7
 
 ::: {.td-method}
-On observe des réalisations, tandis que les moments théoriques dépendent de paramètres inconnus. La méthode des moments remplace les premiers moments théoriques par leurs équivalents empiriques, puis résout les équations ainsi obtenues.
+**Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.
 :::
+
+**Valeurs possibles.** Dans le modèle de Bernoulli, $X$ et les observations $X_1,\ldots,X_n$ prennent leurs valeurs dans $\{0,1\}$. Dans le modèle binomial, elles sont dans $\{0,\ldots,m\}$, avec $X=m$ presque sûrement si $p=1$. Soit $n\ge1$ la taille de l’échantillon. Dans les deux modèles, les variables sont bornées et leurs moments sont finis. Pour $k=1,2$, on note $\mu_k=\mathbb E[X^k]$ et $\hat\mu_k=n^{-1}\sum_{i=1}^{n}X_i^k$.
 
 1) Nous avons  
 $$
@@ -677,12 +413,13 @@ Notons que dans ce cas précis, il s’agit d’un estimateur sans biais.
 
 3) Nous avons, pour une loi binomiale $\mathcal{B}(m,p)$ :
 $$
-\mathbb{E}(X) = mp
-\qquad\text{et}\qquad
-\operatorname{Var}(X) = \mathbb{E}(X^2) - \{\mathbb{E}(X)\}^2 = mp(1 - p).
+\begin{aligned}
+&\mathbb E[X]=mp,\\
+&\operatorname{Var}(X)=mp(1-p).
+\end{aligned}
 $$
 
-Comme $\mu_1=mp>0$, on peut diviser la variance par $\mu_1$ et obtenir
+Comme $\operatorname{Var}(X)=\mu_2-\mu_1^2$ et $\mu_1=mp>0$, on peut diviser la variance par $\mu_1$ et obtenir
 $$
 1 - p = \frac{\mu_2}{\mu_1} - \mu_1,
 $$
@@ -731,165 +468,79 @@ Soit $X\sim\operatorname{Pois}(\lambda)$, où $\lambda\ge0$.
 ### Correction — Exercice 8
 
 ::: {.td-method}
-La série exponentielle donne les deux fonctions génératrices et permet d’isoler les valeurs impaires. Pour calculer $\mathbb{E}(X!)$, le facteur $k!$ disparaît et il reste une série géométrique.
+**Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.
 :::
+
+**Valeurs possibles.** Si $\lambda>0$, $X$ peut prendre toutes les valeurs de $\mathbb N$. Pour chaque $k\in\mathbb N$, sa masse vaut $e^{-\lambda}\lambda^k/k!$. Si $\lambda=0$, alors $X=0$ presque sûrement. Dans ce cas, les deux fonctions valent $1$, le troisième moment et la probabilité d’une valeur impaire valent $0$, et $\mathbb E[X!]=1$. On traite maintenant le cas $\lambda>0$.
 
 #### 1. Fonction génératrice et fonction caractéristique
 
-Pour tout $t\in\mathbb{R}$, la série exponentielle donne
+Soit $t\in\mathbb R$. Les termes de l’espérance de $e^{tX}$ sont positifs et leur somme converge par la série de l’exponentielle en $\lambda e^t$. Ainsi, $e^{tX}$ est intégrable pour tout $t$ et
 
 $$
-M_X(t)
-= \mathbb{E}\{\exp(tX)\}
-= e^{-\lambda} \sum_{k=0}^{+\infty} \exp(tk)\, \frac{\lambda^k}{k!}
+\begin{aligned}
+M_X(t)&=\mathbb E[e^{tX}]\\
+&=e^{-\lambda}\sum_{k=0}^{+\infty}
+     \frac{(\lambda e^t)^k}{k!}\\
+&=\exp\{\lambda(e^t-1)\}.
+\end{aligned}
 $$
 
-$$ 
-= e^{-\lambda} \sum_{k=0}^{+\infty} \frac{\{\lambda \exp(t)\}^k}{k!}
-= e^{-\lambda} \times \exp\{\lambda \exp(t)\}
-$$
+Notons $\mathrm i$ l’unité imaginaire, avec $\mathrm i^2=-1$. La variable $e^{\mathrm i tX}$ est de module $1$, donc intégrable. On utilise cette fois la série exponentielle en $\lambda e^{\mathrm i t}$.
 
 $$
-= \exp\{\lambda(\exp(t) - 1)\}.
-$$
-
-On vérifie au passage que la fonction génératrice des moments est ici bien
-définie pour tout $t \in \mathbb{R}$.
-
-La fonction caractéristique se calcule de façon analogue :
-
-$$
-\varphi_X(t)
-= \mathbb{E}\{\exp(itX)\}
-= e^{-\lambda} \sum_{k=0}^{+\infty} \exp(itk)\, \frac{\lambda^k}{k!}
-$$
-
-$$
-= e^{-\lambda} \sum_{k=0}^{+\infty} \frac{\{\lambda \exp(it)\}^k}{k!}
-= e^{-\lambda} \times \exp\{\lambda \exp(it)\}
-$$
-
-$$
-= \exp\{\lambda(\exp(it) - 1)\}.
+\begin{aligned}
+\varphi_X(t)&=\mathbb E[e^{\mathrm i t X}]\\
+&=e^{-\lambda}\sum_{k=0}^{+\infty}
+    \frac{(\lambda e^{\mathrm i t})^k}{k!}\\
+&=\exp\{\lambda(e^{\mathrm i t}-1)\}.
+\end{aligned}
 $$
 
 #### 2. Dériver pour obtenir le troisième moment
 
-Nous utilisons la fonction génératrice des moments, qui est ici indéfiniment dérivable.
-
-Rappel :
-$$
-M_X(t) = \exp\{\lambda(e^t - 1)\}.
-$$
-
-Nous calculons ses dérivées successives.
-
-#### Première dérivée
+Comme $M_X$ est finie au voisinage de $0$, le troisième moment est fini et vaut $M_X^{(3)}(0)$. Pour $t\in\mathbb R$, la dérivation donne d’abord $M_X'(t)=\lambda e^t M_X(t)$ puis
 
 $$
-M_X'(t)
-= \lambda e^t \exp\{\lambda(e^t - 1)\}.
+\begin{aligned}
+&M_X''(t)\\
+&=(\lambda e^t+\lambda^2e^{2t})M_X(t),\\
+&M_X^{(3)}(t)\\
+&=\lambda e^t M_X''(t)\\
+&\quad+( \lambda e^t + 2\lambda^2e^{2t})M_X(t).
+\end{aligned}
 $$
 
-#### Deuxième dérivée
-
-$$
-M_X''(t)
-= \left(\lambda e^t + \lambda^2 e^{2t}\right)
-  \exp\{\lambda(e^t - 1)\}.
-$$
-
-#### Troisième dérivée
-
-$$
-M_X^{(3)}(t)
-= \left(\lambda e^t + 3\lambda^2 e^{2t} + \lambda^3 e^{3t}\right)
-  \exp\{\lambda(e^t - 1)\}.
-$$
-Nous pouvons maintenant obtenir le troisième moment.
-
----
-
-#### Calcul de  $\mathbb{E}(X^3)$
-
-Les dérivées de la fonction génératrice en $0$ donnent les moments, car cette fonction est finie au voisinage de $0$.
-$$
-\mathbb{E}(X^3) = M_X^{(3)}(0).
-$$
-
-Comme $e^{0}=1$, nous obtenons :
-$$
-M_X^{(3)}(0)
-= \left(\lambda + 3\lambda^2 + \lambda^3\right)\exp\{0\}
-= \lambda^3 + 3\lambda^2 + \lambda.
-$$
-
-$$
-\boxed{\mathbb{E}(X^3)=\lambda^3 + 3\lambda^2 + \lambda.}
-$$
+À $t=0$, on a $M_X(0)=1$ et $M_X''(0)=\lambda+\lambda^2$. En remplaçant dans la dernière égalité, on trouve $\mathbb E[X^3]=\lambda+3\lambda^2+\lambda^3$.
 
 #### 3. Isoler les termes de rang impair
 
-L’événement « $X$ est impair » est la réunion disjointe des événements $\{X=2k+1\}$ pour $k\ge0$. Par conséquent,
+Les valeurs impaires possibles de $X$ s’écrivent $2k+1$ pour $k\in\mathbb N$. Les séries de $e^\lambda$ et de $e^{-\lambda}$ convergent absolument. En les soustrayant, les termes pairs s’annulent et les termes impairs sont doublés.
 
 $$
-\mathbb{P}(X \text{ impair})
-= \mathbb{P}\left(\bigcup_{k=0}^{\infty} \{X = 2k + 1\}\right)
-= \sum_{k=0}^{\infty} \mathbb{P}(X = 2k + 1)
+e^\lambda-e^{-\lambda}
+=2\sum_{k=0}^{+\infty}\frac{\lambda^{2k+1}}{(2k+1)!}.
 $$
 
-$$
-= \sum_{k=0}^{\infty} e^{-\lambda} \frac{\lambda^{2k + 1}}{(2k + 1)!}
-= e^{-\lambda} \sum_{k=0}^{\infty} \frac{\lambda^{2k + 1}}{(2k + 1)!}.
-$$ 
+En additionnant les masses de ces valeurs impaires, on obtient
 
-
-D’autre part,
 $$
-e^\lambda = \sum_{k=0}^{+\infty} \frac{\lambda^k}{k!}
-= 1 + \lambda + \frac{\lambda^2}{2} + \frac{\lambda^3}{3!} + \frac{\lambda^4}{4!} + \cdots
-$$  
-
-et
-$$
-e^{-\lambda} = \sum_{k=0}^{+\infty} \frac{(-\lambda)^k}{k!}
-= 1 - \lambda + \frac{\lambda^2}{2} - \frac{\lambda^3}{3!} + \frac{\lambda^4}{4!} + \cdots
-$$
-
-Donc,
-$$
-e^\lambda - e^{-\lambda}
-= \sum_{k=0}^{+\infty} \frac{\lambda^k}{k!}
-+ \sum_{k=0}^{+\infty} \frac{(-1)^{k+1}\lambda^k}{k!}
-= 2 \sum_{k=0}^{+\infty} \frac{\lambda^{2k+1}}{(2k+1)!}.
-$$
-
-Et finalement,
-$$
-\mathbb{P}(X \text{ impair})
-= \frac{e^{-\lambda}(e^\lambda - e^{-\lambda})}{2}
-= \frac{1 - e^{-2\lambda}}{2}.
+\begin{aligned}
+&\mathbb P(X\text{ impair})\\
+&=\frac{e^{-\lambda}}2(e^\lambda-e^{-\lambda})\\
+&=\frac{1-e^{-2\lambda}}2.
+\end{aligned}
 $$
 
 #### 4. Calculer l’espérance de la factorielle
 
-En simplifiant le facteur $k!$, on obtient
-$$
-\mathbb{E}(X!) = \sum_{k=0}^{+\infty} e^{-\lambda} \frac{\lambda^k}{k!} \times k!
-$$
+La variable $X!$ est positive, avec la convention $0!=1$. Pour une valeur $k\in\mathbb N$, sa contribution à l’espérance vaut $k!\,\mathbb P(X=k)=e^{-\lambda}\lambda^k$. La série correspondante est géométrique de raison $\lambda$. Pour $0<\lambda<1$, elle converge et donne
 
 $$
-= e^{-\lambda} \sum_{k=0}^{+\infty} \lambda^k
-= 
-\begin{cases}
-\dfrac{e^{-\lambda}}{1 - \lambda}, & \text{si } 0\le\lambda<1, \\[6pt]
-+\infty, & \text{si } \lambda\ge1.
-\end{cases}
+\mathbb E[X!]=\frac{e^{-\lambda}}{1-\lambda}
 $$
 
-::: {.td-takeaway}
-**À retenir.** Les dérivées de $M_X$ en 0 donnent les moments. Pour la parité, la différence de deux séries exponentielles fait disparaître les termes pairs.
-:::
+La formule donne aussi $1$ pour $\lambda=0$. Pour $\lambda\ge1$, les termes de la série ne tendent pas vers zéro. L’espérance vaut alors $+\infty$.
 
 ## Exercice 9
 
@@ -900,16 +551,18 @@ Pour $k\in\{0,\ldots,n\}$ tel que $\mathbb{P}(S_n=k)>0$, déterminer la loi de $
 ### Correction Exercice 9
 
 ::: {.td-method}
-Une fois le total des succès fixé, leur emplacement reste aléatoire. Comme les essais sont indépendants et de même loi, permuter leurs positions ne change pas la probabilité d’une configuration.
+**Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.
 :::
+
+**Valeurs possibles.** Pour chaque $i\in\{1,\ldots,n\}$, $X_i$ est dans $\{0,1\}$. Le total $S_n$ est dans $\{0,\ldots,n\}$. Soit $k$ un entier de cet ensemble tel que $\mathbb P(S_n=k)>0$. Cette condition permet de définir la loi de $X_1$ sachant $S_n=k$.
 
 Si $k=0$, alors $X_1=0$ avec probabilité 1. Si $k=n$, alors $X_1=1$ avec probabilité 1. Dans les deux cas, on retrouve une loi de Bernoulli de paramètre $k/n$.
 
-Supposons maintenant $1\le k\le n-1$. L’hypothèse $\mathbb{P}(S_n=k)>0$ assure que $0<p<1$. Comme $X_1$ est indépendante de $X_2+\cdots+X_n$, on peut écrire
+Supposons maintenant $1\le k\le n-1$. L’hypothèse $\mathbb{P}(S_n=k)>0$ assure que $0<p<1$. Notons $T=X_2+\cdots+X_n$ le nombre de succès parmi les $n-1$ derniers essais. Il prend les valeurs $0,\ldots,n-1$ et suit une loi binomiale de paramètres $n-1$ et $p$. Il est indépendant de $X_1$. L’événement $\{X_1=1,S_n=k\}$ est $\{X_1=1,T=k-1\}$. On obtient
 $$
 \begin{aligned}
-\mathbb{P}(X_1=1\mid S_n=k)
-&=\frac{p\,\mathbb{P}(X_2+\cdots+X_n=k-1)}
+&\mathbb P(X_1=1\mid S_n=k)\\
+&=\frac{p\,\mathbb{P}(T=k-1)}
         {\mathbb{P}(S_n=k)}\\
 &=\frac{\binom{n-1}{k-1}\,p^k(1-p)^{n-k}}
         {\binom{n}{k}\,p^k(1-p)^{n-k}}\\

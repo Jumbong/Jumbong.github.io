@@ -17,7 +17,7 @@ div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
   vertical-align: middle;
 }
 /* CSS for syntax highlighting */
@@ -102,35 +102,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN") {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 <link rel="stylesheet" href="../../styles.css">
 <link rel="stylesheet" href="../../editorial.css">
@@ -157,29 +128,29 @@ window.Quarto = {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html"> 
+    <a class="nav-link" href="../../index.html">
 <span class="menu-text">Accueil</span></a>
-  </li>  
+  </li>
   <li class="nav-item">
-    <a class="nav-link" href="../../ensai1A.html"> 
+    <a class="nav-link" href="../../ensai1A.html">
 <span class="menu-text">Enseignement</span></a>
-  </li>  
+  </li>
   <li class="nav-item">
-    <a class="nav-link" href="../../publications.html"> 
+    <a class="nav-link" href="../../publications.html">
 <span class="menu-text">Publications</span></a>
-  </li>  
+  </li>
   <li class="nav-item">
-    <a class="nav-link" href="../../risques-esg.html"> 
+    <a class="nav-link" href="../../risques-esg.html">
 <span class="menu-text">Risques ESG</span></a>
-  </li>  
+  </li>
   <li class="nav-item">
-    <a class="nav-link" href="../../finance.html"> 
+    <a class="nav-link" href="../../finance.html">
 <span class="menu-text">Finance</span></a>
-  </li>  
+  </li>
   <li class="nav-item">
-    <a class="nav-link" href="../../about.html"> 
+    <a class="nav-link" href="../../about.html">
 <span class="menu-text">About</span></a>
-  </li>  
+  </li>
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -194,7 +165,7 @@ window.Quarto = {
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Dans ce chapitre</h2>
-   
+
   <ul class="collapse">
   <li><a href="#variables-aléatoires-générales" id="toc-variables-aléatoires-générales" class="nav-link active" data-scroll-target="#variables-aléatoires-générales">3. Variables aléatoires générales</a>
   <ul class="collapse">
@@ -209,7 +180,23 @@ window.Quarto = {
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">3. Espérance, variance et coefficient de variation</h1>
+</div>
 
+
+
+<div class="quarto-title-meta">
+
+
+
+
+  </div>
+
+
+
+</header>
 
 
 <p><a href="../../ensai1A.html" class="td-course-link">Enseignement · ENSAI 1re année</a></p>
@@ -220,68 +207,89 @@ window.Quarto = {
 </div>
 <section id="exercice-1" class="level2">
 <h2 class="anchored" data-anchor-id="exercice-1">Exercice 1</h2>
-<p>Nous considérons l’expérience aléatoire consistant à lancer 3 fois une pièce de monnaie. Soit <span class="math inline">\(X\)</span> la variable aléatoire donnant le nombre de « Pile » obtenu.</p>
+<p>On lance trois fois, de façon indépendante, une pièce équilibrée. Soit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> le nombre de piles obtenus.</p>
 <ol type="1">
-<li>Donner la loi de la variable aléatoire <span class="math inline">\(X\)</span>.</li>
-<li>Donner la fonction de répartition de <span class="math inline">\(X\)</span>, et la représenter graphiquement.</li>
-<li>Calculer l’espérance, la variance et le coefficient de variation de <span class="math inline">\(X\)</span>.</li>
+<li>Donner la loi de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>.</li>
+<li>Donner la fonction de répartition de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> et la représenter graphiquement.</li>
+<li>Calculer l’espérance, la variance et le coefficient de variation de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>.</li>
 </ol>
 <section id="correction-de-lexercice-1" class="level3">
 <h3 class="anchored" data-anchor-id="correction-de-lexercice-1">Correction de l’exercice 1</h3>
 <div class="td-method">
-<p>Le nombre de piles oublie l’ordre des lancers. On commence donc par réunir les suites qui donnent le même nombre de piles. Les probabilités de ces groupes donnent les sauts de la fonction de répartition et les poids dans le calcul des moments.</p>
+<p><strong>Avant de résoudre l’exercice.</strong> Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.</p>
 </div>
-<ol type="1">
-<li>Nous considérons l’espace probabilisé <span class="math inline">\((\Omega, \mathcal{F}, P)\)</span> associé à l’expérience aléatoire de lancer 3 fois une pièce de monnaie. L’ensemble des résultats possibles <span class="math inline">\(\Omega\)</span> est donné par :</li>
-</ol>
-<p><span class="math display">\[
-\Omega = \{PPP, PPF, PFP, PFF, FPP, FPF, FFP, FFF\} = \{P, F\}^3
-\]</span></p>
-<p>Nous munissons cet espace de la tribu <span class="math inline">\(\mathcal{F}\)</span> des parties de <span class="math inline">\(\Omega\)</span> et de la probabilité uniforme <span class="math inline">\(P\)</span>.</p>
-<p>La variable aléatoire <span class="math inline">\(X\)</span> est définie comme le nombre de « Pile » obtenus lors des 3 lancers. Ainsi, <span class="math inline">\(X\)</span> peut prendre les valeurs suivantes : - <span class="math inline">\(X = 0\)</span> : lorsque le résultat est FFF - <span class="math inline">\(X = 1\)</span> : lorsque le résultat est PFF, FPF, ou FFP - <span class="math inline">\(X = 2\)</span> : lorsque le résultat est PPF, PFP, ou FPP - <span class="math inline">\(X = 3\)</span> : lorsque le résultat est PPP</p>
-<p>Cette variable est donc définie comme suit :</p>
-<p><span class="math display">\[
-X : \Omega^3 \longrightarrow \Omega' = \{0,1,2,3\}
-\]</span></p>
-<p><span class="math display">\[
-(\omega_1, \omega_2, \omega_3) \longmapsto
-\begin{cases}
-0 &amp; \text{si } (\omega_1, \omega_2, \omega_3) = (FFF),\\[4pt]
-1 &amp; \text{si } (\omega_1, \omega_2, \omega_3) \in \{(PFF),(FPF),(FFP)\},\\[4pt]
-2 &amp; \text{si } (\omega_1, \omega_2, \omega_3) \in \{(PPF),(PFP),(FPP)\},\\[4pt]
-3 &amp; \text{si } (\omega_1, \omega_2, \omega_3) = (PPP).
-\end{cases}
-\]</span></p>
-<p>Comme la variable aléatoire X est <strong>discrète</strong>, il suffit de déterminer la probabilité <span class="math inline">\(\mathbb{P}_X\)</span> sur les singletons.</p>
-<p><span class="math display">\[
-\begin{aligned}
-\mathbb{P}_X(0) &amp;= \frac{1}{8},\
-\mathbb{P}_X(1) &amp;= \frac{3}{8},\
-\mathbb{P}_X(2) &amp;= \frac{3}{8},\
-\mathbb{P}_X(3) &amp;= \frac{1}{8}.
-\end{aligned}
-\]</span></p>
-<p>Ainsi, ( X ) suit une <strong>loi binomiale</strong> : <span class="math display">\[
-X \sim \mathcal{B}(n=3,, p=\tfrac{1}{2}).
-\]</span></p>
-<ol start="2" type="1">
-<li>Fonction de répartition</li>
-</ol>
-<p>À partir de la définition de la fonction de répartition : <span class="math display">\[
-F_X(x) = \mathbb{P}(X \le x),
-\]</span> on obtient :</p>
-<p><span class="math display">\[
-F_X(x) =
-\begin{cases}
-0 &amp; \text{si } x &lt; 0,\\[4pt]
-\frac{1}{8} &amp; \text{si } 0 \le x &lt; 1,\\[4pt]
-\frac{4}{8} = \frac{1}{2} &amp; \text{si } 1 \le x &lt; 2,\\[4pt]
-\frac{7}{8} &amp; \text{si } 2 \le x &lt; 3,\\[4pt]
-1 &amp; \text{si } 3 \le x.
-\end{cases}
-\]</span></p>
-<p>Réprésentation graphique de la fonction de répartition :</p>
-<div id="d2953aa0" class="cell" data-execution_count="2">
+<p><strong>Valeurs possibles.</strong> On note <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">P</mi><annotation encoding="application/x-tex">\mathrm P</annotation></semantics></math> le résultat « pile » et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">F</mi><annotation encoding="application/x-tex">\mathrm F</annotation></semantics></math> le résultat « face ». L’univers est <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Ω</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi mathvariant="normal">P</mi><mo>,</mo><mi mathvariant="normal">F</mi><msup><mo stretchy="false" form="postfix">}</mo><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">\Omega=\{\mathrm P,\mathrm F\}^{3}</annotation></semantics></math>. Une issue <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>ω</mi><mn>1</mn></msub><mo>,</mo><msub><mi>ω</mi><mn>2</mn></msub><mo>,</mo><msub><mi>ω</mi><mn>3</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\omega=(\omega_1,\omega_2,\omega_3)</annotation></semantics></math> est une suite ordonnée de trois résultats. La variable <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> associe à chaque issue son nombre de piles. Elle est définie sur <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Ω</mi><annotation encoding="application/x-tex">\Omega</annotation></semantics></math> et prend les valeurs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">0,1,2,3</annotation></semantics></math>.</p>
+<section id="loi-de-x" class="level4">
+<h4 class="anchored" data-anchor-id="loi-de-x">1. Loi de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math></h4>
+<p>Les huit issues ont chacune une probabilité <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">1/8</annotation></semantics></math> puisque les lancers sont indépendants et la pièce est équilibrée. Pour un entier <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">k\in\{0,1,2,3\}</annotation></semantics></math>, on obtient <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>=</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbb P(X=k)</annotation></semantics></math> en comptant les suites qui contiennent exactement <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> piles.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math></th>
+<th style="text-align: center;">Nombre de suites</th>
+<th style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>=</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbb P(X=k)</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">1/8</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">3/8</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">3/8</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math></td>
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">1/8</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>On reconnaît la loi binomiale de paramètres <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>.</p>
+</section>
+<section id="fonction-de-répartition" class="level4">
+<h4 class="anchored" data-anchor-id="fonction-de-répartition">2. Fonction de répartition</h4>
+<p>Soit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>∈</mo><mi>ℝ</mi></mrow><annotation encoding="application/x-tex">t\in\mathbb R</annotation></semantics></math>. On note <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>X</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>ℙ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>≤</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F_X(t)=\mathbb P(X\le t)</annotation></semantics></math>. Pour obtenir cette probabilité, on additionne les masses des valeurs de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> qui sont inférieures ou égales à <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Valeurs du seuil <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>X</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F_X(t)</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t&lt;0</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0\le t&lt;1</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">1/8</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>t</mi><mo>&lt;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">1\le t&lt;2</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>≤</mo><mi>t</mi><mo>&lt;</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">2\le t&lt;3</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">7/8</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">t\ge3</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>Sur le graphique, le point plein à chaque saut indique la valeur de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mi>X</mi></msub><annotation encoding="application/x-tex">F_X</annotation></semantics></math> au seuil.</p>
+<div id="022fd26f" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Voir le code</summary>
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -346,64 +354,58 @@ F_X(x) =
 </div>
 </div>
 </div>
-<ol start="3" type="1">
-<li>Espérance, variance et coefficient de variation</li>
-</ol>
-<p>Pour calculer l’espérance, la variance et le coefficient de variation de la variable aléatoire <span class="math inline">\(X\)</span>, nous allons utiliser la formule de transfert en temps discret :</p>
-<p><span class="math display">\[
-\mathbb{E}[g(X)] = \sum_{i} g(x_i) \cdot \mathbb{P}_X(x_i),
-\]</span> où <span class="math inline">\(g\)</span> est une fonction mésurable.</p>
-<p>Ainsi, pour l’espérance, nous avons : <span class="math display">\[
-\mathbb{E}[X] = \sum_{x=0}^{3} x \cdot \mathbb{P}_X(x) = 0 \cdot \frac{1}{8} + 1 \cdot \frac{3}{8} + 2 \cdot \frac{3}{8} + 3 \cdot \frac{1}{8} = \frac{12}{8} = np =1.5.
-\]</span></p>
-<p>Pour la variance, nous utilisons la formule :</p>
-<p><span class="math display">\[
-\text{Var}(X) = \sum_{x=0}^{3} (x - \mathbb{E}[X])^2 \cdot \mathbb{P}_X(x) = (0 - 1.5)^2 \cdot \frac{1}{8} + (1 - 1.5)^2 \cdot \frac{3}{8} + (2 - 1.5)^2 \cdot \frac{3}{8} + (3 - 1.5)^2 \cdot \frac{1}{8} = \frac{6}{8} = np(1-p) = 0.75.
-\]</span></p>
-<p>Enfin, le coefficient de variation est donné par la formule :</p>
-<p><span class="math display">\[
-CV(X) = \frac{\sigma_X}{\mathbb{E}[X]} = \frac{\sqrt{\text{Var}(X)}}{\mathbb{E}[X]} = \frac{\sqrt{0.75}}{1.5} = \frac{\sqrt{3}}{3} \approx 0.577.
-\]</span></p>
+<p>Comme <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>X</mi><mo>≤</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">0\le X\le3</annotation></semantics></math>, les variables <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>X</mi><mn>2</mn></msup><annotation encoding="application/x-tex">X^2</annotation></semantics></math> sont bornées et donc intégrables. Soit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">k\in\{0,1,2,3\}</annotation></semantics></math> un indice de sommation. Le théorème de transfert donne</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>X</mi><mo stretchy="true" form="postfix">]</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mn>3</mn></munderover><mi>k</mi><mi>ℙ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>=</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mrow><mn>0</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>6</mn><mo>+</mo><mn>3</mn></mrow><mn>8</mn></mfrac><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>X</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mn>3</mn></munderover><msup><mi>k</mi><mn>2</mn></msup><mi>ℙ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>=</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mrow><mn>0</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>12</mn><mo>+</mo><mn>9</mn></mrow><mn>8</mn></mfrac><mo>=</mo><mn>3</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+\mathbb E[X]&amp;=\sum_{k=0}^3 k\mathbb P(X=k)\\
+&amp;=\frac{0+3+6+3}{8}=\frac32,\\
+\mathbb E[X^2]&amp;=\sum_{k=0}^3 k^2\mathbb P(X=k)\\
+&amp;=\frac{0+3+12+9}{8}=3.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>Ainsi, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Var</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>3</mn><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>3</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">\operatorname{Var}(X)=3-(3/2)^2=3/4</annotation></semantics></math>. Notons <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mi>X</mi></msub><mo>=</mo><msqrt><mrow><mo>Var</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msqrt></mrow><annotation encoding="application/x-tex">\sigma_X=\sqrt{\operatorname{Var}(X)}</annotation></semantics></math> l’écart-type. Puisque <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>X</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\mathbb E[X]&gt;0</annotation></semantics></math>, le coefficient de variation est bien défini.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msub><mi>σ</mi><mi>X</mi></msub><mrow><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>X</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><msqrt><mrow><mn>3</mn><mi>/</mi><mn>4</mn></mrow></msqrt><mrow><mn>3</mn><mi>/</mi><mn>2</mn></mrow></mfrac><mo>=</mo><mfrac><msqrt><mn>3</mn></msqrt><mn>3</mn></mfrac><mo>≈</mo><mn>0</mn><mo>,</mo><mn>577</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\frac{\sigma_X}{\mathbb E[X]}
+=\frac{\sqrt{3/4}}{3/2}
+=\frac{\sqrt3}{3}\approx0{,}577.
+</annotation></semantics></math></p>
 <div class="td-takeaway">
-<p><strong>À retenir.</strong> Pour une variable discrète, le saut de la fonction de répartition en <span class="math inline">\(k\)</span> vaut exactement <span class="math inline">\(P(X=k)\)</span>. Les mêmes masses servent à calculer l’espérance et la variance par transfert.</p>
+<p><strong>À retenir.</strong> Pour une variable discrète, le saut de la fonction de répartition en <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> vaut <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>=</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbb P(X=k)</annotation></semantics></math>. Les mêmes masses servent à calculer l’espérance et la variance par transfert.</p>
 </div>
+</section>
 </section>
 </section>
 <section id="exercice-2" class="level2">
 <h2 class="anchored" data-anchor-id="exercice-2">Exercice 2</h2>
-<p>Nous considérons l’expérience aléatoire consistant à jeter un dé jusqu’à obtenir un <strong>« 6 »</strong>. Soit <span class="math inline">\(X\)</span> la variable aléatoire donnant le nombre de jets.</p>
+<p>On lance un dé équilibré de façon indépendante jusqu’au premier six. Soit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> le nombre de lancers, y compris le lancer réussi. On pose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">p=1/6</annotation></semantics></math>.</p>
 <ol type="1">
-<li><p>Donner la loi de la variable aléatoire <span class="math inline">\(X\)</span>.</p></li>
-<li><p>Donner la fonction de répartition de <span class="math inline">\(X\)</span>, et la représenter graphiquement.</p></li>
-<li><p>Montrer que la fonction génératrice des moments de <span class="math inline">\(X\)</span> vaut :</p>
-<p><span class="math display">\[
-M_X(t) = \frac{pe^t}{1 - e^t(1 - p)},
-\]</span></p>
-<p>avec <span class="math inline">\(p = \frac{1}{6}\)</span>.</p></li>
-<li><p>En déduire l’espérance et la variance de <span class="math inline">\(X\)</span>, puis son coefficient de variation.</p></li>
+<li>Donner la loi de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>.</li>
+<li>Donner sa fonction de répartition et la représenter graphiquement.</li>
+<li>Déterminer pour quels réels <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> la fonction génératrice des moments est finie. Montrer que, sur ce domaine, elle vaut <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><msup><mi>e</mi><mi>t</mi></msup><mi>/</mi><mrow><mo stretchy="true" form="prefix">[</mo><mn>1</mn><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>e</mi><mi>t</mi></msup><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">pe^t/[1-(1-p)e^t]</annotation></semantics></math>.</li>
+<li>En déduire l’espérance, la variance et le coefficient de variation.</li>
 </ol>
 <section id="correction-de-lexercice-2" class="level3">
 <h3 class="anchored" data-anchor-id="correction-de-lexercice-2">Correction de l’exercice 2</h3>
 <div class="td-method">
-<p>Attendre un six, c’est laisser passer quelques échecs avant un succès. L’événement « le premier six arrive au lancer <span class="math inline">\(k\)</span> » fixe l’ordre de ces échecs et de ce succès. L’événement « aucun six dans les <span class="math inline">\(k\)</span> premiers lancers » donne une autre lecture de la même loi.</p>
+<p><strong>Avant de résoudre l’exercice.</strong> Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.</p>
 </div>
+<p><strong>Valeurs possibles.</strong> Chaque lancer donne un entier de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> à <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>6</mn><annotation encoding="application/x-tex">6</annotation></semantics></math>. Notons <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mn>1</mn><mo>−</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">q=1-p</annotation></semantics></math> la probabilité d’un résultat différent de six. Le nombre de lancers <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> prend les valeurs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mi>…</mi></mrow><annotation encoding="application/x-tex">1,2,\ldots</annotation></semantics></math> presque sûrement.</p>
 <section id="compter-les-lancers-jusquau-premier-six" class="level4">
 <h4 class="anchored" data-anchor-id="compter-les-lancers-jusquau-premier-six">1. Compter les lancers jusqu’au premier six</h4>
-<p>On modélise les lancers par une suite indépendante de variables uniformes sur <span class="math inline">\(\{1,\ldots,6\}\)</span>. Notons <span class="math inline">\(p=1/6\)</span>. Pour que <span class="math inline">\(X=k\)</span>, les <span class="math inline">\(k-1\)</span> premiers lancers doivent éviter le six, et le <span class="math inline">\(k\)</span>-ième doit donner un six. <span class="math display">\[
-P(X=k)=(1-p)^{k-1}p,\qquad k\ge 1.
-\]</span> L’événement « ne jamais obtenir de six » a une probabilité nulle, car la probabilité <span class="math inline">\((1-p)^k\)</span> de ne pas obtenir de six dans les <span class="math inline">\(k\)</span> premiers lancers tend vers 0. Ainsi, <span class="math inline">\(X\)</span> suit une loi géométrique de paramètre <span class="math inline">\(p\)</span> sur <span class="math inline">\(\{1,2,\ldots\}\)</span>.</p>
+<p>Soit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k\ge1</annotation></semantics></math> un entier. L’événement <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>X</mi><mo>=</mo><mi>k</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{X=k\}</annotation></semantics></math> demande <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k-1</annotation></semantics></math> lancers sans six, puis un six au <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-ième. Par indépendance, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>=</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>q</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msup><mi>p</mi></mrow><annotation encoding="application/x-tex">\mathbb P(X=k)=q^{k-1}p</annotation></semantics></math>, qui est strictement positive. La probabilité de ne jamais obtenir de six est nulle puisque la probabilité <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>q</mi><mi>k</mi></msup><annotation encoding="application/x-tex">q^k</annotation></semantics></math> de ne pas en obtenir dans les <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> premiers lancers tend vers zéro. Ainsi, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> suit une loi géométrique de paramètre <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> qui compte le lancer réussi.</p>
 </section>
 <section id="lire-la-fonction-de-répartition" class="level4">
 <h4 class="anchored" data-anchor-id="lire-la-fonction-de-répartition">2. Lire la fonction de répartition</h4>
-<p>Pour un entier <span class="math inline">\(k\ge 1\)</span>, <span class="math inline">\(P(X\le k)\)</span> est le complément de <span class="math inline">\(k\)</span> échecs consécutifs. Entre deux entiers consécutifs, la probabilité cumulée reste constante. <span class="math display">\[
-F_X(x)=
+<p>Soit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>∈</mo><mi>ℝ</mi></mrow><annotation encoding="application/x-tex">t\in\mathbb R</annotation></semantics></math>. On note <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>X</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>ℙ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>≤</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F_X(t)=\mathbb P(X\le t)</annotation></semantics></math>. Si <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t&lt;1</annotation></semantics></math>, alors <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>X</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">F_X(t)=0</annotation></semantics></math>. Si <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t\ge1</annotation></semantics></math>, notons <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mo stretchy="false" form="prefix">⌊</mo><mi>t</mi><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">k=\lfloor t\rfloor</annotation></semantics></math> le plus grand entier inférieur ou égal à <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>. Comme <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> est entière, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>X</mi><mo>≤</mo><mi>t</mi><mo stretchy="false" form="postfix">}</mo><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>X</mi><mo>≤</mo><mi>k</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{X\le t\}=\{X\le k\}</annotation></semantics></math>. Le complément correspond à <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> lancers sans six. Ainsi,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>X</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mn>0</mn><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mi>t</mi><mo>&lt;</mo><mn>1</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mn>1</mn><mo>−</mo><msup><mi>q</mi><mrow><mo stretchy="false" form="prefix">⌊</mo><mi>t</mi><mo stretchy="false" form="postfix">⌋</mo></mrow></msup><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mi>t</mi><mo>≥</mo><mn>1</mn><mi>.</mi></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">
+F_X(t)=
 \begin{cases}
-0,&amp;x&lt;1,\\
-1-(1-p)^{\lfloor x\rfloor},&amp;x\ge 1.
+0,&amp;t&lt;1,\\
+1-q^{\lfloor t\rfloor},&amp;t\ge1.
 \end{cases}
-\]</span></p>
-<p>Représentation graphique de la fonction de répartition :</p>
-<div id="0226c6b3" class="cell" data-execution_count="3">
+</annotation></semantics></math></p>
+<p>Le graphique s’arrête à une valeur finie de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>. La fonction continue de croître par sauts et tend vers <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>.</p>
+<div id="212702f4" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Voir le code</summary>
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -490,264 +492,148 @@ F_X(x)=
 </section>
 <section id="construire-la-fonction-génératrice-des-moments" class="level4">
 <h4 class="anchored" data-anchor-id="construire-la-fonction-génératrice-des-moments">3. Construire la fonction génératrice des moments</h4>
-<p>En utilisant la formule de transfert en temps discret, nous avons : <span class="math display">\[
-M_X(t) = \int e^{tX} d\mathbb{P} = \sum_{x=1}^{\infty} e^{tx}\mathbb{P}_X(x)
-\]</span></p>
-<p><span class="math display">\[
-= p\sum_{j=1}^{\infty} e^{tj}(1-p)^{j-1}
-\]</span></p>
-<p><span class="math display">\[
-= pe^t\sum_{j=0}^{\infty} e^{tj}(1-p)^j
-\]</span></p>
-<p><span class="math display">\[
-= pe^t\sum_{j=0}^{\infty} q^j \text{ avec } q = e^t(1-p)
-\]</span></p>
-<p><span class="math display">\[
-= \frac{pe^t}{1-q} = \frac{pe^t}{1-e^t(1-p)}.
-\]</span></p>
-<p>La série converge si et seulement si <span class="math inline">\(|q| &lt; 1\)</span>, c’est-à-dire si <span class="math inline">\(|e^t(1-p)| &lt; 1\)</span>, soit <span class="math inline">\(e^t &lt; \frac{1}{1-p}\)</span>, ce qui donne <span class="math inline">\(t &lt; \ln\left(\frac{1}{1-p}\right) = -\ln(1-p)\)</span>.</p>
-<ol start="4" type="1">
-<li>Espérance, variance et coefficient de variation</li>
-</ol>
-<p>Nous savons que la fonction <span class="math inline">\(M_X\)</span> est indéfiniment dérivable dans un voisinage de 0, et que <span class="math inline">\(M'_X(0) = E(X)\)</span> et <span class="math inline">\(M''_X(0) = E(X^2)\)</span>. Nous avons après calcul</p>
-<p><span class="math display">\[
-M'_x(t) = \frac{pe^t}{\{1-e^t(1-p)\}^2},
-\]</span></p>
-<p><span class="math display">\[
-M''_x(t) = \frac{pe^t\{1-(1-p)^2e^{2t}\}}{\{1-e^t(1-p)\}^4},
-\]</span></p>
-<p>dont nous déduisons que</p>
-<p><span class="math display">\[
-M'_x(0) = \frac{1}{p} \equiv E(X),
-\]</span></p>
-<p><span class="math display">\[
-M''_x(0) = \frac{p\{1-(1-p)^2\}}{\{1-(1-p)\}^4} = \frac{2-p}{p^2} \equiv E(X^2),
-\]</span></p>
-<p>puis</p>
-<p><span class="math display">\[
-V(X) = \frac{1-p}{p^2},
-\]</span></p>
-<p><span class="math display">\[
-CV(X) = \sqrt{1-p}.
-\]</span></p>
-<p>Numériquement, nous obtenons</p>
-<p><span class="math display">\[
-E(X) = 6, \quad V(X) = 30, \quad CV(X) = 0.91.
-\]</span></p>
+<p>Soit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>∈</mo><mi>ℝ</mi></mrow><annotation encoding="application/x-tex">t\in\mathbb R</annotation></semantics></math>. La variable <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>t</mi><mi>X</mi></mrow></msup><annotation encoding="application/x-tex">e^{tX}</annotation></semantics></math> est positive. Pour un entier <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k\ge1</annotation></semantics></math>, sa contribution à l’espérance vaut <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><msup><mi>e</mi><mi>t</mi></msup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><msup><mi>e</mi><mi>t</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">pe^t(qe^t)^{k-1}</annotation></semantics></math>. On obtient une série géométrique de raison <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><msup><mi>e</mi><mi>t</mi></msup></mrow><annotation encoding="application/x-tex">qe^t</annotation></semantics></math>. Elle converge exactement quand <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>&lt;</mo><mi>−</mi><mo>log</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">t&lt;-\log q</annotation></semantics></math>. Dans ce domaine, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>t</mi><mi>X</mi></mrow></msup><annotation encoding="application/x-tex">e^{tX}</annotation></semantics></math> est intégrable et, en posant <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">j=k-1</annotation></semantics></math>, le théorème de transfert donne</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>M</mi><mi>X</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>e</mi><mrow><mi>t</mi><mi>X</mi></mrow></msup><mo stretchy="true" form="postfix">]</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>p</mi><msup><mi>e</mi><mi>t</mi></msup><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>+</mi><mi>∞</mi></mrow></munderover><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><msup><mi>e</mi><mi>t</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>j</mi></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mrow><mi>p</mi><msup><mi>e</mi><mi>t</mi></msup></mrow><mrow><mn>1</mn><mo>−</mo><mi>q</mi><msup><mi>e</mi><mi>t</mi></msup></mrow></mfrac><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+M_X(t)&amp;=\mathbb E[e^{tX}]\\
+&amp;=pe^t\sum_{j=0}^{+\infty}(qe^t)^j\\
+&amp;=\frac{pe^t}{1-qe^t}.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>Pour <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≥</mo><mi>−</mi><mo>log</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">t\ge-\log q</annotation></semantics></math>, les termes de la série ne tendent pas vers zéro. L’espérance vaut alors <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">+\infty</annotation></semantics></math>.</p>
+</section>
+<section id="espérance-variance-et-coefficient-de-variation" class="level4">
+<h4 class="anchored" data-anchor-id="espérance-variance-et-coefficient-de-variation">4. Espérance, variance et coefficient de variation</h4>
+<p>Comme <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mo>log</mo><mi>q</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">-\log q&gt;0</annotation></semantics></math>, la fonction génératrice est finie dans un voisinage de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>. Les moments d’ordre <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math> sont donc finis et s’obtiennent en dérivant en <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>M</mi><mi>X</mi></msub><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mrow><mi>p</mi><msup><mi>e</mi><mi>t</mi></msup></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>q</mi><msup><mi>e</mi><mi>t</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mfrac><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>M</mi><mi>X</mi></msub><mi>″</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mrow><mi>p</mi><msup><mi>e</mi><mi>t</mi></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>q</mi><msup><mi>e</mi><mi>t</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>q</mi><msup><mi>e</mi><mi>t</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup></mfrac><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+M_X'(t)&amp;=\frac{pe^t}{(1-qe^t)^2},\\
+M_X''(t)&amp;=\frac{pe^t(1+qe^t)}{(1-qe^t)^3}.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>On en déduit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>X</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mn>1</mn><mi>/</mi><mi>p</mi></mrow><annotation encoding="application/x-tex">\mathbb E[X]=1/p</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>X</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>−</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msup><mi>p</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\mathbb E[X^2]=(2-p)/p^2</annotation></semantics></math>. La variance vaut <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>−</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msup><mi>p</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn><mi>/</mi><msup><mi>p</mi><mn>2</mn></msup><mo>=</mo><mi>q</mi><mi>/</mi><msup><mi>p</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(2-p)/p^2-1/p^2=q/p^2</annotation></semantics></math>. Comme la moyenne est strictement positive, le coefficient de variation vaut <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mi>q</mi></msqrt><annotation encoding="application/x-tex">\sqrt q</annotation></semantics></math>. Pour <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">p=1/6</annotation></semantics></math>, ces trois résultats sont respectivement <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>6</mn><annotation encoding="application/x-tex">6</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>30</mn><annotation encoding="application/x-tex">30</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mn>5</mn><mi>/</mi><mn>6</mn></mrow></msqrt><mo>≈</mo><mn>0</mn><mo>,</mo><mn>913</mn></mrow><annotation encoding="application/x-tex">\sqrt{5/6}\approx0{,}913</annotation></semantics></math>.</p>
 <div class="td-takeaway">
-<p><strong>À retenir.</strong> Pour un temps d’attente qui compte aussi le lancer réussi, le support commence à 1. La probabilité <span class="math inline">\(P(X&gt;k)=(5/6)^k\)</span> correspond à <span class="math inline">\(k\)</span> échecs consécutifs.</p>
+<p><strong>À retenir.</strong> Pour un temps d’attente qui compte aussi le lancer réussi, le support commence à 1. La probabilité <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>&gt;</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mi>/</mi><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>k</mi></msup></mrow><annotation encoding="application/x-tex">P(X&gt;k)=(5/6)^k</annotation></semantics></math> correspond à <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> échecs consécutifs.</p>
 </div>
 </section>
 </section>
 </section>
 <section id="exercice-3" class="level2">
 <h2 class="anchored" data-anchor-id="exercice-3">Exercice 3</h2>
-<p>Soit <span class="math inline">\(X\)</span> une variable aléatoire admettant un moment d’ordre 2. Nous notons <span class="math inline">\(m = E(X)\)</span> et <span class="math inline">\(\sigma^2 = V(X)\)</span>. Soient <span class="math inline">\(X_1, \ldots, X_n\)</span> des variables aléatoires indépendantes et de même loi que <span class="math inline">\(X\)</span>. Nous notons</p>
-<p><span class="math display">\[
-\overline{X}_n = \frac{1}{n}\sum_{i=1}^{n} X_i
-\]</span></p>
-<p>la moyenne empirique des <span class="math inline">\(X_i\)</span>, <span class="math inline">\(i = 1, \ldots, n\)</span>, et</p>
-<p><span class="math display">\[
-s_X^2 = \frac{1}{n-1}\sum_{i=1}^{n} (X_i - \overline{X}_n)^2
-\]</span></p>
-<p>la dispersion des <span class="math inline">\(X_i\)</span>, <span class="math inline">\(i = 1, \ldots, n\)</span>.</p>
+<p>Soit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> une variable aléatoire réelle de carré intégrable. On note <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>X</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">m=\mathbb E[X]</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><mo>Var</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sigma^2=\operatorname{Var}(X)</annotation></semantics></math>. Soit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n\ge2</annotation></semantics></math> un entier. Les variables <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>X</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">X_1,\ldots,X_n</annotation></semantics></math> sont indépendantes et de même loi que <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>. On note <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>X</mi><mo accent="true">¯</mo></mover><mi>n</mi></msub><annotation encoding="application/x-tex">\overline X_n</annotation></semantics></math> la moyenne empirique et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>s</mi><mi>X</mi><mn>2</mn></msubsup><annotation encoding="application/x-tex">s_X^2</annotation></semantics></math> la variance empirique corrigée.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mover><mi>X</mi><mo accent="true">¯</mo></mover><mi>n</mi></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>X</mi><mi>i</mi></msub><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msubsup><mi>s</mi><mi>X</mi><mn>2</mn></msubsup></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mn>1</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo>−</mo><msub><mover><mi>X</mi><mo accent="true">¯</mo></mover><mi>n</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+\overline X_n&amp;=\frac1n\sum_{i=1}^{n}X_i,\\
+s_X^2&amp;=\frac1{n-1}\sum_{i=1}^{n}(X_i-\overline X_n)^2.
+\end{aligned}
+</annotation></semantics></math></p>
 <ol type="1">
-<li><p>Montrer que <span class="math inline">\(E(\overline{X}_n) = m\)</span>.</p></li>
-<li><p>Montrer que <span class="math inline">\(E(s_X^2) = \sigma^2\)</span>. Vous pourrez utiliser l’identité</p></li>
+<li>Montrer que <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><msub><mover><mi>X</mi><mo accent="true">¯</mo></mover><mi>n</mi></msub><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">\mathbb E[\overline X_n]=m</annotation></semantics></math>.</li>
+<li>Montrer que <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><msubsup><mi>s</mi><mi>X</mi><mn>2</mn></msubsup><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\mathbb E[s_X^2]=\sigma^2</annotation></semantics></math>. On pourra utiliser l’identité suivante, où la somme porte sur chaque paire <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>i</mi><mo>&lt;</mo><mi>j</mi><mo>≤</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">1\le i&lt;j\le n</annotation></semantics></math>. <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>s</mi><mi>X</mi><mn>2</mn></msubsup><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi></mrow></munder><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo>−</mo><msub><mi>X</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><mrow><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+s_X^2=\frac{\sum_{i&lt;j}(X_i-X_j)^2}{n(n-1)}.
+</annotation></semantics></math></li>
+<li>Utiliser ces résultats pour estimer l’espérance, la variance et le coefficient de variation de la variable de l’exercice 2 par simulation.</li>
 </ol>
-<p><span class="math display">\[
-s_X^2 = \frac{1}{2n(n-1)} \sum_{i=1}^{n} \sum_{\substack{j=1\\j \neq i}}^{n} (X_i - X_j)^2.
-\]</span></p>
-<ol start="3" type="1">
-<li>Utiliser ces résultats pour obtenir une approximation de Monte-Carlo de l’espérance, la variance et le coefficient de variation de la variable aléatoire <span class="math inline">\(X\)</span> de l’exercice 2.</li>
-</ol>
-<ul>
-<li>Démonstration de l’équivalence des formules de variance</li>
-</ul>
-<p>Nous voulons démontrer que :</p>
-<p><span class="math display">\[\frac{1}{n-1}\sum_{i=1}^{n}(X_i - \bar{X}_n)^2 = \frac{1}{2n(n-1)}\sum_{i=1}^{n}\sum_{\substack{j=1\\j\neq i}}^{n}(X_i - X_j)^2\]</span></p>
-<ul>
-<li>Étape 1 : Développement de la somme double</li>
-</ul>
-<p>Commençons par développer le membre de droite :</p>
-<p><span class="math display">\[\sum_{i=1}^{n}\sum_{\substack{j=1\\j\neq i}}^{n}(X_i - X_j)^2\]</span></p>
-<p>Développons <span class="math inline">\((X_i - X_j)^2\)</span> :</p>
-<p><span class="math display">\[= \sum_{i=1}^{n}\sum_{\substack{j=1\\j\neq i}}^{n}(X_i^2 - 2X_iX_j + X_j^2)\]</span></p>
-<p><span class="math display">\[= \sum_{i=1}^{n}\sum_{\substack{j=1\\j\neq i}}^{n}X_i^2 - 2\sum_{i=1}^{n}\sum_{\substack{j=1\\j\neq i}}^{n}X_iX_j + \sum_{i=1}^{n}\sum_{\substack{j=1\\j\neq i}}^{n}X_j^2\]</span></p>
-<ul>
-<li>Étape 2 : Simplification de chaque terme</li>
-</ul>
-<p>Premier terme : <span class="math display">\[\sum_{i=1}^{n}\sum_{\substack{j=1\\j\neq i}}^{n}X_i^2 = \sum_{i=1}^{n}X_i^2 \cdot (n-1) = (n-1)\sum_{i=1}^{n}X_i^2\]</span></p>
-<p>Car pour chaque <span class="math inline">\(i\)</span> fixé, <span class="math inline">\(X_i^2\)</span> est sommé <span class="math inline">\((n-1)\)</span> fois (pour tous les <span class="math inline">\(j \neq i\)</span>).</p>
-<p>Troisième terme : Par symétrie, le troisième terme donne le même résultat : <span class="math display">\[\sum_{i=1}^{n}\sum_{\substack{j=1\\j\neq i}}^{n}X_j^2 = (n-1)\sum_{j=1}^{n}X_j^2 = (n-1)\sum_{i=1}^{n}X_i^2\]</span></p>
-<p>Deuxième terme : <span class="math display">\[\sum_{i=1}^{n}\sum_{\substack{j=1\\j\neq i}}^{n}X_iX_j\]</span></p>
-<p>Pour chaque paire <span class="math inline">\((i,j)\)</span> avec <span class="math inline">\(i \neq j\)</span>, le produit <span class="math inline">\(X_iX_j\)</span> apparaît dans cette double somme. On peut réécrire :</p>
-<p><span class="math display">\[= \sum_{i=1}^{n}X_i\sum_{\substack{j=1\\j\neq i}}^{n}X_j = \sum_{i=1}^{n}X_i\left(\sum_{j=1}^{n}X_j - X_i\right)\]</span></p>
-<p><span class="math display">\[= \sum_{i=1}^{n}X_i \cdot n\bar{X}_n - \sum_{i=1}^{n}X_i^2\]</span></p>
-<p><span class="math display">\[= n\bar{X}_n \cdot n\bar{X}_n - \sum_{i=1}^{n}X_i^2 = n^2\bar{X}_n^2 - \sum_{i=1}^{n}X_i^2\]</span></p>
-<ul>
-<li>Étape 3 : Assemblage</li>
-</ul>
-<p>En rassemblant les trois termes :</p>
-<p><span class="math display">\[\sum_{i=1}^{n}\sum_{\substack{j=1\\j\neq i}}^{n}(X_i - X_j)^2 = (n-1)\sum_{i=1}^{n}X_i^2 - 2\left(n^2\bar{X}_n^2 - \sum_{i=1}^{n}X_i^2\right) + (n-1)\sum_{i=1}^{n}X_i^2\]</span></p>
-<p><span class="math display">\[= (n-1)\sum_{i=1}^{n}X_i^2 - 2n^2\bar{X}_n^2 + 2\sum_{i=1}^{n}X_i^2 + (n-1)\sum_{i=1}^{n}X_i^2\]</span></p>
-<p><span class="math display">\[= 2(n-1)\sum_{i=1}^{n}X_i^2 + 2\sum_{i=1}^{n}X_i^2 - 2n^2\bar{X}_n^2\]</span></p>
-<p><span class="math display">\[= 2n\sum_{i=1}^{n}X_i^2 - 2n^2\bar{X}_n^2\]</span></p>
-<p><span class="math display">\[= 2n\left(\sum_{i=1}^{n}X_i^2 - n\bar{X}_n^2\right)\]</span></p>
-<ul>
-<li>Étape 4 : Lien avec la variance classique</li>
-</ul>
-<p>Rappelons la formule classique de la variance :</p>
-<p><span class="math display">\[\sum_{i=1}^{n}(X_i - \bar{X}_n)^2 = \sum_{i=1}^{n}(X_i^2 - 2X_i\bar{X}_n + \bar{X}_n^2)\]</span></p>
-<p><span class="math display">\[= \sum_{i=1}^{n}X_i^2 - 2\bar{X}_n\sum_{i=1}^{n}X_i + n\bar{X}_n^2\]</span></p>
-<p><span class="math display">\[= \sum_{i=1}^{n}X_i^2 - 2\bar{X}_n \cdot n\bar{X}_n + n\bar{X}_n^2\]</span></p>
-<p><span class="math display">\[= \sum_{i=1}^{n}X_i^2 - n\bar{X}_n^2\]</span></p>
-<ul>
-<li>Étape 5 : Conclusion</li>
-</ul>
-<p>D’après l’étape 3 : <span class="math display">\[
-\sum_{i=1}^{n}\sum_{\substack{j=1\\j\neq i}}^{n}(X_i - X_j)^2 = 2n\left(\sum_{i=1}^{n}X_i^2 - n\bar{X}_n^2\right)
-\]</span></p>
-<p>D’après l’étape 4 : <span class="math display">\[
-\sum_{i=1}^{n}(X_i - \bar{X}_n)^2 = \sum_{i=1}^{n}X_i^2 - n\bar{X}_n^2
-\]</span></p>
-<p>Donc : <span class="math display">\[
-\sum_{i=1}^{n}\sum_{\substack{j=1\\j\neq i}}^{n}(X_i - X_j)^2 = 2n\sum_{i=1}^{n}(X_i - \bar{X}_n)^2
-\]</span></p>
-<p>En divisant par <span class="math inline">\(2n(n-1)\)</span> :</p>
-<p><span class="math display">\[
-\frac{1}{2n(n-1)}\sum_{i=1}^{n}\sum_{\substack{j=1\\j\neq i}}^{n}(X_i - X_j)^2 = \frac{1}{n-1}\sum_{i=1}^{n}(X_i - \bar{X}_n)^2
-\]</span></p>
 <section id="correction-de-lexercice-3" class="level3">
 <h3 class="anchored" data-anchor-id="correction-de-lexercice-3">Correction de l’exercice 3</h3>
 <div class="td-method">
-<p>La moyenne et la variance calculées sur un échantillon changent quand on recommence l’expérience. Il faut donc distinguer la cible, qui est un paramètre de la loi, de l’estimateur, qui est lui-même aléatoire. La simulation permet d’observer cette différence sur des temps d’attente géométriques.</p>
+<p><strong>Avant de résoudre l’exercice.</strong> Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.</p>
 </div>
-<ol type="1">
-<li>Calcul de <span class="math inline">\(E(\overline{X}_n)\)</span></li>
-</ol>
-<p>Par linéarité de l’espérance, nous avons :</p>
-<p><span class="math display">\[
-E(\overline{X}_n) = E\left(\frac{1}{n}\sum_{i=1}^{n} X_i\right) = \frac{1}{n}\sum_{i=1}^{n} E(X_i) = \frac{1}{n} \cdot n \cdot m = m.
-\]</span></p>
-<ol start="2" type="1">
-<li>Calcul de <span class="math inline">\(E(s_X^2)\)</span></li>
-</ol>
-<p>En utilisant l’identité donnée, nous avons en utilisant la linéarité de l’espérance :</p>
-<p><span class="math display">\[
-E(s_X^2) = E\left(\frac{1}{2n(n-1)} \sum_{i=1}^{n} \sum_{\substack{j=1\\j \neq i}}^{n} (X_i - X_j)^2\right)
-\]</span></p>
-<p><span class="math display">\[
-= \frac{1}{2n(n-1)} \sum_{i=1}^{n} \sum_{\substack{j=1\\j \neq i}}^{n} E\left((X_i - X_j)^2\right).
-\]</span></p>
-<p>Ici on peut utiliser deux méthodes de calcul qui sont équivalentes.</p>
-<p>La première consiste à remarquer que pour <span class="math inline">\(i \neq j\)</span> :</p>
-<p><span class="math display">\[
-E\left((X_i - X_j)^2\right) = E\left(X_i^2\right) - 2E(X_i X_j) + E\left(X_j^2\right)
-\]</span></p>
-<p>Comme les <span class="math inline">\(X_i\)</span> sont indépendantes et de même loi, nous avons :</p>
-<p><span class="math display">\[
-E\left(X_i^2\right) = E\left(X_1^2\right) \quad \text{et} \quad E(X_i X_j) = E(X_1)E(X_2) \quad \text{pour } i \neq j.
-\]</span></p>
-<p>De ce fait, nous obtenons :</p>
-<p><span class="math display">\[
-E\left((X_i - X_j)^2\right) = E\left(X_1^2\right) - 2E(X_1)E(X_2) + E\left(X_2^2\right)
-\]</span></p>
-<p><span class="math display">\[
-= E\left(X_1^2\right) - 2E(X_1X_2) + E\left(X_2^2\right)
-\]</span></p>
-<p>Car <span class="math inline">\(X_1\)</span> et <span class="math inline">\(X_2\)</span> sont indépendantes et de même loi.</p>
-<p>Donc finalement :</p>
-<p><span class="math display">\[
-E\left((X_i - X_j)^2\right) = E\left((X_1 - X_2)^2\right).
-\]</span></p>
-<p>Une autre méthode consiste à utiliser la formule de Koenig-Huygens pour la variance. Nous avons :</p>
-<p><span class="math display">\[
-E\left((X_i - X_j)^2\right) = E\left(X_1^2\right) - 2E(X_1)E(X_2) + E\left(X_2^2\right)
-\]</span></p>
-<p><span class="math display">\[
-= 2\left(E\left(X_1^2\right) - E(X_1)^2\right) = 2V(X) = 2\sigma^2.
-\]</span></p>
-<p>Lorsque nous utilisons la première méthode, nous devons calculer <span class="math inline">\(E\left((X_1 - X_2)^2\right)\)</span> en développant :</p>
-<p><span class="math display">\[
-E\left((X_1 - X_2)^2\right) = E[{(X_1 - m) - (X_2 - m)}^2]
-\]</span></p>
-<p><span class="math display">\[
-= E\left((X_1 - m)^2\right) + E\left((X_2 - m)^2\right) - 2E\left((X_1 - m)(X_2 - m)\right)
-\]</span></p>
-<p><span class="math display">\[
-= E\left((X_1 - m)^2\right) + E\left((X_2 - m)^2\right) - 2E(X_1 - m)\times E(X_2 - m)
-\]</span> Car <span class="math inline">\(X_1\)</span> et <span class="math inline">\(X_2\)</span> sont indépendantes.</p>
-<p><span class="math display">\[
-= \sigma^2 + \sigma^2 - 2 \cdot 0 \cdot 0 = 2\sigma^2.
-\]</span></p>
-<p>Donc, nous obtenons finalement : <span class="math display">\[
-E(s_X^2) = \frac{1}{2} \cdot 2\sigma^2 = \sigma^2.
-\]</span></p>
-<ol start="3" type="1">
-<li>Approximation de Monte-Carlo</li>
-</ol>
-<p>Ce que nous avons montré aux points précédents, est que nous pouvons estimer l’espérance et la variance de la variable aléatoire <span class="math inline">\(X\)</span> en utilisant les statistiques d’échantillon <span class="math inline">\(\overline{X}_n\)</span> et <span class="math inline">\(s_X^2\)</span>. C’est-à-dire en générant un grand nombre de réalisations indépendantes de <span class="math inline">\(X\)</span> et en calculant la moyenne empirique et la dispersion de ces réalisations.</p>
-<p>Voici un exemple de code R pour effectuer cette approximation de Monte-Carlo pour la variable aléatoire <span class="math inline">\(X\)</span> de l’exercice 2 :</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a># Monte Carlo approximation in R</span>
+<p><strong>Valeurs possibles.</strong> Les <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>i</mi></msub><annotation encoding="application/x-tex">X_i</annotation></semantics></math> sont réelles et prennent les mêmes valeurs que <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> au sens de leur loi. L’énoncé ne fixe pas d’ensemble plus précis pour ces valeurs. La moyenne <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>X</mi><mo accent="true">¯</mo></mover><mi>n</mi></msub><annotation encoding="application/x-tex">\overline X_n</annotation></semantics></math> est réelle et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>s</mi><mi>X</mi><mn>2</mn></msubsup><annotation encoding="application/x-tex">s_X^2</annotation></semantics></math> est positive ou nulle. Dans la simulation de l’exercice 2, chaque <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>i</mi></msub><annotation encoding="application/x-tex">X_i</annotation></semantics></math> est un entier strictement positif.</p>
+<section id="espérance-de-la-moyenne-empirique" class="level4">
+<h4 class="anchored" data-anchor-id="espérance-de-la-moyenne-empirique">1. Espérance de la moyenne empirique</h4>
+<p>Pour tout <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>n</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">i\in\{1,\ldots,n\}</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>X</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>1</mn><mo>+</mo><msubsup><mi>X</mi><mi>i</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">2|X_i|\le1+X_i^2</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><msubsup><mi>X</mi><mi>i</mi><mn>2</mn></msubsup><mo stretchy="true" form="postfix">]</mo></mrow><mo>&lt;</mo><mi>+</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">\mathbb E[X_i^2]&lt;+\infty</annotation></semantics></math>. Chaque <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>i</mi></msub><annotation encoding="application/x-tex">X_i</annotation></semantics></math> est donc intégrable, et leur moyenne aussi. Par linéarité,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><msub><mover><mi>X</mi><mo accent="true">¯</mo></mover><mi>n</mi></msub><mo stretchy="true" form="postfix">]</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>X</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">]</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mrow><mi>n</mi><mi>m</mi></mrow><mi>n</mi></mfrac><mo>=</mo><mi>m</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+\mathbb E[\overline X_n]
+&amp;=\frac1n\sum_{i=1}^{n}\mathbb E[X_i]\\
+&amp;=\frac{nm}{n}=m.
+\end{aligned}
+</annotation></semantics></math></p>
+</section>
+<section id="espérance-de-la-variance-empirique-corrigée" class="level4">
+<h4 class="anchored" data-anchor-id="espérance-de-la-variance-empirique-corrigée">2. Espérance de la variance empirique corrigée</h4>
+<p>Soient <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>i</mi><mo>&lt;</mo><mi>j</mi><mo>≤</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">1\le i&lt;j\le n</annotation></semantics></math>. La borne <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo>−</mo><msub><mi>X</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>≤</mo><mn>2</mn><msubsup><mi>X</mi><mi>i</mi><mn>2</mn></msubsup><mo>+</mo><mn>2</mn><msubsup><mi>X</mi><mi>j</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">(X_i-X_j)^2\le 2X_i^2+2X_j^2</annotation></semantics></math> assure l’intégrabilité de chaque carré. L’identité de l’énoncé entraîne donc l’intégrabilité de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>s</mi><mi>X</mi><mn>2</mn></msubsup><annotation encoding="application/x-tex">s_X^2</annotation></semantics></math>. Pour obtenir cette identité, on développe la somme des carrés. Chaque <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>X</mi><mi>i</mi><mn>2</mn></msubsup><annotation encoding="application/x-tex">X_i^2</annotation></semantics></math> apparaît <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math> fois et chaque produit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>i</mi></msub><msub><mi>X</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">X_iX_j</annotation></semantics></math> apparaît avec le coefficient <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">-2</annotation></semantics></math>. On obtient</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><munder><mo>∑</mo><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi></mrow></munder><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo>−</mo><msub><mi>X</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>n</mi><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msubsup><mi>X</mi><mi>i</mi><mn>2</mn></msubsup><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>X</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>n</mi><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo>−</mo><msub><mover><mi>X</mi><mo accent="true">¯</mo></mover><mi>n</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+&amp;\sum_{i&lt;j}(X_i-X_j)^2\\
+&amp;=n\sum_{i=1}^n X_i^2-\left(\sum_{i=1}^n X_i\right)^2\\
+&amp;=n\sum_{i=1}^n (X_i-\overline X_n)^2.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>Les produits <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>i</mi></msub><msub><mi>X</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">X_iX_j</annotation></semantics></math> sont intégrables, car <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>X</mi><mi>i</mi></msub><msub><mi>X</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><msubsup><mi>X</mi><mi>i</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>X</mi><mi>j</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">2|X_iX_j|\le X_i^2+X_j^2</annotation></semantics></math>. Pour une paire <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">i&lt;j</annotation></semantics></math>, l’indépendance donne <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>X</mi><mi>i</mi></msub><msub><mi>X</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><msup><mi>m</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\mathbb E[X_iX_j]=m^2</annotation></semantics></math>. En prenant l’espérance du carré développé, on obtient</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo>−</mo><msub><mi>X</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>2</mn><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>X</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow><mo>−</mo><mn>2</mn><msup><mi>m</mi><mn>2</mn></msup><mo>=</mo><mn>2</mn><msup><mi>σ</mi><mn>2</mn></msup><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+&amp;\mathbb E[(X_i-X_j)^2]\\
+&amp;=2\mathbb E[X^2]-2m^2=2\sigma^2.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>Comme il y a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">n(n-1)/2</annotation></semantics></math> paires, leur somme, divisée par <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">n(n-1)</annotation></semantics></math>, donne <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><msubsup><mi>s</mi><mi>X</mi><mn>2</mn></msubsup><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\mathbb E[s_X^2]=\sigma^2</annotation></semantics></math>.</p>
+</section>
+<section id="approximation-de-monte-carlo" class="level4">
+<h4 class="anchored" data-anchor-id="approximation-de-monte-carlo">3. Approximation de Monte-Carlo</h4>
+<p>On simule <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> nombres de lancers indépendants. On estime l’espérance par <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>X</mi><mo accent="true">¯</mo></mover><mi>n</mi></msub><annotation encoding="application/x-tex">\overline X_n</annotation></semantics></math>, la variance par <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>s</mi><mi>X</mi><mn>2</mn></msubsup><annotation encoding="application/x-tex">s_X^2</annotation></semantics></math> et le coefficient de variation par <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><msubsup><mi>s</mi><mi>X</mi><mn>2</mn></msubsup></msqrt><mi>/</mi><msub><mover><mi>X</mi><mo accent="true">¯</mo></mover><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\sqrt{s_X^2}/\overline X_n</annotation></semantics></math>. Ce quotient est défini puisque chaque nombre de lancers est au moins <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>. On peut comparer les estimations aux valeurs théoriques <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>6</mn><annotation encoding="application/x-tex">6</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>30</mn><annotation encoding="application/x-tex">30</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><mn>5</mn><mi>/</mi><mn>6</mn></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{5/6}</annotation></semantics></math>.</p>
+<p>Voici un exemple de code R pour effectuer cette approximation de Monte-Carlo pour la variable aléatoire <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> de l’exercice 2 :</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Monte Carlo approximation in R</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a># Répétition de l'expérience aléatoire</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a># Simulation du nombre de lancers nécessaires pour obtenir un 6</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Répétition de l'expérience aléatoire</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Simulation du nombre de lancers nécessaires pour obtenir un 6</span></span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>set.seed(360)</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>n &lt;- 50000</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>ctr &lt;- 0</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>simlist &lt;- numeric(n)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">360</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">50000</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>ctr <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>simlist <span class="ot">&lt;-</span> <span class="fu">numeric</span>(n)</span>
 <span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>while (ctr &lt; n) {</span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  ctr &lt;- ctr + 1</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> (ctr <span class="sc">&lt;</span> n) {</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  ctr <span class="ot">&lt;-</span> ctr <span class="sc">+</span> <span class="dv">1</span></span>
 <span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>  # Valeur du lancer (initialisation)</span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>  trial &lt;- 0</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Valeur du lancer (initialisation)</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>  trial <span class="ot">&lt;-</span> <span class="dv">0</span></span>
 <span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>  # Nombre de tentatives (initialisation)</span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>  nb_tent &lt;- 0</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Nombre de tentatives (initialisation)</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>  nb_tent <span class="ot">&lt;-</span> <span class="dv">0</span></span>
 <span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>  while (trial != 6) {</span>
-<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>    nb_tent &lt;- nb_tent + 1</span>
-<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    trial &lt;- sample(1:6, 1)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>  <span class="cf">while</span> (trial <span class="sc">!=</span> <span class="dv">6</span>) {</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>    nb_tent <span class="ot">&lt;-</span> nb_tent <span class="sc">+</span> <span class="dv">1</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    trial <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>, <span class="dv">1</span>)</span>
 <span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>  }</span>
 <span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>  simlist[ctr] &lt;- nb_tent</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>  simlist[ctr] <span class="ot">&lt;-</span> nb_tent</span>
 <span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a># Affichage des résultats</span>
-<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>mean(simlist)</span>
-<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>var(simlist)</span>
-<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a># Statistiques supplémentaires</span>
-<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>cat("\n=== Résultats de la simulation ===\n")</span>
-<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>cat("Nombre de simulations:", n, "\n")</span>
-<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>cat("Moyenne du nombre de lancers:", mean(simlist), "\n")</span>
-<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>cat("Variance:", var(simlist), "\n")</span>
-<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>cat("Écart-type:", sd(simlist), "\n")</span>
-<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>cat("Minimum:", min(simlist), "\n")</span>
-<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>cat("Maximum:", max(simlist), "\n")</span>
-<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>cat("Médiane:", median(simlist), "\n")</span>
-<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a># Histogramme</span>
-<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>hist(simlist, </span>
-<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>     breaks = 30, </span>
-<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>     col = "lightblue", </span>
-<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>     border = "white",</span>
-<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>     main = "Distribution du nombre de lancers pour obtenir un 6",</span>
-<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>     xlab = "Nombre de lancers",</span>
-<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>     ylab = "Fréquence",</span>
-<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>     xlim = c(0, max(simlist)))</span>
-<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a># Ajout de la moyenne théorique</span>
-<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>abline(v = 6, col = "red", lwd = 2, lty = 2)</span>
-<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>legend("topright", </span>
-<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>       legend = c("Moyenne observée", "Moyenne théorique = 6"),</span>
-<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>       col = c("blue", "red"), </span>
-<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a>       lty = c(1, 2), </span>
-<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a>       lwd = 2)</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div id="e1181436" class="cell" data-execution_count="4">
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a><span class="co"># Affichage des résultats</span></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(simlist)</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a><span class="fu">var</span>(simlist)</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a><span class="fu">sd</span>(simlist) <span class="sc">/</span> <span class="fu">mean</span>(simlist)</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a><span class="co"># Statistiques supplémentaires</span></span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"</span><span class="sc">\n</span><span class="st">=== Résultats de la simulation ===</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Nombre de simulations:"</span>, n, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Moyenne du nombre de lancers:"</span>, <span class="fu">mean</span>(simlist), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Variance:"</span>, <span class="fu">var</span>(simlist), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Écart-type:"</span>, <span class="fu">sd</span>(simlist), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Minimum:"</span>, <span class="fu">min</span>(simlist), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Maximum:"</span>, <span class="fu">max</span>(simlist), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Médiane:"</span>, <span class="fu">median</span>(simlist), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a><span class="co"># Histogramme</span></span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(simlist, </span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>     <span class="at">breaks =</span> <span class="dv">30</span>, </span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>     <span class="at">col =</span> <span class="st">"lightblue"</span>, </span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>     <span class="at">border =</span> <span class="st">"white"</span>,</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Distribution du nombre de lancers pour obtenir un 6"</span>,</span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Nombre de lancers"</span>,</span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>     <span class="at">ylab =</span> <span class="st">"Fréquence"</span>,</span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fu">max</span>(simlist)))</span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a><span class="co"># Ajout de la moyenne théorique</span></span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">v =</span> <span class="dv">6</span>, <span class="at">col =</span> <span class="st">"red"</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"topright"</span>, </span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>       <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"Moyenne observée"</span>, <span class="st">"Moyenne théorique = 6"</span>),</span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a>       <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"blue"</span>, <span class="st">"red"</span>), </span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a>       <span class="at">lty =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>), </span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a>       <span class="at">lwd =</span> <span class="dv">2</span>)</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="9f826c8f" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Voir le code</summary>
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> random</span>
@@ -777,24 +663,25 @@ E(s_X^2) = \frac{1}{2} \cdot 2\sigma^2 = \sigma^2.
 <span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Moyenne du nombre de lancers:"</span>, simlist.mean())</span>
 <span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Variance:"</span>, simlist.var(ddof<span class="op">=</span><span class="dv">1</span>))</span>
 <span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Écart-type:"</span>, simlist.std(ddof<span class="op">=</span><span class="dv">1</span>))</span>
-<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Minimum:"</span>, simlist.<span class="bu">min</span>())</span>
-<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Maximum:"</span>, simlist.<span class="bu">max</span>())</span>
-<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Médiane:"</span>, np.median(simlist))</span>
-<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a><span class="co"># Calcul des moyennes cumulées</span></span>
-<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>mean_values <span class="op">=</span> np.cumsum(simlist) <span class="op">/</span> np.arange(<span class="dv">1</span>, n <span class="op">+</span> <span class="dv">1</span>)</span>
-<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a><span class="co"># Tracé</span></span>
-<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">4</span>))</span>
-<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>plt.plot(mean_values, label<span class="op">=</span><span class="st">"Moyenne empirique"</span>)</span>
-<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>plt.axhline(<span class="dv">6</span>, color<span class="op">=</span><span class="st">"red"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>, label<span class="op">=</span><span class="st">"Espérance théorique = 6"</span>)</span>
-<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"n (nombre d'expériences)"</span>)</span>
-<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Moyenne empirique"</span>)</span>
-<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Convergence de la moyenne empirique vers l'espérance théorique"</span>)</span>
-<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
-<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a>plt.grid(alpha<span class="op">=</span><span class="fl">0.4</span>)</span>
-<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a>plt.show() </span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Coefficient de variation:"</span>, simlist.std(ddof<span class="op">=</span><span class="dv">1</span>) <span class="op">/</span> simlist.mean())</span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Minimum:"</span>, simlist.<span class="bu">min</span>())</span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Maximum:"</span>, simlist.<span class="bu">max</span>())</span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Médiane:"</span>, np.median(simlist))</span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a><span class="co"># Calcul des moyennes cumulées</span></span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>mean_values <span class="op">=</span> np.cumsum(simlist) <span class="op">/</span> np.arange(<span class="dv">1</span>, n <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a><span class="co"># Tracé</span></span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">4</span>))</span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>plt.plot(mean_values, label<span class="op">=</span><span class="st">"Moyenne empirique"</span>)</span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a>plt.axhline(<span class="dv">6</span>, color<span class="op">=</span><span class="st">"red"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>, label<span class="op">=</span><span class="st">"Espérance théorique = 6"</span>)</span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"n (nombre d'expériences)"</span>)</span>
+<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Moyenne empirique"</span>)</span>
+<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Convergence de la moyenne empirique vers l'espérance théorique"</span>)</span>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
+<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a>plt.grid(alpha<span class="op">=</span><span class="fl">0.4</span>)</span>
+<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a>plt.show() </span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>
@@ -803,6 +690,7 @@ Nombre de simulations: 50000
 Moyenne du nombre de lancers: 6.00114
 Variance: 30.1522217448349
 Écart-type: 5.4911038730691395
+Coefficient de variation: 0.9150101269207416
 Minimum: 1
 Maximum: 65
 Médiane: 4.0</code></pre>
@@ -815,81 +703,82 @@ Médiane: 4.0</code></pre>
 </div>
 </div>
 </div>
-<div class="sourceCode" id="cb6"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a># Utilisation de la distribution géométrique</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a># Alternative plus efficace à la simulation par boucle</span>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Utilisation de la distribution géométrique</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Alternative plus efficace à la simulation par boucle</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>set.seed(360)</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>n &lt;- 50000</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>p &lt;- 1/6</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>ctr &lt;- 0</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>simlist &lt;- numeric(n)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">360</span>)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">50000</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">/</span><span class="dv">6</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>ctr <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>simlist <span class="ot">&lt;-</span> <span class="fu">numeric</span>(n)</span>
 <span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>while (ctr &lt; n) {</span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>  ctr &lt;- ctr + 1</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> (ctr <span class="sc">&lt;</span> n) {</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>  ctr <span class="ot">&lt;-</span> ctr <span class="sc">+</span> <span class="dv">1</span></span>
 <span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>  # Génération d'une réalisation d'une loi géométrique</span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>  # Attention, rgeom(n,p) donne le nombre d'échecs avant</span>
-<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>  # le premier succès</span>
-<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>  simlist[ctr] &lt;- rgeom(1, p) + 1</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Génération d'une réalisation d'une loi géométrique</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Attention, rgeom(n,p) donne le nombre d'échecs avant</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>  <span class="co"># le premier succès</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>  simlist[ctr] <span class="ot">&lt;-</span> <span class="fu">rgeom</span>(<span class="dv">1</span>, p) <span class="sc">+</span> <span class="dv">1</span></span>
 <span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a># Affichage des résultats</span>
-<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>mean(simlist)</span>
-<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>var(simlist)</span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Affichage des résultats</span></span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(simlist)</span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a><span class="fu">var</span>(simlist)</span>
 <span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a># Statistiques détaillées</span>
-<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>cat("\n=== Résultats de la simulation (méthode géométrique) ===\n")</span>
-<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>cat("Nombre de simulations:", n, "\n")</span>
-<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>cat("Probabilité de succès (p):", p, "\n")</span>
-<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a>cat("Moyenne observée:", mean(simlist), "\n")</span>
-<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a>cat("Moyenne théorique:", 1/p, "\n")</span>
-<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a>cat("Variance observée:", var(simlist), "\n")</span>
-<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a>cat("Variance théorique:", (1-p)/p^2, "\n")</span>
-<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a>cat("Écart-type observé:", sd(simlist), "\n")</span>
-<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a>cat("Médiane:", median(simlist), "\n")</span>
-<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a># Comparaison graphique</span>
-<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a>par(mfrow = c(1, 2))</span>
-<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1"></a># Histogramme</span>
-<span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1"></a>hist(simlist, </span>
-<span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1"></a>     breaks = 50, </span>
-<span id="cb6-40"><a href="#cb6-40" aria-hidden="true" tabindex="-1"></a>     col = "lightgreen", </span>
-<span id="cb6-41"><a href="#cb6-41" aria-hidden="true" tabindex="-1"></a>     border = "white",</span>
-<span id="cb6-42"><a href="#cb6-42" aria-hidden="true" tabindex="-1"></a>     main = "Distribution du nombre de lancers\n(méthode rgeom)",</span>
-<span id="cb6-43"><a href="#cb6-43" aria-hidden="true" tabindex="-1"></a>     xlab = "Nombre de lancers",</span>
-<span id="cb6-44"><a href="#cb6-44" aria-hidden="true" tabindex="-1"></a>     ylab = "Fréquence",</span>
-<span id="cb6-45"><a href="#cb6-45" aria-hidden="true" tabindex="-1"></a>     probability = TRUE)</span>
-<span id="cb6-46"><a href="#cb6-46" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-47"><a href="#cb6-47" aria-hidden="true" tabindex="-1"></a># Ajout de la moyenne</span>
-<span id="cb6-48"><a href="#cb6-48" aria-hidden="true" tabindex="-1"></a>abline(v = mean(simlist), col = "blue", lwd = 2)</span>
-<span id="cb6-49"><a href="#cb6-49" aria-hidden="true" tabindex="-1"></a>abline(v = 1/p, col = "red", lwd = 2, lty = 2)</span>
-<span id="cb6-50"><a href="#cb6-50" aria-hidden="true" tabindex="-1"></a>legend("topright", </span>
-<span id="cb6-51"><a href="#cb6-51" aria-hidden="true" tabindex="-1"></a>       legend = c("Moyenne obs.", "Moyenne théo."),</span>
-<span id="cb6-52"><a href="#cb6-52" aria-hidden="true" tabindex="-1"></a>       col = c("blue", "red"), </span>
-<span id="cb6-53"><a href="#cb6-53" aria-hidden="true" tabindex="-1"></a>       lty = c(1, 2), </span>
-<span id="cb6-54"><a href="#cb6-54" aria-hidden="true" tabindex="-1"></a>       lwd = 2,</span>
-<span id="cb6-55"><a href="#cb6-55" aria-hidden="true" tabindex="-1"></a>       cex = 0.8)</span>
-<span id="cb6-56"><a href="#cb6-56" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-57"><a href="#cb6-57" aria-hidden="true" tabindex="-1"></a># QQ-plot pour vérifier la distribution</span>
-<span id="cb6-58"><a href="#cb6-58" aria-hidden="true" tabindex="-1"></a>qqplot(qgeom(ppoints(n), p) + 1, simlist,</span>
-<span id="cb6-59"><a href="#cb6-59" aria-hidden="true" tabindex="-1"></a>       main = "QQ-Plot : Théorique vs Observé",</span>
-<span id="cb6-60"><a href="#cb6-60" aria-hidden="true" tabindex="-1"></a>       xlab = "Quantiles théoriques (Géométrique)",</span>
-<span id="cb6-61"><a href="#cb6-61" aria-hidden="true" tabindex="-1"></a>       ylab = "Quantiles observés",</span>
-<span id="cb6-62"><a href="#cb6-62" aria-hidden="true" tabindex="-1"></a>       col = "darkgreen",</span>
-<span id="cb6-63"><a href="#cb6-63" aria-hidden="true" tabindex="-1"></a>       pch = 20,</span>
-<span id="cb6-64"><a href="#cb6-64" aria-hidden="true" tabindex="-1"></a>       cex = 0.5)</span>
-<span id="cb6-65"><a href="#cb6-65" aria-hidden="true" tabindex="-1"></a>abline(0, 1, col = "red", lwd = 2)</span>
-<span id="cb6-66"><a href="#cb6-66" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-67"><a href="#cb6-67" aria-hidden="true" tabindex="-1"></a>par(mfrow = c(1, 1))</span>
-<span id="cb6-68"><a href="#cb6-68" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-69"><a href="#cb6-69" aria-hidden="true" tabindex="-1"></a># Méthode encore plus efficace (vectorisée)</span>
-<span id="cb6-70"><a href="#cb6-70" aria-hidden="true" tabindex="-1"></a>cat("\n=== Méthode vectorisée (plus rapide) ===\n")</span>
-<span id="cb6-71"><a href="#cb6-71" aria-hidden="true" tabindex="-1"></a>set.seed(360)</span>
-<span id="cb6-72"><a href="#cb6-72" aria-hidden="true" tabindex="-1"></a>simlist_vec &lt;- rgeom(n, p) + 1</span>
-<span id="cb6-73"><a href="#cb6-73" aria-hidden="true" tabindex="-1"></a>cat("Moyenne:", mean(simlist_vec), "\n")</span>
-<span id="cb6-74"><a href="#cb6-74" aria-hidden="true" tabindex="-1"></a>cat("Variance:", var(simlist_vec), "\n")</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div id="2702f688" class="cell" data-execution_count="5">
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Statistiques détaillées</span></span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"</span><span class="sc">\n</span><span class="st">=== Résultats de la simulation (méthode géométrique) ===</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Nombre de simulations:"</span>, n, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Probabilité de succès (p):"</span>, p, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Moyenne observée:"</span>, <span class="fu">mean</span>(simlist), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Moyenne théorique:"</span>, <span class="dv">1</span><span class="sc">/</span>p, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Variance observée:"</span>, <span class="fu">var</span>(simlist), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Coefficient de variation observé:"</span>, <span class="fu">sd</span>(simlist) <span class="sc">/</span> <span class="fu">mean</span>(simlist), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Variance théorique:"</span>, (<span class="dv">1</span><span class="sc">-</span>p)<span class="sc">/</span>p<span class="sc">^</span><span class="dv">2</span>, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Écart-type observé:"</span>, <span class="fu">sd</span>(simlist), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Médiane:"</span>, <span class="fu">median</span>(simlist), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a><span class="co"># Comparaison graphique</span></span>
+<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
+<span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1"></a><span class="co"># Histogramme</span></span>
+<span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(simlist, </span>
+<span id="cb6-40"><a href="#cb6-40" aria-hidden="true" tabindex="-1"></a>     <span class="at">breaks =</span> <span class="dv">50</span>, </span>
+<span id="cb6-41"><a href="#cb6-41" aria-hidden="true" tabindex="-1"></a>     <span class="at">col =</span> <span class="st">"lightgreen"</span>, </span>
+<span id="cb6-42"><a href="#cb6-42" aria-hidden="true" tabindex="-1"></a>     <span class="at">border =</span> <span class="st">"white"</span>,</span>
+<span id="cb6-43"><a href="#cb6-43" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Distribution du nombre de lancers</span><span class="sc">\n</span><span class="st">(méthode rgeom)"</span>,</span>
+<span id="cb6-44"><a href="#cb6-44" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Nombre de lancers"</span>,</span>
+<span id="cb6-45"><a href="#cb6-45" aria-hidden="true" tabindex="-1"></a>     <span class="at">ylab =</span> <span class="st">"Fréquence"</span>,</span>
+<span id="cb6-46"><a href="#cb6-46" aria-hidden="true" tabindex="-1"></a>     <span class="at">probability =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb6-47"><a href="#cb6-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-48"><a href="#cb6-48" aria-hidden="true" tabindex="-1"></a><span class="co"># Ajout de la moyenne</span></span>
+<span id="cb6-49"><a href="#cb6-49" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">v =</span> <span class="fu">mean</span>(simlist), <span class="at">col =</span> <span class="st">"blue"</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span>
+<span id="cb6-50"><a href="#cb6-50" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">v =</span> <span class="dv">1</span><span class="sc">/</span>p, <span class="at">col =</span> <span class="st">"red"</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span>
+<span id="cb6-51"><a href="#cb6-51" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"topright"</span>, </span>
+<span id="cb6-52"><a href="#cb6-52" aria-hidden="true" tabindex="-1"></a>       <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"Moyenne obs."</span>, <span class="st">"Moyenne théo."</span>),</span>
+<span id="cb6-53"><a href="#cb6-53" aria-hidden="true" tabindex="-1"></a>       <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"blue"</span>, <span class="st">"red"</span>), </span>
+<span id="cb6-54"><a href="#cb6-54" aria-hidden="true" tabindex="-1"></a>       <span class="at">lty =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>), </span>
+<span id="cb6-55"><a href="#cb6-55" aria-hidden="true" tabindex="-1"></a>       <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb6-56"><a href="#cb6-56" aria-hidden="true" tabindex="-1"></a>       <span class="at">cex =</span> <span class="fl">0.8</span>)</span>
+<span id="cb6-57"><a href="#cb6-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-58"><a href="#cb6-58" aria-hidden="true" tabindex="-1"></a><span class="co"># QQ-plot pour vérifier la distribution</span></span>
+<span id="cb6-59"><a href="#cb6-59" aria-hidden="true" tabindex="-1"></a><span class="fu">qqplot</span>(<span class="fu">qgeom</span>(<span class="fu">ppoints</span>(n), p) <span class="sc">+</span> <span class="dv">1</span>, simlist,</span>
+<span id="cb6-60"><a href="#cb6-60" aria-hidden="true" tabindex="-1"></a>       <span class="at">main =</span> <span class="st">"QQ-Plot : Théorique vs Observé"</span>,</span>
+<span id="cb6-61"><a href="#cb6-61" aria-hidden="true" tabindex="-1"></a>       <span class="at">xlab =</span> <span class="st">"Quantiles théoriques (Géométrique)"</span>,</span>
+<span id="cb6-62"><a href="#cb6-62" aria-hidden="true" tabindex="-1"></a>       <span class="at">ylab =</span> <span class="st">"Quantiles observés"</span>,</span>
+<span id="cb6-63"><a href="#cb6-63" aria-hidden="true" tabindex="-1"></a>       <span class="at">col =</span> <span class="st">"darkgreen"</span>,</span>
+<span id="cb6-64"><a href="#cb6-64" aria-hidden="true" tabindex="-1"></a>       <span class="at">pch =</span> <span class="dv">20</span>,</span>
+<span id="cb6-65"><a href="#cb6-65" aria-hidden="true" tabindex="-1"></a>       <span class="at">cex =</span> <span class="fl">0.5</span>)</span>
+<span id="cb6-66"><a href="#cb6-66" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="at">col =</span> <span class="st">"red"</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span>
+<span id="cb6-67"><a href="#cb6-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-68"><a href="#cb6-68" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span>
+<span id="cb6-69"><a href="#cb6-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-70"><a href="#cb6-70" aria-hidden="true" tabindex="-1"></a><span class="co"># Méthode encore plus efficace (vectorisée)</span></span>
+<span id="cb6-71"><a href="#cb6-71" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"</span><span class="sc">\n</span><span class="st">=== Méthode vectorisée (plus rapide) ===</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb6-72"><a href="#cb6-72" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">360</span>)</span>
+<span id="cb6-73"><a href="#cb6-73" aria-hidden="true" tabindex="-1"></a>simlist_vec <span class="ot">&lt;-</span> <span class="fu">rgeom</span>(n, p) <span class="sc">+</span> <span class="dv">1</span></span>
+<span id="cb6-74"><a href="#cb6-74" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Moyenne:"</span>, <span class="fu">mean</span>(simlist_vec), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb6-75"><a href="#cb6-75" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Variance:"</span>, <span class="fu">var</span>(simlist_vec), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="b7c8ec05" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Voir le code</summary>
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -915,23 +804,24 @@ Médiane: 4.0</code></pre>
 <span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Variance observée:"</span>, simlist.var(ddof<span class="op">=</span><span class="dv">1</span>))</span>
 <span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Variance théorique:"</span>, (<span class="dv">1</span> <span class="op">-</span> p) <span class="op">/</span> p<span class="op">**</span><span class="dv">2</span>)</span>
 <span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Écart-type observé:"</span>, simlist.std(ddof<span class="op">=</span><span class="dv">1</span>))</span>
-<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Médiane:"</span>, np.median(simlist))</span>
-<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Coefficient de variation observé:"</span>, simlist.std(ddof<span class="op">=</span><span class="dv">1</span>) <span class="op">/</span> simlist.mean())</span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Médiane:"</span>, np.median(simlist))</span>
 <span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a><span class="co"># Moyennes cumulées</span></span>
-<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>mean_values <span class="op">=</span> np.cumsum(simlist) <span class="op">/</span> np.arange(<span class="dv">1</span>, n <span class="op">+</span> <span class="dv">1</span>)</span>
-<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a><span class="co"># Tracé</span></span>
-<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">4</span>))</span>
-<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>plt.plot(mean_values, label<span class="op">=</span><span class="st">"Moyenne empirique"</span>)</span>
-<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a>plt.axhline(<span class="dv">1</span><span class="op">/</span>p, color<span class="op">=</span><span class="st">"red"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>, label<span class="op">=</span><span class="ss">f"Espérance théorique = </span><span class="sc">{</span><span class="dv">1</span><span class="op">/</span>p<span class="sc">:.0f}</span><span class="ss">"</span>)</span>
-<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"n (nombre d'expériences)"</span>)</span>
-<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Moyenne empirique"</span>)</span>
-<span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Convergence de la moyenne empirique de la loi géométrique"</span>)</span>
-<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
-<span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1"></a>plt.grid(alpha<span class="op">=</span><span class="fl">0.4</span>)</span>
-<span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a><span class="co"># Moyennes cumulées</span></span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>mean_values <span class="op">=</span> np.cumsum(simlist) <span class="op">/</span> np.arange(<span class="dv">1</span>, n <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a><span class="co"># Tracé</span></span>
+<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">4</span>))</span>
+<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a>plt.plot(mean_values, label<span class="op">=</span><span class="st">"Moyenne empirique"</span>)</span>
+<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a>plt.axhline(<span class="dv">1</span><span class="op">/</span>p, color<span class="op">=</span><span class="st">"red"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>, label<span class="op">=</span><span class="ss">f"Espérance théorique = </span><span class="sc">{</span><span class="dv">1</span><span class="op">/</span>p<span class="sc">:.0f}</span><span class="ss">"</span>)</span>
+<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"n (nombre d'expériences)"</span>)</span>
+<span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Moyenne empirique"</span>)</span>
+<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Convergence de la moyenne empirique de la loi géométrique"</span>)</span>
+<span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
+<span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1"></a>plt.grid(alpha<span class="op">=</span><span class="fl">0.4</span>)</span>
+<span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>
@@ -943,6 +833,7 @@ Moyenne théorique: 6.0
 Variance observée: 29.974807425748516
 Variance théorique: 30.000000000000004
 Écart-type observé: 5.474925335175678
+Coefficient de variation observé: 0.9056169419960034
 Médiane: 4.0</code></pre>
 </div>
 <div class="cell-output cell-output-display">
@@ -954,102 +845,96 @@ Médiane: 4.0</code></pre>
 </div>
 </div>
 <div class="td-takeaway">
-<p><strong>À retenir.</strong> Le dénominateur <span class="math inline">\(n-1\)</span> corrige la perte d’un degré de liberté due à l’estimation de la moyenne. La moyenne empirique et la variance corrigée peuvent fluctuer d’un échantillon à l’autre tout en étant sans biais.</p>
+<p><strong>À retenir.</strong> Le dénominateur <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math> corrige la perte d’un degré de liberté due à l’estimation de la moyenne. La moyenne empirique et la variance corrigée peuvent fluctuer d’un échantillon à l’autre tout en étant sans biais.</p>
 </div>
+</section>
 </section>
 </section>
 <section id="exercice-4" class="level2">
 <h2 class="anchored" data-anchor-id="exercice-4">Exercice 4</h2>
-<p>Soient X et Y deux variables aléatoires de carré <span class="math inline">\(\mathbb{P}\)</span>-intégrable.</p>
+<p>Soient <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math> deux variables aléatoires réelles de carré intégrable.</p>
 <ol type="1">
-<li><p>Soit <span class="math inline">\(a \in \mathbb{R}\)</span>.<br>
-Écrire<br>
-<span class="math display">\[
-E\big((|X| - a|Y|)^2\big)
-\]</span> sous la forme d’un polynôme en a, et calculer son discriminant <span class="math inline">\(\Delta\)</span>.</p></li>
-<li><p>Expliquer pourquoi <span class="math inline">\(\Delta \le 0\)</span>, et en déduire l’inégalité de Hölder : <span class="math display">\[
-E(|XY|) \le \sqrt{E(X^2)} \, \sqrt{E(Y^2)}.
-\]</span></p></li>
-<li><p>En appliquant l’inégalité précédente à des variables bien choisies, en déduire que : <span class="math display">\[
-|\mathrm{Cov}(X,Y)| \le \sqrt{V(X)} \, \sqrt{V(Y)}.
-\]</span></p></li>
+<li><p>Soit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>∈</mo><mi>ℝ</mi></mrow><annotation encoding="application/x-tex">a\in\mathbb R</annotation></semantics></math>. Écrire<br>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>X</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>−</mo><mi>a</mi><mrow><mo stretchy="true" form="prefix">|</mo><mi>Y</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">
+\mathbb E[(|X|-a|Y|)^2]
+</annotation></semantics></math> sous la forme d’un polynôme en a, et calculer son discriminant <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Δ</mi><annotation encoding="application/x-tex">\Delta</annotation></semantics></math>.</p></li>
+<li><p>Expliquer pourquoi <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mo>≤</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Delta\le0</annotation></semantics></math>, puis en déduire l’inégalité de Cauchy–Schwarz. <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>X</mi><mi>Y</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>≤</mo><msqrt><mrow><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>X</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>Y</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow></mrow></msqrt><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+&amp;\mathbb E[|XY|]\\
+&amp;\le\sqrt{\mathbb E[X^2]\mathbb E[Y^2]}.
+\end{aligned}
+</annotation></semantics></math></p></li>
+<li><p>En appliquant l’inégalité précédente à des variables bien choisies, en déduire que : <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mrow><mo stretchy="true" form="prefix">|</mo><mo>Cov</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>≤</mo><msqrt><mrow><mo>Var</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>Var</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msqrt><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+&amp;|\operatorname{Cov}(X,Y)|\\
+&amp;\le\sqrt{\operatorname{Var}(X)\operatorname{Var}(Y)}.
+\end{aligned}
+</annotation></semantics></math></p></li>
 </ol>
 <p>L’inégalité de Hölder se généralise sous la forme suivante (admise dans la suite).<br>
-Soient deux nombres réels <span class="math inline">\(p, q \ge 1\)</span> conjugués, c’est-à-dire tels que : <span class="math display">\[
+Soient deux nombres réels <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>,</mo><mi>q</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p, q&gt;1</annotation></semantics></math> conjugués, c’est-à-dire tels que : <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mi>p</mi></mfrac><mo>+</mo><mfrac><mn>1</mn><mi>q</mi></mfrac><mo>=</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
 \frac{1}{p} + \frac{1}{q} = 1.
-\]</span></p>
-<p>Soient X et Y deux variables aléatoires telles que<br>
-<span class="math inline">\(\int |X|^p \, d\mathbb{P} &lt; \infty\)</span> et <span class="math inline">\(\int |Y|^q \, d\mathbb{P} &lt; \infty\)</span>.<br>
-Alors : <span class="math display">\[
-E(|XY|) \le \big(E(|X|^p)\big)^{1/p} \, \big(E(|Y|^q)\big)^{1/q}.
-\]</span></p>
-<p>Soient maintenant deux réels <span class="math inline">\(r\)</span> et <span class="math inline">\(s\)</span> tels que <span class="math inline">\(1 &lt; r &lt; s &lt; \infty\)</span>.<br>
-Soit <span class="math inline">\(Z\)</span> une variable aléatoire telle que <span class="math inline">\(\int |Z|^s \, d\mathbb{P} &lt; \infty\)</span>.</p>
+</annotation></semantics></math></p>
+<p>Soient <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math> deux variables aléatoires telles que <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>X</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>p</mi></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>ℙ</mi><mo>&lt;</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">\int |X|^p \, d\mathbb{P} &lt; \infty</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>Y</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>q</mi></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>ℙ</mi><mo>&lt;</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">\int |Y|^q \, d\mathbb{P} &lt; \infty</annotation></semantics></math>.<br>
+Alors : <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>X</mi><mi>Y</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>≤</mo><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>X</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>p</mi></msup><mo stretchy="true" form="postfix">]</mo></mrow><msup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mrow><mn>1</mn><mi>/</mi><mi>p</mi></mrow></msup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>Y</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>q</mi></msup><mo stretchy="true" form="postfix">]</mo></mrow><msup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mrow><mn>1</mn><mi>/</mi><mi>q</mi></mrow></msup><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+&amp;\mathbb E[|XY|]\\
+&amp;\le \bigl(\mathbb E[|X|^p]\bigr)^{1/p}
+\bigl(\mathbb E[|Y|^q]\bigr)^{1/q}.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>Soient maintenant deux réels <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> tels que <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>&lt;</mo><mi>r</mi><mo>&lt;</mo><mi>s</mi><mo>&lt;</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">1 &lt; r &lt; s &lt; \infty</annotation></semantics></math>.<br>
+Soit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math> une variable aléatoire telle que <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>Z</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>s</mi></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>ℙ</mi><mo>&lt;</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">\int |Z|^s \, d\mathbb{P} &lt; \infty</annotation></semantics></math>.</p>
 <ol start="4" type="1">
-<li><p>Vérifier que les réels <span class="math inline">\(\frac{s}{r}\)</span> et <span class="math inline">\(\frac{s}{s-r}\)</span> sont conjugués.<br>
-En appliquant l’inégalité de Hölder avec des variables aléatoires <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span> bien choisies, montrer que : <span class="math display">\[
-E(|Z|^r) \le \big(E(|Z|^s)\big)^{r/s}.
-\]</span></p></li>
-<li><p>En déduire que si une variable aléatoire <span class="math inline">\(Z\)</span> admet un moment d’ordre <span class="math inline">\(s &gt; 1\)</span>, alors elle admet un moment d’ordre <span class="math inline">\(r\)</span> pour tous les réels <span class="math inline">\(1 &lt; r &lt; s\)</span>.</p></li>
+<li><p>Vérifier que les réels <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mi>s</mi><mi>r</mi></mfrac><annotation encoding="application/x-tex">\frac{s}{r}</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mi>s</mi><mrow><mi>s</mi><mo>−</mo><mi>r</mi></mrow></mfrac><annotation encoding="application/x-tex">\frac{s}{s-r}</annotation></semantics></math> sont conjugués.<br>
+En appliquant l’inégalité de Hölder avec des variables aléatoires <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math> bien choisies, montrer que : <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>Z</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>r</mi></msup><mo stretchy="true" form="postfix">]</mo></mrow><mo>≤</mo><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>Z</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>s</mi></msup><mo stretchy="true" form="postfix">]</mo></mrow><msup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mrow><mi>r</mi><mi>/</mi><mi>s</mi></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathbb E[|Z|^r]\le \bigl(\mathbb E[|Z|^s]\bigr)^{r/s}.
+</annotation></semantics></math></p></li>
+<li><p>En déduire que si une variable aléatoire <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math> admet un moment d’ordre <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">s &gt; 1</annotation></semantics></math>, alors elle admet un moment d’ordre <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> pour tous les réels <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>&lt;</mo><mi>r</mi><mo>&lt;</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">1 &lt; r &lt; s</annotation></semantics></math>.</p></li>
 </ol>
 <section id="correction-de-lexercice-4" class="level3">
 <h3 class="anchored" data-anchor-id="correction-de-lexercice-4">Correction de l’exercice 4</h3>
 <div class="td-method">
-<p>On part d’une quantité qui ne peut être négative, l’espérance d’un carré. En la lisant comme un polynôme du second degré en <span class="math inline">\(a\)</span>, on obtient une contrainte sur les moments de <span class="math inline">\(X\)</span> et de <span class="math inline">\(Y\)</span>. Le choix des puissances conduit ensuite à la comparaison des moments.</p>
+<p><strong>Avant de résoudre l’exercice.</strong> Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.</p>
 </div>
-<ol type="1">
-<li>Calcul de <span class="math inline">\(E\big((|X| - a|Y|)^2\big)\)</span></li>
-</ol>
-<p>Nous avons en utilisant la linéarité de l’espérance :</p>
-<p><span class="math display">\[
-E\big((|X| - a|Y|)^2\big) = E(|X|^2) - 2aE(|X||Y|) + a^2E(|Y|^2).
-\]</span></p>
-<p>est sa forme de polynôme en <span class="math inline">\(a\)</span>.</p>
-<p>Son discriminant est donc donné par :</p>
-<p><span class="math display">\[
-\Delta = (-2E(|X||Y|))^2 - 4E(|X|^2)E(|Y|^2) = 4\big(E(|X||Y|)^2 - E(|X|^2)E(|Y|^2)\big).
-\]</span></p>
-<p>Comme <span class="math inline">\(E\big((|X| - a|Y|)^2\big) \geq 0\)</span> pour tout <span class="math inline">\(a \in \mathbb{R}\)</span>, le polynôme ne peut pas avoir deux racines réelles distinctes, donc <span class="math inline">\(\Delta \leq 0\)</span>.</p>
-<ol start="3" type="1">
-<li>En appliquant l’inégalité précédente en remplaçant <span class="math inline">\(X\)</span> par <span class="math inline">\(X - E(X)\)</span>, et <span class="math inline">\(Y\)</span> par <span class="math inline">\(Y - E(Y)\)</span>, nous obtenons :</li>
-</ol>
-<p><span class="math display">\[
-E \big( \{ X - E(X) \} \{ Y - E(Y) \} \big)
-\le \sqrt{E \big( \{ X - E(X) \}^2 \big)} \, \sqrt{E \big( \{ X - E(X) \}^2 \big)}.
-\]</span></p>
-<p>Nous avons ensuite</p>
-<p><span class="math display">\[
-|\mathrm{Cov}(X,Y)|
-  = \big| E \big( \{ X - E(X) \} \{ Y - E(Y) \} \big) \big|
-  \le E \big( \{ X - E(X) \} \{ Y - E(Y) \} \big),
-\]</span></p>
-<p>ce qui donne le résultat voulu.</p>
-<hr>
-<ol start="4" type="1">
-<li>Nous avons bien</li>
-</ol>
-<p><span class="math display">\[
-\frac{r}{s} + \frac{s - r}{s} = 1.
-\]</span></p>
-<p>En appliquant l’inégalité de Hölder générale aux variables aléatoires <span class="math inline">\(X = Z^r\)</span> et <span class="math inline">\(Y = 1\)</span>, et avec les nombres conjugués <span class="math inline">\(\frac{s}{r}\)</span> et <span class="math inline">\(\frac{s}{s-r}\)</span>, nous obtenons</p>
-<p><span class="math display">\[
-E \big( |Z^r \times 1| \big)
-\le \Big( E \big( |Z^r|^{\frac{s}{r}} \big) \Big)^{\frac{r}{s}}
-     \Big( E \big( |1|^{\frac{s}{s-r}} \big) \Big)^{\frac{s-r}{s}}
-     = \Big( E(|Z|^s) \Big)^{\frac{r}{s}}.
-\]</span></p>
-<p><span class="math display">\[
-\Rightarrow \quad
-E(|Z|^r) \le \big( E(|Z|^s) \big)^{\frac{r}{s}}.
-\]</span></p>
-<ol start="5" type="1">
-<li>Cela découle de l’inégalité précédente.</li>
-</ol>
+<p><strong>Valeurs possibles.</strong> Les variables <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math> sont réelles. Leurs valeurs absolues et leurs carrés sont positifs ou nuls. Le coefficient <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> parcourt <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℝ</mi><annotation encoding="application/x-tex">\mathbb R</annotation></semantics></math>. Les exposants <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> sont fixés avec <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>&lt;</mo><mi>r</mi><mo>&lt;</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">1&lt;r&lt;s</annotation></semantics></math>.</p>
+<section id="écrire-le-polynôme" class="level4">
+<h4 class="anchored" data-anchor-id="écrire-le-polynôme">1. Écrire le polynôme</h4>
+<p>Soit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>∈</mo><mi>ℝ</mi></mrow><annotation encoding="application/x-tex">a\in\mathbb R</annotation></semantics></math>. Le carré <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>X</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>−</mo><mi>a</mi><mrow><mo stretchy="true" form="prefix">|</mo><mi>Y</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><annotation encoding="application/x-tex">(|X|-a|Y|)^2</annotation></semantics></math> est intégrable car il est majoré par <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msup><mi>X</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><msup><mi>a</mi><mn>2</mn></msup><msup><mi>Y</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">2X^2+2a^2Y^2</annotation></semantics></math>. Le produit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><mi>X</mi><mi>Y</mi><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|XY|</annotation></semantics></math> est aussi intégrable car <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">|</mo><mi>X</mi><mi>Y</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><msup><mi>X</mi><mn>2</mn></msup><mo>+</mo><msup><mi>Y</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">2|XY|\le X^2+Y^2</annotation></semantics></math>. Posons <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>X</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">A=\mathbb E[X^2]</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>X</mi><mi>Y</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">B=\mathbb E[|XY|]</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>Y</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">C=\mathbb E[Y^2]</annotation></semantics></math>. En développant le carré, on obtient le polynôme <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>B</mi><mi>a</mi><mo>+</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">Ca^2-2Ba+A</annotation></semantics></math>.</p>
+</section>
+<section id="en-déduire-cauchyschwarz" class="level4">
+<h4 class="anchored" data-anchor-id="en-déduire-cauchyschwarz">2. En déduire Cauchy–Schwarz</h4>
+<p>Si <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">C=0</annotation></semantics></math>, alors <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">Y=0</annotation></semantics></math> presque sûrement et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">B=0</annotation></semantics></math>. L’inégalité est immédiate. Si <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">C&gt;0</annotation></semantics></math>, le polynôme est de degré deux et est positif ou nul pour tout <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>. Son discriminant <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mo>=</mo><mn>4</mn><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>B</mi><mn>2</mn></msup><mo>−</mo><mi>A</mi><mi>C</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Delta=4(B^2-AC)</annotation></semantics></math> est donc inférieur ou égal à zéro. Comme <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> sont positifs ou nuls, on obtient <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>≤</mo><msqrt><mrow><mi>A</mi><mi>C</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">B\le\sqrt{AC}</annotation></semantics></math>.</p>
+</section>
+<section id="majorer-la-covariance" class="level4">
+<h4 class="anchored" data-anchor-id="majorer-la-covariance">3. Majorer la covariance</h4>
+<p>Les variables <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math> sont intégrables, car <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">|</mo><mi>X</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>1</mn><mo>+</mo><msup><mi>X</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">2|X|\le1+X^2</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">|</mo><mi>Y</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>1</mn><mo>+</mo><msup><mi>Y</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">2|Y|\le1+Y^2</annotation></semantics></math>. Posons <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mn>0</mn></msub><mo>=</mo><mi>X</mi><mo>−</mo><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>X</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">X_0=X-\mathbb E[X]</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mn>0</mn></msub><mo>=</mo><mi>Y</mi><mo>−</mo><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>Y</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">Y_0=Y-\mathbb E[Y]</annotation></semantics></math>. Elles sont encore de carré intégrable. On applique Cauchy–Schwarz à <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mn>0</mn></msub><annotation encoding="application/x-tex">X_0</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Y</mi><mn>0</mn></msub><annotation encoding="application/x-tex">Y_0</annotation></semantics></math>.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mrow><mo stretchy="true" form="prefix">|</mo><mo>Cov</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>X</mi><mn>0</mn></msub><msub><mi>Y</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>≤</mo><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>X</mi><mn>0</mn></msub><msub><mi>Y</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>≤</mo><msqrt><mrow><mo>Var</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msqrt><msqrt><mrow><mo>Var</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msqrt><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+&amp;|\operatorname{Cov}(X,Y)|\\
+&amp;=|\mathbb E[X_0Y_0]|\\
+&amp;\le\mathbb E[|X_0Y_0|]\\
+&amp;\le\sqrt{\operatorname{Var}(X)}
+      \sqrt{\operatorname{Var}(Y)}.
+\end{aligned}
+</annotation></semantics></math></p>
+</section>
+<section id="choisir-les-exposants-conjugués" class="level4">
+<h4 class="anchored" data-anchor-id="choisir-les-exposants-conjugués">4. Choisir les exposants conjugués</h4>
+<p>Posons <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mi>s</mi><mi>/</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">p=s/r</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mi>s</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>−</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">q=s/(s-r)</annotation></semantics></math>. Ces deux nombres sont strictement supérieurs à <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>p</mi><mo>+</mo><mn>1</mn><mi>/</mi><mi>q</mi><mo>=</mo><mi>r</mi><mi>/</mi><mi>s</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>−</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>s</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1/p+1/q=r/s+(s-r)/s=1</annotation></semantics></math>. Pour appliquer Hölder, on prend <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>Z</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>r</mi></msup></mrow><annotation encoding="application/x-tex">U=|Z|^r</annotation></semantics></math> et la variable constante <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">V=1</annotation></semantics></math>. On a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>U</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>p</mi></msup><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>Z</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>s</mi></msup><mo stretchy="true" form="postfix">]</mo></mrow><mo>&lt;</mo><mi>+</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">\mathbb E[|U|^p]=\mathbb E[|Z|^s]&lt;+\infty</annotation></semantics></math> par hypothèse et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>V</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>q</mi></msup><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\mathbb E[|V|^q]=1</annotation></semantics></math>. Ainsi,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>Z</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>r</mi></msup><mo stretchy="true" form="postfix">]</mo></mrow><mo>≤</mo><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>Z</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>s</mi></msup><mo stretchy="true" form="postfix">]</mo></mrow><msup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mrow><mi>r</mi><mi>/</mi><mi>s</mi></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathbb E[|Z|^r]\le \bigl(\mathbb E[|Z|^s]\bigr)^{r/s}.
+</annotation></semantics></math></p>
+</section>
+<section id="conclure-sur-le-moment-dordre-r" class="level4">
+<h4 class="anchored" data-anchor-id="conclure-sur-le-moment-dordre-r">5. Conclure sur le moment d’ordre <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math></h4>
+<p>Le membre de droite est fini. Le moment absolu d’ordre <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> est donc fini pour tout <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> compris strictement entre <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>.</p>
 <div class="td-takeaway">
-<p><strong>À retenir.</strong> La positivité d’un carré moyen donne Cauchy–Schwarz. Plus généralement, la comparaison des moments se lit sur les quantités normalisées <span class="math inline">\(E(Z^r)^{1/r}\)</span>.</p>
+<p><strong>À retenir.</strong> Un moment absolu d’ordre <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> fini entraîne l’existence de tous les moments absolus d’ordre <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> considérés ici, avec <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>&lt;</mo><mi>r</mi><mo>&lt;</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">1&lt;r&lt;s</annotation></semantics></math>.</p>
 </div>
 
 
+</section>
 </section>
 </section>
 </section>
@@ -1074,7 +959,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       toggleBodyColorMode(bsSheetEl);
     }
   }
-  toggleBodyColorPrimary();  
+  toggleBodyColorPrimary();
   const icon = "";
   const anchorJS = new window.AnchorJS();
   anchorJS.options = {
@@ -1084,7 +969,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
   anchorJS.add('.anchored');
   const isCodeAnnotation = (el) => {
     for (const clz of el.classList) {
-      if (clz.startsWith('code-annotation-')) {                     
+      if (clz.startsWith('code-annotation-')) {
         return true;
       }
     }
@@ -1104,11 +989,11 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       button.setAttribute("data-bs-toggle", "tooltip");
       button.setAttribute("data-bs-placement", "left");
       button.setAttribute("data-bs-title", "Copié");
-      tooltip = new bootstrap.Tooltip(button, 
-        { trigger: "manual", 
+      tooltip = new bootstrap.Tooltip(button,
+        { trigger: "manual",
           customClass: "code-copy-button-tooltip",
           offset: [0, -8]});
-      tooltip.show();    
+      tooltip.show();
     }
     setTimeout(function() {
       if (tooltip) {
@@ -1152,7 +1037,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
         return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
     }
     // Inspect non-navigation links and adorn them if external
- 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+  var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
     for (var i=0; i<links.length; i++) {
       const link = links[i];
       if (!isInternal(link.href)) {
@@ -1186,7 +1071,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
     if (onUntriggerFn) {
       config.onUntrigger = onUntriggerFn;
     }
-    window.tippy(el, config); 
+    window.tippy(el, config);
   }
   const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
   for (var i=0; i<noterefs.length; i++) {
@@ -1262,7 +1147,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
     tippyHover(xref, undefined, function(instance) {
       instance.disable();
       let url = xref.getAttribute('href');
-      let hash = undefined; 
+      let hash = undefined;
       if (url.startsWith('#')) {
         hash = url;
       } else {
@@ -1290,7 +1175,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
             if (note !== null) {
               const html = processXRef(id, note);
               instance.setContent(html);
-            } 
+            }
           }).finally(() => {
             instance.enable();
             instance.show();
@@ -1314,7 +1199,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
             }
             const html = processXRef(null, note);
             instance.setContent(html);
-          } 
+          }
         }).finally(() => {
           instance.enable();
           instance.show();
@@ -1354,7 +1239,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
             height = bottom - top;
           }
           if (top !== null && height !== null && parent !== null) {
-            // cook up a div (if necessary) and position it 
+            // cook up a div (if necessary) and position it
             let div = window.document.getElementById("code-annotation-line-highlight");
             if (div === null) {
               div = window.document.createElement("div");
@@ -1480,7 +1365,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
   <div class="nav-footer">
     <div class="nav-footer-left">
 <p>Junior Jumbong</p>
-</div>   
+</div>
     <div class="nav-footer-center">
       &nbsp;
     </div>
@@ -1490,12 +1375,12 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
     <a class="nav-link" href="https://towardsdatascience.com/author/jumbongjunior1999/">
 <p>Towards Data Science</p>
 </a>
-  </li>  
+  </li>
     <li class="nav-item">
     <a class="nav-link" href="https://www.linkedin.com/in/junior-jumbong-258330211/">
 <p>LinkedIn</p>
 </a>
-  </li>  
+  </li>
 </ul>
     </div>
   </div>

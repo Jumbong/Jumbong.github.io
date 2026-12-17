@@ -1,5 +1,8 @@
 ---
 pagetitle: "Exercices sur les espaces probabilisés"
+format:
+  html:
+    html-math-method: mathml
 ---
 
 [Enseignement · ENSAI 1re année](../../ensai1A.qmd){.td-course-link}
@@ -13,7 +16,8 @@ Quand plusieurs descriptions se recoupent, le premier calcul à faire consiste s
 
 ## Exercice 2
 
-Supposons que $\mathbb{P}(A \cup B) = 0.6$ et $\mathbb{P}(A \cup B^c) = 0.8$.  
+Soient $A$ et $B$ deux événements. Supposons que $\mathbb P(A\cup B)=0{,}6$ et $\mathbb P(A\cup B^c)=0{,}8$.
+
 Déterminer $\mathbb{P}(A)$.
 
 ---
@@ -21,22 +25,21 @@ Déterminer $\mathbb{P}(A)$.
 ### Correction Exercice 2
 
 ::: {.td-method}
-Que peut-on apprendre sur $A$ à partir de deux unions qui le contiennent ? Regardons les issues que chacune des unions laisse de côté. En dehors de $A$, chaque issue se trouve soit dans $B$, soit dans $B^c$.
+**Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.
 :::
+
+**Issues possibles.** Soit $\Omega$ l’univers. Pour un événement $E$, on note $E^c$ son complément dans $\Omega$. Toute issue appartient à un seul des quatre événements $A\cap B$, $A\cap B^c$, $A^c\cap B$ et $A^c\cap B^c$.
 
 Les lois de De Morgan donnent
 $$
-(A\cup B)^c=A^c\cap B^c,\qquad
-(A\cup B^c)^c=A^c\cap B.
+(A\cup B)^c=A^c\cap B^c.
 $$
-Ces deux événements sont disjoints et leur union est $A^c$. On peut donc ajouter leurs probabilités.
+
+De même, $(A\cup B^c)^c=A^c\cap B$. Ces deux complémentaires sont disjoints et leur union est $A^c$. On ajoute leurs probabilités $1-0{,}6$ et $1-0{,}8$.
 $$
-\begin{aligned}
-P(A^c)&=P\big((A\cup B)^c\big)+P\big((A\cup B^c)^c\big)\\
-&=(1-0{,}6)+(1-0{,}8)=0{,}6.
-\end{aligned}
+\mathbb P(A^c)=0{,}4+0{,}2=0{,}6.
 $$
-Il reste $P(A)=1-0{,}6=\boxed{0{,}4}$.
+Il reste $\mathbb P(A)=1-0{,}6=0{,}4$.
 
 ::: {.td-takeaway}
 **À retenir.** Les deux complémentaires partitionnent $A^c$. On peut donc additionner leurs probabilités pour trouver celle de $A^c$, sans supposer $A$ et $B$ indépendants.
@@ -55,16 +58,20 @@ On sélectionne une personne au hasard dans la ville. Quelle est la probabilité
 ### Correction Exercice 3
 
 ::: {.td-method}
-Sur cent habitants, on peut compter environ 75 personnes aux cheveux bruns et 50 aux yeux marron. Le total dépasse 100 parce que certaines personnes figurent dans les deux groupes. On retranche le recouvrement, puis on obtient le second résultat par complément.
+**Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.
 :::
 
-Notons $B$ l’événement « cheveux bruns » et $M$ l’événement « yeux marron ». Les données sont $P(B)=0{,}75$, $P(M)=0{,}50$ et $P(B\cap M)=0{,}35$.
+**Issues possibles.** Une issue est la personne choisie dans la ville. Notons $B$ l’événement « la personne a les cheveux bruns » et $M$ l’événement « la personne a les yeux marron ». Elle peut avoir les deux traits, un seul des deux ou aucun. Les données sont $\mathbb P(B)=0{,}75$, $\mathbb P(M)=0{,}50$ et $\mathbb P(B\cap M)=0{,}35$.
 
 #### 1. Avoir au moins l’un des deux traits
 
 Le mot « ou » inclut aussi les personnes qui ont les deux traits. On les compte une seule fois.
 $$
-P(B\cup M)=0{,}75+0{,}50-0{,}35=0{,}90.
+\begin{aligned}
+&\mathbb P(B\cup M)\\
+&=0{,}75+0{,}50-0{,}35\\
+&=0{,}90.
+\end{aligned}
 $$
 
 #### 2. N’avoir aucun des deux traits
@@ -88,26 +95,33 @@ Calculer la probabilité d’obtenir **au moins un 6** :
 ### Correction Exercice 4
 
 ::: {.td-method}
-Pour obtenir au moins un six, trois événements se chevauchent. On peut corriger ce chevauchement avec l’inclusion-exclusion, ou calculer le seul cas à écarter, celui où chacun des dés évite le six. Les deux méthodes donnent un contrôle du calcul.
+**Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.
 :::
 
-Notons $A_i$ l’événement « le dé $i$ donne un six ». Pour un dé, $P(A_i)=1/6$. Grâce à l’indépendance, deux six imposés ont une probabilité $(1/6)^2$ et trois six imposés ont une probabilité $(1/6)^3$.
+**Issues possibles.** On numérote les dés de $1$ à $3$. Une issue est un triplet ordonné de $\{1,\ldots,6\}^3$. Les $6^3$ triplets sont équiprobables, car les dés sont équilibrés et indépendants.
+
+Pour chaque $i\in\{1,2,3\}$, notons $A_i$ l’événement « le dé $i$ donne un six ». On a $\mathbb P(A_i)=1/6$. Fixer deux dés distincts à six a une probabilité $(1/6)^2$. Fixer les trois à six a une probabilité $(1/6)^3$.
 
 #### 1. Compter les recouvrements
 
 On additionne les trois probabilités individuelles, on retire les trois intersections par paires, puis on rajoute l’intersection triple.
 $$
-P(A_1\cup A_2\cup A_3)
-=\frac{3}{6}-\frac{3}{6^2}+\frac{1}{6^3}
-=\frac{91}{216}.
+\begin{aligned}
+&\mathbb P(A_1\cup A_2\cup A_3)\\
+&=\frac{3}{6}-\frac{3}{6^2}+\frac{1}{6^3}\\
+&=\frac{91}{216}.
+\end{aligned}
 $$
 
 #### 2. Passer par le complémentaire
 
-Chaque dé évite le six avec probabilité $5/6$. Pour qu’aucun des trois ne donne un six, ces trois événements doivent se produire.
+Chaque dé évite le six avec probabilité $5/6$. Par indépendance, la probabilité de $A_1^c\cap A_2^c\cap A_3^c$ vaut $(5/6)^3$. On passe ensuite au complément.
 $$
-P(\text{au moins un six})=1-\left(\frac56\right)^3
-=\frac{91}{216}\approx 0{,}421.
+\begin{aligned}
+&\mathbb P(A_1\cup A_2\cup A_3)\\
+&=1-\left(\frac56\right)^3\\
+&=\frac{91}{216}\approx 0{,}421.
+\end{aligned}
 $$
 
 ::: {.td-takeaway}
@@ -116,41 +130,46 @@ $$
 
 ## Exercice 5
 
-Nous sélectionnons un entier au hasard parmi les N = 5,000 entiers qui sont dans l'intervalle [0, 4999]. 
-Quelle est la probabilité qu’il soit divisible par 4,7 ou 10 ?
+Nous sélectionnons uniformément un des 5 000 entiers de $0$ à $4999$. Quelle est la probabilité qu’il soit divisible par $4$, $7$ ou $10$ ?
 
 Modifier le code R vu en cours pour estimer cette probabilité par une simulation
-de Monte-Carlo pour vérifier ce résultat. Vous utiliserez au moins 50,000
+de Monte-Carlo pour vérifier ce résultat. Vous utiliserez au moins 50 000
 simulations.
 
 ### Correction de l'exercice 5
 
 ::: {.td-method}
-Les multiples de 4, de 7 et de 10 se chevauchent. Leur union se calcule exactement avec les PPCM, puis on vérifie l’ordre de grandeur en moyennant des indicatrices sur 50 000 tirages.
+**Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.
 :::
+
+**Issues possibles.** Notons $U$ l’entier tiré. Il prend ses valeurs dans $\{0,\ldots,4999\}$, chacune avec probabilité $1/5000$. Pour chaque entier $d\ge1$, notons $A_d$ l’événement « $U$ est divisible par $d$ ». On cherche $p=\mathbb P(A_4\cup A_7\cup A_{10})$.
 
 #### Compter les cas favorables
 
 On tire uniformément dans $\{0,\ldots,4999\}$. Le nombre de multiples de $d$ est $\lfloor 4999/d\rfloor+1$, car on compte aussi 0. Être divisible par deux nombres à la fois revient à être divisible par leur PPCM.
 
-| Événement | Diviseur à utiliser | Effectif |
+| Divisible par | PPCM | Effectif |
 |---|---:|---:|
-| Divisible par 4 | 4 | 1 250 |
-| Divisible par 7 | 7 | 715 |
-| Divisible par 10 | 10 | 500 |
-| Divisible par 4 et 7 | 28 | 179 |
-| Divisible par 4 et 10 | 20 | 250 |
-| Divisible par 7 et 10 | 70 | 72 |
-| Divisible par 4, 7 et 10 | 140 | 36 |
+| 4 | 4 | 1 250 |
+| 7 | 7 | 715 |
+| 10 | 10 | 500 |
+| 4 et 7 | 28 | 179 |
+| 4 et 10 | 20 | 250 |
+| 7 et 10 | 70 | 72 |
+| 4, 7 et 10 | 140 | 36 |
 
 L’inclusion-exclusion additionne les trois premiers effectifs, retranche les trois suivants et rajoute le dernier.
 $$
-p=\frac{1250+715+500-179-250-72+36}{5000}=0{,}4.
+\begin{aligned}
+p&=\frac{1250+715+500}{5000}\\
+&\quad-\frac{179+250+72}{5000}+\frac{36}{5000}\\
+&=\frac{2000}{5000}=0{,}4.
+\end{aligned}
 $$
 
 #### Vérifier le résultat par simulation
 
-On tire 50 000 entiers avec remise et l’on donne la valeur 1 à chaque tirage favorable. La moyenne de ces 0 et de ces 1 estime $p$. En R, on peut partir de ce code.
+On effectue 50 000 tirages indépendants avec remise. Pour chaque tirage, l’indicatrice d’un résultat favorable vaut $1$ pour un entier divisible par au moins un des trois nombres et $0$ sinon. Cette indicatrice est bornée, donc intégrable, et son espérance vaut $p$. La moyenne des indicatrices observées estime $p$.
 
 ```r
 set.seed(123)

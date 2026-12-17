@@ -17,7 +17,7 @@ div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
   vertical-align: middle;
 }
 /* CSS for syntax highlighting */
@@ -102,35 +102,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN") {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 <link rel="stylesheet" href="../../styles.css">
 <link rel="stylesheet" href="../../editorial.css">
@@ -157,29 +128,29 @@ window.Quarto = {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html"> 
+    <a class="nav-link" href="../../index.html">
 <span class="menu-text">Accueil</span></a>
-  </li>  
+  </li>
   <li class="nav-item">
-    <a class="nav-link" href="../../ensai1A.html"> 
+    <a class="nav-link" href="../../ensai1A.html">
 <span class="menu-text">Enseignement</span></a>
-  </li>  
+  </li>
   <li class="nav-item">
-    <a class="nav-link" href="../../publications.html"> 
+    <a class="nav-link" href="../../publications.html">
 <span class="menu-text">Publications</span></a>
-  </li>  
+  </li>
   <li class="nav-item">
-    <a class="nav-link" href="../../risques-esg.html"> 
+    <a class="nav-link" href="../../risques-esg.html">
 <span class="menu-text">Risques ESG</span></a>
-  </li>  
+  </li>
   <li class="nav-item">
-    <a class="nav-link" href="../../finance.html"> 
+    <a class="nav-link" href="../../finance.html">
 <span class="menu-text">Finance</span></a>
-  </li>  
+  </li>
   <li class="nav-item">
-    <a class="nav-link" href="../../about.html"> 
+    <a class="nav-link" href="../../about.html">
 <span class="menu-text">About</span></a>
-  </li>  
+  </li>
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -194,7 +165,7 @@ window.Quarto = {
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Dans ce chapitre</h2>
-   
+
   <ul class="collapse">
   <li><a href="#espaces-probabilisés" id="toc-espaces-probabilisés" class="nav-link active" data-scroll-target="#espaces-probabilisés">1. Espaces probabilisés</a>
   <ul class="collapse">
@@ -220,25 +191,23 @@ window.Quarto = {
 </div>
 <section id="exercice-2" class="level2">
 <h2 class="anchored" data-anchor-id="exercice-2">Exercice 2</h2>
-<p>Supposons que <span class="math inline">\(\mathbb{P}(A \cup B) = 0.6\)</span> et <span class="math inline">\(\mathbb{P}(A \cup B^c) = 0.8\)</span>.<br>
-Déterminer <span class="math inline">\(\mathbb{P}(A)\)</span>.</p>
+<p>Soient <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> deux événements. Supposons que <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>∪</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mo>,</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">\mathbb P(A\cup B)=0{,}6</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>∪</mo><msup><mi>B</mi><mi>c</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mo>,</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">\mathbb P(A\cup B^c)=0{,}8</annotation></semantics></math>.</p>
+<p>Déterminer <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbb{P}(A)</annotation></semantics></math>.</p>
 <hr>
 <section id="correction-exercice-2" class="level3">
 <h3 class="anchored" data-anchor-id="correction-exercice-2">Correction Exercice 2</h3>
 <div class="td-method">
-<p>Que peut-on apprendre sur <span class="math inline">\(A\)</span> à partir de deux unions qui le contiennent ? Regardons les issues que chacune des unions laisse de côté. En dehors de <span class="math inline">\(A\)</span>, chaque issue se trouve soit dans <span class="math inline">\(B\)</span>, soit dans <span class="math inline">\(B^c\)</span>.</p>
+<p><strong>Avant de résoudre l’exercice.</strong> Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.</p>
 </div>
-<p>Les lois de De Morgan donnent <span class="math display">\[
-(A\cup B)^c=A^c\cap B^c,\qquad
-(A\cup B^c)^c=A^c\cap B.
-\]</span> Ces deux événements sont disjoints et leur union est <span class="math inline">\(A^c\)</span>. On peut donc ajouter leurs probabilités. <span class="math display">\[
-\begin{aligned}
-P(A^c)&amp;=P\big((A\cup B)^c\big)+P\big((A\cup B^c)^c\big)\\
-&amp;=(1-0{,}6)+(1-0{,}8)=0{,}6.
-\end{aligned}
-\]</span> Il reste <span class="math inline">\(P(A)=1-0{,}6=\boxed{0{,}4}\)</span>.</p>
+<p><strong>Issues possibles.</strong> Soit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Ω</mi><annotation encoding="application/x-tex">\Omega</annotation></semantics></math> l’univers. Pour un événement <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>, on note <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>E</mi><mi>c</mi></msup><annotation encoding="application/x-tex">E^c</annotation></semantics></math> son complément dans <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Ω</mi><annotation encoding="application/x-tex">\Omega</annotation></semantics></math>. Toute issue appartient à un seul des quatre événements <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>∩</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A\cap B</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>∩</mo><msup><mi>B</mi><mi>c</mi></msup></mrow><annotation encoding="application/x-tex">A\cap B^c</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mi>c</mi></msup><mo>∩</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A^c\cap B</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mi>c</mi></msup><mo>∩</mo><msup><mi>B</mi><mi>c</mi></msup></mrow><annotation encoding="application/x-tex">A^c\cap B^c</annotation></semantics></math>.</p>
+<p>Les lois de De Morgan donnent <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>∪</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>c</mi></msup><mo>=</mo><msup><mi>A</mi><mi>c</mi></msup><mo>∩</mo><msup><mi>B</mi><mi>c</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+(A\cup B)^c=A^c\cap B^c.
+</annotation></semantics></math></p>
+<p>De même, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>∪</mo><msup><mi>B</mi><mi>c</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>c</mi></msup><mo>=</mo><msup><mi>A</mi><mi>c</mi></msup><mo>∩</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">(A\cup B^c)^c=A^c\cap B</annotation></semantics></math>. Ces deux complémentaires sont disjoints et leur union est <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mi>c</mi></msup><annotation encoding="application/x-tex">A^c</annotation></semantics></math>. On ajoute leurs probabilités <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>0</mn><mo>,</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">1-0{,}6</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>0</mn><mo>,</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">1-0{,}8</annotation></semantics></math>. <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>A</mi><mi>c</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mo>,</mo><mn>4</mn><mo>+</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo>=</mo><mn>0</mn><mo>,</mo><mn>6</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathbb P(A^c)=0{,}4+0{,}2=0{,}6.
+</annotation></semantics></math> Il reste <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>−</mo><mn>0</mn><mo>,</mo><mn>6</mn><mo>=</mo><mn>0</mn><mo>,</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\mathbb P(A)=1-0{,}6=0{,}4</annotation></semantics></math>.</p>
 <div class="td-takeaway">
-<p><strong>À retenir.</strong> Les deux complémentaires partitionnent <span class="math inline">\(A^c\)</span>. On peut donc additionner leurs probabilités pour trouver celle de <span class="math inline">\(A^c\)</span>, sans supposer <span class="math inline">\(A\)</span> et <span class="math inline">\(B\)</span> indépendants.</p>
+<p><strong>À retenir.</strong> Les deux complémentaires partitionnent <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mi>c</mi></msup><annotation encoding="application/x-tex">A^c</annotation></semantics></math>. On peut donc additionner leurs probabilités pour trouver celle de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mi>c</mi></msup><annotation encoding="application/x-tex">A^c</annotation></semantics></math>, sans supposer <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> indépendants.</p>
 </div>
 </section>
 </section>
@@ -254,20 +223,24 @@ On sélectionne une personne au hasard dans la ville. Quelle est la probabilité
 <section id="correction-exercice-3" class="level3">
 <h3 class="anchored" data-anchor-id="correction-exercice-3">Correction Exercice 3</h3>
 <div class="td-method">
-<p>Sur cent habitants, on peut compter environ 75 personnes aux cheveux bruns et 50 aux yeux marron. Le total dépasse 100 parce que certaines personnes figurent dans les deux groupes. On retranche le recouvrement, puis on obtient le second résultat par complément.</p>
+<p><strong>Avant de résoudre l’exercice.</strong> Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.</p>
 </div>
-<p>Notons <span class="math inline">\(B\)</span> l’événement « cheveux bruns » et <span class="math inline">\(M\)</span> l’événement « yeux marron ». Les données sont <span class="math inline">\(P(B)=0{,}75\)</span>, <span class="math inline">\(P(M)=0{,}50\)</span> et <span class="math inline">\(P(B\cap M)=0{,}35\)</span>.</p>
+<p><strong>Issues possibles.</strong> Une issue est la personne choisie dans la ville. Notons <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> l’événement « la personne a les cheveux bruns » et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> l’événement « la personne a les yeux marron ». Elle peut avoir les deux traits, un seul des deux ou aucun. Les données sont <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mo>,</mo><mn>75</mn></mrow><annotation encoding="application/x-tex">\mathbb P(B)=0{,}75</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>M</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mo>,</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">\mathbb P(M)=0{,}50</annotation></semantics></math> et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo>∩</mo><mi>M</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mo>,</mo><mn>35</mn></mrow><annotation encoding="application/x-tex">\mathbb P(B\cap M)=0{,}35</annotation></semantics></math>.</p>
 <section id="avoir-au-moins-lun-des-deux-traits" class="level4">
 <h4 class="anchored" data-anchor-id="avoir-au-moins-lun-des-deux-traits">1. Avoir au moins l’un des deux traits</h4>
-<p>Le mot « ou » inclut aussi les personnes qui ont les deux traits. On les compte une seule fois. <span class="math display">\[
-P(B\cup M)=0{,}75+0{,}50-0{,}35=0{,}90.
-\]</span></p>
+<p>Le mot « ou » inclut aussi les personnes qui ont les deux traits. On les compte une seule fois. <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>ℙ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo>∪</mo><mi>M</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>0</mn><mo>,</mo><mn>75</mn><mo>+</mo><mn>0</mn><mo>,</mo><mn>50</mn><mo>−</mo><mn>0</mn><mo>,</mo><mn>35</mn></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>0</mn><mo>,</mo><mn>90</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+&amp;\mathbb P(B\cup M)\\
+&amp;=0{,}75+0{,}50-0{,}35\\
+&amp;=0{,}90.
+\end{aligned}
+</annotation></semantics></math></p>
 </section>
 <section id="navoir-aucun-des-deux-traits" class="level4">
 <h4 class="anchored" data-anchor-id="navoir-aucun-des-deux-traits">2. N’avoir aucun des deux traits</h4>
-<p>L’événement <span class="math inline">\(B^c\cap M^c\)</span> est le complément de <span class="math inline">\(B\cup M\)</span>. Sa probabilité vaut <span class="math inline">\(1-0{,}90=0{,}10\)</span>.</p>
+<p>L’événement <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>B</mi><mi>c</mi></msup><mo>∩</mo><msup><mi>M</mi><mi>c</mi></msup></mrow><annotation encoding="application/x-tex">B^c\cap M^c</annotation></semantics></math> est le complément de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>∪</mo><mi>M</mi></mrow><annotation encoding="application/x-tex">B\cup M</annotation></semantics></math>. Sa probabilité vaut <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>0</mn><mo>,</mo><mn>90</mn><mo>=</mo><mn>0</mn><mo>,</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">1-0{,}90=0{,}10</annotation></semantics></math>.</p>
 <div class="td-takeaway">
-<p><strong>À retenir.</strong> La probabilité d’avoir au moins l’un des deux traits est <span class="math inline">\(0{,}90\)</span>. La probabilité de n’en avoir aucun est son complément, <span class="math inline">\(0{,}10\)</span>.</p>
+<p><strong>À retenir.</strong> La probabilité d’avoir au moins l’un des deux traits est <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>90</mn></mrow><annotation encoding="application/x-tex">0{,}90</annotation></semantics></math>. La probabilité de n’en avoir aucun est son complément, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">0{,}10</annotation></semantics></math>.</p>
 </div>
 </section>
 </section>
@@ -284,100 +257,111 @@ Calculer la probabilité d’obtenir <strong>au moins un 6</strong> :</p>
 <section id="correction-exercice-4" class="level3">
 <h3 class="anchored" data-anchor-id="correction-exercice-4">Correction Exercice 4</h3>
 <div class="td-method">
-<p>Pour obtenir au moins un six, trois événements se chevauchent. On peut corriger ce chevauchement avec l’inclusion-exclusion, ou calculer le seul cas à écarter, celui où chacun des dés évite le six. Les deux méthodes donnent un contrôle du calcul.</p>
+<p><strong>Avant de résoudre l’exercice.</strong> Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.</p>
 </div>
-<p>Notons <span class="math inline">\(A_i\)</span> l’événement « le dé <span class="math inline">\(i\)</span> donne un six ». Pour un dé, <span class="math inline">\(P(A_i)=1/6\)</span>. Grâce à l’indépendance, deux six imposés ont une probabilité <span class="math inline">\((1/6)^2\)</span> et trois six imposés ont une probabilité <span class="math inline">\((1/6)^3\)</span>.</p>
+<p><strong>Issues possibles.</strong> On numérote les dés de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> à <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math>. Une issue est un triplet ordonné de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>6</mn><msup><mo stretchy="false" form="postfix">}</mo><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">\{1,\ldots,6\}^3</annotation></semantics></math>. Les <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>6</mn><mn>3</mn></msup><annotation encoding="application/x-tex">6^3</annotation></semantics></math> triplets sont équiprobables, car les dés sont équilibrés et indépendants.</p>
+<p>Pour chaque <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">i\in\{1,2,3\}</annotation></semantics></math>, notons <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>i</mi></msub><annotation encoding="application/x-tex">A_i</annotation></semantics></math> l’événement « le dé <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> donne un six ». On a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">\mathbb P(A_i)=1/6</annotation></semantics></math>. Fixer deux dés distincts à six a une probabilité <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><annotation encoding="application/x-tex">(1/6)^2</annotation></semantics></math>. Fixer les trois à six a une probabilité <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><annotation encoding="application/x-tex">(1/6)^3</annotation></semantics></math>.</p>
 <section id="compter-les-recouvrements" class="level4">
 <h4 class="anchored" data-anchor-id="compter-les-recouvrements">1. Compter les recouvrements</h4>
-<p>On additionne les trois probabilités individuelles, on retire les trois intersections par paires, puis on rajoute l’intersection triple. <span class="math display">\[
-P(A_1\cup A_2\cup A_3)
-=\frac{3}{6}-\frac{3}{6^2}+\frac{1}{6^3}
-=\frac{91}{216}.
-\]</span></p>
+<p>On additionne les trois probabilités individuelles, on retire les trois intersections par paires, puis on rajoute l’intersection triple. <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>ℙ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mn>1</mn></msub><mo>∪</mo><msub><mi>A</mi><mn>2</mn></msub><mo>∪</mo><msub><mi>A</mi><mn>3</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mn>3</mn><mn>6</mn></mfrac><mo>−</mo><mfrac><mn>3</mn><msup><mn>6</mn><mn>2</mn></msup></mfrac><mo>+</mo><mfrac><mn>1</mn><msup><mn>6</mn><mn>3</mn></msup></mfrac></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mn>91</mn><mn>216</mn></mfrac><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+&amp;\mathbb P(A_1\cup A_2\cup A_3)\\
+&amp;=\frac{3}{6}-\frac{3}{6^2}+\frac{1}{6^3}\\
+&amp;=\frac{91}{216}.
+\end{aligned}
+</annotation></semantics></math></p>
 </section>
 <section id="passer-par-le-complémentaire" class="level4">
 <h4 class="anchored" data-anchor-id="passer-par-le-complémentaire">2. Passer par le complémentaire</h4>
-<p>Chaque dé évite le six avec probabilité <span class="math inline">\(5/6\)</span>. Pour qu’aucun des trois ne donne un six, ces trois événements doivent se produire. <span class="math display">\[
-P(\text{au moins un six})=1-\left(\frac56\right)^3
-=\frac{91}{216}\approx 0{,}421.
-\]</span></p>
+<p>Chaque dé évite le six avec probabilité <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">5/6</annotation></semantics></math>. Par indépendance, la probabilité de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>A</mi><mn>1</mn><mi>c</mi></msubsup><mo>∩</mo><msubsup><mi>A</mi><mn>2</mn><mi>c</mi></msubsup><mo>∩</mo><msubsup><mi>A</mi><mn>3</mn><mi>c</mi></msubsup></mrow><annotation encoding="application/x-tex">A_1^c\cap A_2^c\cap A_3^c</annotation></semantics></math> vaut <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mi>/</mi><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><annotation encoding="application/x-tex">(5/6)^3</annotation></semantics></math>. On passe ensuite au complément. <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>ℙ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mn>1</mn></msub><mo>∪</mo><msub><mi>A</mi><mn>2</mn></msub><mo>∪</mo><msub><mi>A</mi><mn>3</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>1</mn><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>5</mn><mn>6</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mn>91</mn><mn>216</mn></mfrac><mo>≈</mo><mn>0</mn><mo>,</mo><mn>421</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+&amp;\mathbb P(A_1\cup A_2\cup A_3)\\
+&amp;=1-\left(\frac56\right)^3\\
+&amp;=\frac{91}{216}\approx 0{,}421.
+\end{aligned}
+</annotation></semantics></math></p>
 <div class="td-takeaway">
-<p><strong>À retenir.</strong> L’événement complémentaire a une structure multiplicative grâce à l’indépendance. Il suffit de trois facteurs <span class="math inline">\(5/6\)</span> pour retrouver la probabilité <span class="math inline">\(91/216\)</span>.</p>
+<p><strong>À retenir.</strong> L’événement complémentaire a une structure multiplicative grâce à l’indépendance. Il suffit de trois facteurs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">5/6</annotation></semantics></math> pour retrouver la probabilité <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>91</mn><mi>/</mi><mn>216</mn></mrow><annotation encoding="application/x-tex">91/216</annotation></semantics></math>.</p>
 </div>
 </section>
 </section>
 </section>
 <section id="exercice-5" class="level2">
 <h2 class="anchored" data-anchor-id="exercice-5">Exercice 5</h2>
-<p>Nous sélectionnons un entier au hasard parmi les N = 5,000 entiers qui sont dans l’intervalle [0, 4999]. Quelle est la probabilité qu’il soit divisible par 4,7 ou 10 ?</p>
-<p>Modifier le code R vu en cours pour estimer cette probabilité par une simulation de Monte-Carlo pour vérifier ce résultat. Vous utiliserez au moins 50,000 simulations.</p>
+<p>Nous sélectionnons uniformément un des 5 000 entiers de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math> à <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4999</mn><annotation encoding="application/x-tex">4999</annotation></semantics></math>. Quelle est la probabilité qu’il soit divisible par <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>7</mn><annotation encoding="application/x-tex">7</annotation></semantics></math> ou <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math> ?</p>
+<p>Modifier le code R vu en cours pour estimer cette probabilité par une simulation de Monte-Carlo pour vérifier ce résultat. Vous utiliserez au moins 50 000 simulations.</p>
 <section id="correction-de-lexercice-5" class="level3">
 <h3 class="anchored" data-anchor-id="correction-de-lexercice-5">Correction de l’exercice 5</h3>
 <div class="td-method">
-<p>Les multiples de 4, de 7 et de 10 se chevauchent. Leur union se calcule exactement avec les PPCM, puis on vérifie l’ordre de grandeur en moyennant des indicatrices sur 50 000 tirages.</p>
+<p><strong>Avant de résoudre l’exercice.</strong> Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.</p>
 </div>
+<p><strong>Issues possibles.</strong> Notons <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math> l’entier tiré. Il prend ses valeurs dans <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>4999</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{0,\ldots,4999\}</annotation></semantics></math>, chacune avec probabilité <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>5000</mn></mrow><annotation encoding="application/x-tex">1/5000</annotation></semantics></math>. Pour chaque entier <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">d\ge1</annotation></semantics></math>, notons <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>d</mi></msub><annotation encoding="application/x-tex">A_d</annotation></semantics></math> l’événement « <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math> est divisible par <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> ». On cherche <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mi>ℙ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mn>4</mn></msub><mo>∪</mo><msub><mi>A</mi><mn>7</mn></msub><mo>∪</mo><msub><mi>A</mi><mn>10</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p=\mathbb P(A_4\cup A_7\cup A_{10})</annotation></semantics></math>.</p>
 <section id="compter-les-cas-favorables" class="level4">
 <h4 class="anchored" data-anchor-id="compter-les-cas-favorables">Compter les cas favorables</h4>
-<p>On tire uniformément dans <span class="math inline">\(\{0,\ldots,4999\}\)</span>. Le nombre de multiples de <span class="math inline">\(d\)</span> est <span class="math inline">\(\lfloor 4999/d\rfloor+1\)</span>, car on compte aussi 0. Être divisible par deux nombres à la fois revient à être divisible par leur PPCM.</p>
+<p>On tire uniformément dans <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>4999</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{0,\ldots,4999\}</annotation></semantics></math>. Le nombre de multiples de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> est <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌊</mo><mn>4999</mn><mi>/</mi><mi>d</mi><mo stretchy="false" form="postfix">⌋</mo><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\lfloor 4999/d\rfloor+1</annotation></semantics></math>, car on compte aussi 0. Être divisible par deux nombres à la fois revient à être divisible par leur PPCM.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th>Événement</th>
-<th style="text-align: right;">Diviseur à utiliser</th>
+<th>Divisible par</th>
+<th style="text-align: right;">PPCM</th>
 <th style="text-align: right;">Effectif</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Divisible par 4</td>
+<td>4</td>
 <td style="text-align: right;">4</td>
 <td style="text-align: right;">1 250</td>
 </tr>
 <tr class="even">
-<td>Divisible par 7</td>
+<td>7</td>
 <td style="text-align: right;">7</td>
 <td style="text-align: right;">715</td>
 </tr>
 <tr class="odd">
-<td>Divisible par 10</td>
+<td>10</td>
 <td style="text-align: right;">10</td>
 <td style="text-align: right;">500</td>
 </tr>
 <tr class="even">
-<td>Divisible par 4 et 7</td>
+<td>4 et 7</td>
 <td style="text-align: right;">28</td>
 <td style="text-align: right;">179</td>
 </tr>
 <tr class="odd">
-<td>Divisible par 4 et 10</td>
+<td>4 et 10</td>
 <td style="text-align: right;">20</td>
 <td style="text-align: right;">250</td>
 </tr>
 <tr class="even">
-<td>Divisible par 7 et 10</td>
+<td>7 et 10</td>
 <td style="text-align: right;">70</td>
 <td style="text-align: right;">72</td>
 </tr>
 <tr class="odd">
-<td>Divisible par 4, 7 et 10</td>
+<td>4, 7 et 10</td>
 <td style="text-align: right;">140</td>
 <td style="text-align: right;">36</td>
 </tr>
 </tbody>
 </table>
-<p>L’inclusion-exclusion additionne les trois premiers effectifs, retranche les trois suivants et rajoute le dernier. <span class="math display">\[
-p=\frac{1250+715+500-179-250-72+36}{5000}=0{,}4.
-\]</span></p>
+<p>L’inclusion-exclusion additionne les trois premiers effectifs, retranche les trois suivants et rajoute le dernier. <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>p</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mrow><mn>1250</mn><mo>+</mo><mn>715</mn><mo>+</mo><mn>500</mn></mrow><mn>5000</mn></mfrac></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mspace width="1.0em"></mspace><mo>−</mo><mfrac><mrow><mn>179</mn><mo>+</mo><mn>250</mn><mo>+</mo><mn>72</mn></mrow><mn>5000</mn></mfrac><mo>+</mo><mfrac><mn>36</mn><mn>5000</mn></mfrac></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mn>2000</mn><mn>5000</mn></mfrac><mo>=</mo><mn>0</mn><mo>,</mo><mn>4</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+p&amp;=\frac{1250+715+500}{5000}\\
+&amp;\quad-\frac{179+250+72}{5000}+\frac{36}{5000}\\
+&amp;=\frac{2000}{5000}=0{,}4.
+\end{aligned}
+</annotation></semantics></math></p>
 </section>
 <section id="vérifier-le-résultat-par-simulation" class="level4">
 <h4 class="anchored" data-anchor-id="vérifier-le-résultat-par-simulation">Vérifier le résultat par simulation</h4>
-<p>On tire 50 000 entiers avec remise et l’on donne la valeur 1 à chaque tirage favorable. La moyenne de ces 0 et de ces 1 estime <span class="math inline">\(p\)</span>. En R, on peut partir de ce code.</p>
+<p>On effectue 50 000 tirages indépendants avec remise. Pour chaque tirage, l’indicatrice d’un résultat favorable vaut <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> pour un entier divisible par au moins un des trois nombres et <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math> sinon. Cette indicatrice est bornée, donc intégrable, et son espérance vaut <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>. La moyenne des indicatrices observées estime <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>tirages <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">4999</span>, <span class="at">size =</span> <span class="dv">50000</span>, <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>favorables <span class="ot">&lt;-</span> tirages <span class="sc">%%</span> <span class="dv">4</span> <span class="sc">==</span> <span class="dv">0</span> <span class="sc">|</span> tirages <span class="sc">%%</span> <span class="dv">7</span> <span class="sc">==</span> <span class="dv">0</span> <span class="sc">|</span> tirages <span class="sc">%%</span> <span class="dv">10</span> <span class="sc">==</span> <span class="dv">0</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(favorables)</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>Le graphique ci-dessous montre la version Python du même calcul. La ligne horizontale indique le résultat exact. La courbe peut monter ou descendre d’un tirage à l’autre, et fluctue moins à mesure que le nombre de tirages augmente.</p>
-<div id="cell-fig-convergence-divisibilite" class="cell" data-execution_count="1">
+<div id="cell-fig-convergence-divisibilite" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Voir le code</summary>
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -415,7 +399,7 @@ Figure&nbsp;1: Fréquence cumulée des tirages favorables. La ligne pointillée 
 </div>
 </div>
 <div class="td-takeaway">
-<p><strong>À retenir.</strong> L’inclusion-exclusion donne exactement <span class="math inline">\(40\,\%\)</span>. La simulation fournit une estimation qui fluctue autour de cette valeur, même avec 50 000 tirages.</p>
+<p><strong>À retenir.</strong> L’inclusion-exclusion donne exactement <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>40</mn><mspace width="0.167em"></mspace><mi>%</mi></mrow><annotation encoding="application/x-tex">40\,\%</annotation></semantics></math>. La simulation fournit une estimation qui fluctue autour de cette valeur, même avec 50 000 tirages.</p>
 </div>
 
 
@@ -444,7 +428,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       toggleBodyColorMode(bsSheetEl);
     }
   }
-  toggleBodyColorPrimary();  
+  toggleBodyColorPrimary();
   const icon = "";
   const anchorJS = new window.AnchorJS();
   anchorJS.options = {
@@ -454,7 +438,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
   anchorJS.add('.anchored');
   const isCodeAnnotation = (el) => {
     for (const clz of el.classList) {
-      if (clz.startsWith('code-annotation-')) {                     
+      if (clz.startsWith('code-annotation-')) {
         return true;
       }
     }
@@ -474,11 +458,11 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       button.setAttribute("data-bs-toggle", "tooltip");
       button.setAttribute("data-bs-placement", "left");
       button.setAttribute("data-bs-title", "Copié");
-      tooltip = new bootstrap.Tooltip(button, 
-        { trigger: "manual", 
+      tooltip = new bootstrap.Tooltip(button,
+        { trigger: "manual",
           customClass: "code-copy-button-tooltip",
           offset: [0, -8]});
-      tooltip.show();    
+      tooltip.show();
     }
     setTimeout(function() {
       if (tooltip) {
@@ -522,7 +506,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
         return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
     }
     // Inspect non-navigation links and adorn them if external
- 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+  var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
     for (var i=0; i<links.length; i++) {
       const link = links[i];
       if (!isInternal(link.href)) {
@@ -556,7 +540,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
     if (onUntriggerFn) {
       config.onUntrigger = onUntriggerFn;
     }
-    window.tippy(el, config); 
+    window.tippy(el, config);
   }
   const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
   for (var i=0; i<noterefs.length; i++) {
@@ -632,7 +616,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
     tippyHover(xref, undefined, function(instance) {
       instance.disable();
       let url = xref.getAttribute('href');
-      let hash = undefined; 
+      let hash = undefined;
       if (url.startsWith('#')) {
         hash = url;
       } else {
@@ -660,7 +644,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
             if (note !== null) {
               const html = processXRef(id, note);
               instance.setContent(html);
-            } 
+            }
           }).finally(() => {
             instance.enable();
             instance.show();
@@ -684,7 +668,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
             }
             const html = processXRef(null, note);
             instance.setContent(html);
-          } 
+          }
         }).finally(() => {
           instance.enable();
           instance.show();
@@ -724,7 +708,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
             height = bottom - top;
           }
           if (top !== null && height !== null && parent !== null) {
-            // cook up a div (if necessary) and position it 
+            // cook up a div (if necessary) and position it
             let div = window.document.getElementById("code-annotation-line-highlight");
             if (div === null) {
               div = window.document.createElement("div");
@@ -850,7 +834,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
   <div class="nav-footer">
     <div class="nav-footer-left">
 <p>Junior Jumbong</p>
-</div>   
+</div>
     <div class="nav-footer-center">
       &nbsp;
     </div>
@@ -860,12 +844,12 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
     <a class="nav-link" href="https://towardsdatascience.com/author/jumbongjunior1999/">
 <p>Towards Data Science</p>
 </a>
-  </li>  
+  </li>
     <li class="nav-item">
     <a class="nav-link" href="https://www.linkedin.com/in/junior-jumbong-258330211/">
 <p>LinkedIn</p>
 </a>
-  </li>  
+  </li>
 </ul>
     </div>
   </div>

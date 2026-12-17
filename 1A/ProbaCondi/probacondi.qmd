@@ -1,5 +1,8 @@
 ---
 pagetitle: "Exercices sur la probabilité conditionnelle et l'indépendance"
+format:
+  html:
+    html-math-method: mathml
 ---
 
 
@@ -28,42 +31,42 @@ Pour un étudiant pris au hasard dans la classe, calculer les probabilités suiv
 ### Correction Exercice 2
 
 ::: {.td-method}
-Les mêmes étudiants apparaissent dans trois questions, mais le groupe de référence change à chaque fois. Un tableau d’effectifs permet de lire le numérateur et le dénominateur avant de passer à la notation conditionnelle.
+**Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.
 :::
 
-Notons $H$ l’événement « pratique à haut niveau » et $M$ l’événement « préfère le matin ». La classe compte $108-36=72$ étudiants qui ne pratiquent pas à haut niveau. On complète le tableau par soustraction.
+**Issues possibles.** Une issue est l’un des $108$ étudiants, choisi uniformément. Notons $H$ l’événement « pratique à haut niveau » et $M$ l’événement « préfère le matin ». Les événements complémentaires $H^c$ et $M^c$ signifient respectivement « ne pratique pas à haut niveau » et « préfère l’après-midi ». La classe compte $108-36=72$ étudiants qui ne pratiquent pas à haut niveau. On complète le tableau par soustraction.
 
 | | Matin | Après-midi | Total |
 |---|---:|---:|---:|
 | Haut niveau | 21 | 15 | 36 |
-| Pas de haut niveau | 24 | 48 | 72 |
+| Autres | 24 | 48 | 72 |
 | Total | 45 | 63 | 108 |
+
+Les groupes $M$, $H^c$ et $M^c$ contiennent tous au moins un étudiant. Les trois probabilités conditionnelles sont donc définies. On divise, dans chaque cas, l’effectif favorable dans le groupe par l’effectif total du groupe.
 
 #### 1. Pratiquer à haut niveau, sachant que l’on préfère le matin
 
 On se limite à la colonne « Matin ». Elle contient 45 étudiants, dont 21 pratiquent à haut niveau.
 $$
-P(H\mid M)=\frac{21}{45}=\frac{7}{15}.
+\mathbb P(H\mid M)=\frac{21}{45}=\frac{7}{15}.
 $$
-
-Cette lecture correspond à la formule de Bayes. La proportion $P(M\mid H)=21/36$ n’a pas le même dénominateur.
 
 #### 2. Préférer le matin, sachant que l’on ne pratique pas à haut niveau
 
-Cette fois, on utilise la ligne « Pas de haut niveau ». Elle contient 72 étudiants, dont 24 préfèrent le matin.
+On utilise la ligne « Autres ». Elle contient les 72 étudiants qui ne pratiquent pas à haut niveau, dont 24 préfèrent le matin.
 $$
-P(M\mid H^c)=\frac{24}{72}=\frac13.
+\mathbb P(M\mid H^c)=\frac{24}{72}=\frac13.
 $$
 
 #### 3. Ne pas pratiquer à haut niveau, sachant que l’on préfère l’après-midi
 
 On utilise la colonne « Après-midi ». Elle contient 63 étudiants, dont 48 ne pratiquent pas à haut niveau.
 $$
-P(H^c\mid M^c)=\frac{48}{63}=\frac{16}{21}.
+\mathbb P(H^c\mid M^c)=\frac{48}{63}=\frac{16}{21}.
 $$
 
 ::: {.td-takeaway}
-**À retenir.** Dans $P(H\mid M)$, le dénominateur compte les personnes qui préfèrent le matin. Dans $P(M\mid H^c)$, il compte celles qui ne pratiquent pas à haut niveau.
+**À retenir.** Dans $\mathbb P(H\mid M)$, le dénominateur compte les personnes qui préfèrent le matin. Dans $\mathbb P(M\mid H^c)$, il compte celles qui ne pratiquent pas à haut niveau.
 :::
 
 ## Exercice 3
@@ -77,33 +80,42 @@ $\mathbb{P}(A \mid B) + \mathbb{P}(A^c \mid B) = 1.$
 ### Correction Exercice 3
 
 ::: {.td-method}
-Dans la première égalité, le sous-groupe change et l’événement reste le même. Dans la seconde, le sous-groupe est fixé et on échange un événement avec son complément. Un lancer de dé permet de voir ce qui distingue les deux cas.
+**Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.
 :::
+
+**Événements et conditions.** Soient $A$ et $B$ deux événements d’un même univers. Les exposants $c$ désignent leurs complémentaires. La première égalité demande $0<\mathbb P(B)<1$, car on conditionne à la fois sur $B$ et sur $B^c$. Pour la seconde, il suffit que $\mathbb P(B)>0$.
 
 #### 1. Deux conditions différentes
 
-Lançons un dé équilibré. Soit $A$ l’événement « obtenir 6 » et $B$ l’événement « obtenir une face paire ». Le 6 apparaît dans un des trois cas pairs et dans aucun des trois cas impairs. Ainsi,
+Lançons un dé équilibré. Les issues $1,\ldots,6$ sont équiprobables. Prenons pour $A$ l’événement $\{6\}$ et pour $B$ l’événement $\{2,4,6\}$. Les groupes $B$ et $B^c$ contiennent chacun trois issues. Le six figure dans un des trois cas pairs et dans aucun des trois cas impairs. Ainsi,
 $$
-P(A\mid B)+P(A\mid B^c)=\frac13+0=\frac13.
+\begin{aligned}
+&\mathbb P(A\mid B)+\mathbb P(A\mid B^c)\\
+&=\frac13+0=\frac13.
+\end{aligned}
 $$
 La première affirmation est donc fausse.
 
 #### 2. Une condition commune
 
-Pour $P(B)>0$, les événements $A\cap B$ et $A^c\cap B$ sont disjoints et couvrent $B$. En divisant leur somme par $P(B)$, on obtient
+Revenons à deux événements quelconques $A$ et $B$ avec $\mathbb P(B)>0$. Les événements $A\cap B$ et $A^c\cap B$ sont disjoints et couvrent $B$. La somme de leurs probabilités vaut donc $\mathbb P(B)$.
 $$
-P(A\mid B)+P(A^c\mid B)
-=\frac{P(A\cap B)+P(A^c\cap B)}{P(B)}=1.
+\begin{aligned}
+&\mathbb P(A\mid B)+\mathbb P(A^c\mid B)\\
+&=\frac{\mathbb P(A\cap B)+\mathbb P(A^c\cap B)}{\mathbb P(B)}\\
+&=1.
+\end{aligned}
 $$
 La seconde affirmation est vraie dès que les deux probabilités conditionnelles sont définies.
 
 ::: {.td-takeaway}
-**À retenir.** L’identité du complément s’applique à condition fixée. Quand on sépare les cas $B$ et $B^c$, la formule des probabilités totales demande les poids $P(B)$ et $P(B^c)$.
+**À retenir.** L’identité du complément s’applique à condition fixée. Quand on sépare les cas $B$ et $B^c$, la formule des probabilités totales demande les poids $\mathbb P(B)$ et $\mathbb P(B^c)$.
 :::
 
 ## Exercice 4
 
-Un jeu de 32 cartes contient une carte manquante. Nous sélectionnons au hasard une carte parmi les 31 cartes restantes.  
+On retire uniformément une carte d’un jeu de $32$ cartes. On tire ensuite uniformément une carte parmi les $31$ restantes.
+
 Calculer la probabilité que la carte tirée soit un cœur, en utilisant un conditionnement sur la carte manquante.
 
 ---
@@ -111,18 +123,23 @@ Calculer la probabilité que la carte tirée soit un cœur, en utilisant un cond
 ### Correction Exercice 4
 
 ::: {.td-method}
-Le nombre de cœurs disponibles dépend de la carte manquante. On calcule la probabilité dans chacun des deux cas, puis on les pondère par la probabilité que la carte retirée soit ou non un cœur.
+**Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.
 :::
 
-Supposons que chacune des 32 cartes soit également susceptible de manquer. Notons $M$ l’événement « la carte manquante est un cœur » et $C$ l’événement « la carte tirée est un cœur ».
+**Issues possibles.** Une issue est un couple ordonné de cartes distinctes, la carte retirée puis la carte tirée. Notons $M$ l’événement « la carte retirée est un cœur » et $C$ l’événement « la carte tirée est un cœur ». Les événements $M$ et $M^c$ forment une partition et ont chacun une probabilité strictement positive.
 
 - Avec probabilité $8/32$, la carte manquante est un cœur. Il reste alors 7 cœurs parmi 31 cartes.
 - Avec probabilité $24/32$, la carte manquante est d’une autre couleur. Il reste alors 8 cœurs parmi 31 cartes.
 
-La formule des probabilités totales combine les deux expériences de tirage.
+La formule des probabilités totales pondère les deux probabilités conditionnelles par les probabilités de $M$ et de $M^c$.
 $$
-P(C)=\frac{8}{32}\frac{7}{31}+\frac{24}{32}\frac{8}{31}
-=\frac14.
+\begin{aligned}
+&\mathbb P(C)\\
+&=\mathbb P(C\mid M)\mathbb P(M)\\
+&\quad+\mathbb P(C\mid M^c)\mathbb P(M^c)\\
+&=\frac{7}{31}\frac{8}{32}+\frac{8}{31}\frac{24}{32}\\
+&=\frac14.
+\end{aligned}
 $$
 
 ::: {.td-takeaway}
@@ -135,7 +152,7 @@ $$
 
 ## Rappels de la séance précédente
 
-L'objectif de la prémière séance de TD était de consolider vos connaissances sur les espaces probabilisés et sur les probabilités conditionnelles.
+L’objectif de la première séance de TD était de consolider vos connaissances sur les espaces probabilisés et les probabilités conditionnelles.
 
 Vous devez actuellement être capable de :
 
@@ -151,41 +168,49 @@ Vous devez actuellement être capable de :
 - Appliquer la formule d'inclusion-exclusion pour calculer la probabilité de l'union de deux événements :
 
   $$
-  P(A \cup B) = P(A) + P(B) - P(A \cap B)
+  \begin{aligned}
+  &\mathbb P(A\cup B)\\
+  &=\mathbb P(A)+\mathbb P(B)\\
+  &\quad-\mathbb P(A\cap B).
+  \end{aligned}
   $$
 
-- Appliquer la formule d'inclusion-exclusion pour calculer la probabilité de l'union de plusieurs événements :
+- Appliquer la formule d’inclusion-exclusion à plusieurs événements. Pour des événements $A_1,\ldots,A_n$, où $n\ge1$ est un entier, on note $S_j$ la somme des probabilités des intersections de $j$ événements distincts. Chaque groupe de $j$ événements est compté une seule fois. La formule alterne les signes, en commençant par ajouter $S_1$.
 
   $$
   \begin{aligned}
-  P\left(\bigcup_{i=1}^{n} A_i\right) &= \sum_{i=1}^{n} P(A_i) - \sum_{1 \leq i < j \leq n} P(A_i \cap A_j) \\
-  &\quad + \sum_{1 \leq i < j < k \leq n} P(A_i \cap A_j \cap A_k) - \ldots + (-1)^{n+1} P(A_1 \cap A_2 \cap \ldots \cap A_n)
+  &\mathbb P\!\left(\bigcup_{i=1}^n A_i\right)\\
+  &=\sum_{j=1}^n (-1)^{j+1}S_j.
   \end{aligned}
   $$
-- Calculer des probabilités conditionnelles en utilisant la formule de Bayes :
+- Calculer une probabilité conditionnelle par sa définition. Soient $A$ et $B$ deux événements avec $\mathbb P(B)>0$.
 
 $$
-  P(A|B) = \frac{P(A \cap B)}{P(B)}.
+  \mathbb P(A\mid B)=\frac{\mathbb P(A\cap B)}{\mathbb P(B)}.
 $$
 
 ou bien encore :
 
 $$
-  P(A\cap B) = P(A|B) \cdot P(B).
+  \mathbb P(A\cap B)=\mathbb P(A\mid B)\mathbb P(B).
 $$
 
 - Appliquer la loi des probabilités totales pour décomposer des probabilités complexes en utilisant des événements disjoints et exhaustifs :
 
-Par exemple, si $C_1, C_2$ sont deux événements disjoints et exhaustifs, c'est-à-dire que $C_1 \cap C_2 = \emptyset$ et $C_1 \cup C_2 = \Omega$, alors pour tout événement A, on a :
+Soient $C_1$ et $C_2$ deux événements disjoints dont l’union est l’univers. Si $\mathbb P(C_1)>0$ et $\mathbb P(C_2)>0$, alors, pour tout événement $A$, on a
 
 $$
-P(A) = P(A|C_1) \cdot P(C_1) + P(A|C_2) \cdot P(C_2).
+\begin{aligned}
+\mathbb P(A)&=\mathbb P(A\mid C_1)\mathbb P(C_1)\\
+&\quad+\mathbb P(A\mid C_2)\mathbb P(C_2).
+\end{aligned}
 $$
 
-Et finalement, cela nous permet de calculer la probabilité de $C_1$ sachant A en utilisant la formule de Bayes :
+Si de plus $\mathbb P(A)>0$, la formule de Bayes donne
 
 $$
-P(C_1|A) = \frac{P(A|C_1) \cdot P(C_1)}{P(A|C_1) \cdot P(C_1) + P(A|C_2) \cdot P(C_2)}.
+\mathbb P(C_1\mid A)
+=\frac{\mathbb P(A\mid C_1)\mathbb P(C_1)}{\mathbb P(A)}.
 $$
 
 

@@ -1,5 +1,8 @@
 ---
 pagetitle: "Variables aléatoires générales"
+format:
+  html:
+    html-math-method: mathml
 ---
 
 [Enseignement · ENSAI 1re année](../../ensai1A.qmd){.td-course-link}
@@ -14,87 +17,46 @@ Le nombre de piles en trois lancers et le temps d’attente d’un six sont deux
 
 ## Exercice 1
 
-Nous considérons l’expérience aléatoire consistant à lancer 3 fois une pièce de monnaie. Soit $X$ la variable aléatoire donnant le nombre de « Pile » obtenu.
+On lance trois fois, de façon indépendante, une pièce équilibrée. Soit $X$ le nombre de piles obtenus.
 
-1) Donner la loi de la variable aléatoire $X$.
-2) Donner la fonction de répartition de $X$, et la représenter graphiquement.
-3) Calculer l’espérance, la variance et le coefficient de variation de $X$.
+1. Donner la loi de $X$.
+2. Donner la fonction de répartition de $X$ et la représenter graphiquement.
+3. Calculer l’espérance, la variance et le coefficient de variation de $X$.
 
 ### Correction de l'exercice 1
 
 ::: {.td-method}
-Le nombre de piles oublie l’ordre des lancers. On commence donc par réunir les suites qui donnent le même nombre de piles. Les probabilités de ces groupes donnent les sauts de la fonction de répartition et les poids dans le calcul des moments.
+**Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.
 :::
 
-1) Nous considérons l'espace probabilisé $(\Omega, \mathcal{F}, P)$ associé à l'expérience aléatoire de lancer 3 fois une pièce de monnaie. L'ensemble des résultats possibles $\Omega$ est donné par :
+**Valeurs possibles.** On note $\mathrm P$ le résultat « pile » et $\mathrm F$ le résultat « face ». L’univers est $\Omega=\{\mathrm P,\mathrm F\}^{3}$. Une issue $\omega=(\omega_1,\omega_2,\omega_3)$ est une suite ordonnée de trois résultats. La variable $X$ associe à chaque issue son nombre de piles. Elle est définie sur $\Omega$ et prend les valeurs $0,1,2,3$.
 
-$$
-\Omega = \{PPP, PPF, PFP, PFF, FPP, FPF, FFP, FFF\} = \{P, F\}^3
-$$
+#### 1. Loi de $X$
 
-Nous munissons cet espace de la tribu $\mathcal{F}$ des parties de $\Omega$ et de la probabilité uniforme $P$.
+Les huit issues ont chacune une probabilité $1/8$ puisque les lancers sont indépendants et la pièce est équilibrée. Pour un entier $k\in\{0,1,2,3\}$, on obtient $\mathbb P(X=k)$ en comptant les suites qui contiennent exactement $k$ piles.
 
-La variable aléatoire $X$ est définie comme le nombre de « Pile » obtenus lors des 3 lancers. Ainsi, $X$ peut prendre les valeurs suivantes :
-- $X = 0$ : lorsque le résultat est FFF
-- $X = 1$ : lorsque le résultat est PFF, FPF, ou FFP
-- $X = 2$ : lorsque le résultat est PPF, PFP, ou FPP
-- $X = 3$ : lorsque le résultat est PPP
+| $k$ | Nombre de suites | $\mathbb P(X=k)$ |
+|:---:|:---:|:---:|
+| $0$ | $1$ | $1/8$ |
+| $1$ | $3$ | $3/8$ |
+| $2$ | $3$ | $3/8$ |
+| $3$ | $1$ | $1/8$ |
 
-Cette variable est donc définie comme suit :
+On reconnaît la loi binomiale de paramètres $3$ et $1/2$.
 
+#### 2. Fonction de répartition
 
-$$
-X : \Omega^3 \longrightarrow \Omega' = \{0,1,2,3\}
-$$
+Soit $t\in\mathbb R$. On note $F_X(t)=\mathbb P(X\le t)$. Pour obtenir cette probabilité, on additionne les masses des valeurs de $X$ qui sont inférieures ou égales à $t$.
 
-$$
-(\omega_1, \omega_2, \omega_3) \longmapsto
-\begin{cases}
-0 & \text{si } (\omega_1, \omega_2, \omega_3) = (FFF),\\[4pt]
-1 & \text{si } (\omega_1, \omega_2, \omega_3) \in \{(PFF),(FPF),(FFP)\},\\[4pt]
-2 & \text{si } (\omega_1, \omega_2, \omega_3) \in \{(PPF),(PFP),(FPP)\},\\[4pt]
-3 & \text{si } (\omega_1, \omega_2, \omega_3) = (PPP).
-\end{cases}
-$$
+| Valeurs du seuil $t$ | $F_X(t)$ |
+|:---|---:|
+| $t<0$ | $0$ |
+| $0\le t<1$ | $1/8$ |
+| $1\le t<2$ | $1/2$ |
+| $2\le t<3$ | $7/8$ |
+| $t\ge3$ | $1$ |
 
-Comme la variable aléatoire X est **discrète**, il suffit de déterminer la probabilité $\mathbb{P}_X$ sur les singletons.
-
-$$
-\begin{aligned}
-\mathbb{P}_X(0) &= \frac{1}{8},\
-\mathbb{P}_X(1) &= \frac{3}{8},\
-\mathbb{P}_X(2) &= \frac{3}{8},\
-\mathbb{P}_X(3) &= \frac{1}{8}.
-\end{aligned}
-$$
-
-Ainsi, ( X ) suit une **loi binomiale** :
-$$
-X \sim \mathcal{B}(n=3,, p=\tfrac{1}{2}).
-$$
-
-
-
-2. Fonction de répartition
-
-À partir de la définition de la fonction de répartition :
-$$
-F_X(x) = \mathbb{P}(X \le x),
-$$
-on obtient :
-
-$$
-F_X(x) =
-\begin{cases}
-0 & \text{si } x < 0,\\[4pt]
-\frac{1}{8} & \text{si } 0 \le x < 1,\\[4pt]
-\frac{4}{8} = \frac{1}{2} & \text{si } 1 \le x < 2,\\[4pt]
-\frac{7}{8} & \text{si } 2 \le x < 3,\\[4pt]
-1 & \text{si } 3 \le x.
-\end{cases}
-$$
-
-Réprésentation graphique de la fonction de répartition :
+Sur le graphique, le point plein à chaque saut indique la valeur de $F_X$ au seuil.
 
 ```{python}
 import numpy as np
@@ -155,78 +117,65 @@ plt.show()
 
 ```
 
-3. Espérance, variance et coefficient de variation
+#### 3. Espérance, variance et coefficient de variation
 
-Pour calculer l'espérance, la variance et le coefficient de variation de la variable aléatoire $X$, nous allons utiliser la formule de transfert en temps discret :
-
-$$
-\mathbb{E}[g(X)] = \sum_{i} g(x_i) \cdot \mathbb{P}_X(x_i),
-$$
-où $g$ est une fonction mésurable.
-
-Ainsi, pour l'espérance, nous avons :
-$$
-\mathbb{E}[X] = \sum_{x=0}^{3} x \cdot \mathbb{P}_X(x) = 0 \cdot \frac{1}{8} + 1 \cdot \frac{3}{8} + 2 \cdot \frac{3}{8} + 3 \cdot \frac{1}{8} = \frac{12}{8} = np =1.5.
-$$
-
-Pour la variance, nous utilisons la formule :
+Comme $0\le X\le3$, les variables $X$ et $X^2$ sont bornées et donc intégrables. Soit $k\in\{0,1,2,3\}$ un indice de sommation. Le théorème de transfert donne
 
 $$
-\text{Var}(X) = \sum_{x=0}^{3} (x - \mathbb{E}[X])^2 \cdot \mathbb{P}_X(x) = (0 - 1.5)^2 \cdot \frac{1}{8} + (1 - 1.5)^2 \cdot \frac{3}{8} + (2 - 1.5)^2 \cdot \frac{3}{8} + (3 - 1.5)^2 \cdot \frac{1}{8} = \frac{6}{8} = np(1-p) = 0.75.
+\begin{aligned}
+\mathbb E[X]&=\sum_{k=0}^3 k\mathbb P(X=k)\\
+&=\frac{0+3+6+3}{8}=\frac32,\\
+\mathbb E[X^2]&=\sum_{k=0}^3 k^2\mathbb P(X=k)\\
+&=\frac{0+3+12+9}{8}=3.
+\end{aligned}
 $$
 
-Enfin, le coefficient de variation est donné par la formule :
+Ainsi, $\operatorname{Var}(X)=3-(3/2)^2=3/4$. Notons $\sigma_X=\sqrt{\operatorname{Var}(X)}$ l’écart-type. Puisque $\mathbb E[X]>0$, le coefficient de variation est bien défini.
 
 $$
-CV(X) = \frac{\sigma_X}{\mathbb{E}[X]} = \frac{\sqrt{\text{Var}(X)}}{\mathbb{E}[X]} = \frac{\sqrt{0.75}}{1.5} = \frac{\sqrt{3}}{3} \approx 0.577.
+\frac{\sigma_X}{\mathbb E[X]}
+=\frac{\sqrt{3/4}}{3/2}
+=\frac{\sqrt3}{3}\approx0{,}577.
 $$
 
 ::: {.td-takeaway}
-**À retenir.** Pour une variable discrète, le saut de la fonction de répartition en $k$ vaut exactement $P(X=k)$. Les mêmes masses servent à calculer l’espérance et la variance par transfert.
+**À retenir.** Pour une variable discrète, le saut de la fonction de répartition en $k$ vaut $\mathbb P(X=k)$. Les mêmes masses servent à calculer l’espérance et la variance par transfert.
 :::
 
 ## Exercice 2
 
-Nous considérons l’expérience aléatoire consistant à jeter un dé jusqu’à obtenir un **« 6 »**. Soit $X$ la variable aléatoire donnant le nombre de jets.
+On lance un dé équilibré de façon indépendante jusqu’au premier six. Soit $X$ le nombre de lancers, y compris le lancer réussi. On pose $p=1/6$.
 
-1. Donner la loi de la variable aléatoire $X$.
-2. Donner la fonction de répartition de $X$, et la représenter graphiquement.
-3. Montrer que la fonction génératrice des moments de $X$ vaut :
-
-   $$
-   M_X(t) = \frac{pe^t}{1 - e^t(1 - p)},
-   $$
-
-   avec $p = \frac{1}{6}$.
-    
-4. En déduire l’espérance et la variance de $X$, puis son coefficient de variation.
+1. Donner la loi de $X$.
+2. Donner sa fonction de répartition et la représenter graphiquement.
+3. Déterminer pour quels réels $t$ la fonction génératrice des moments est finie. Montrer que, sur ce domaine, elle vaut $pe^t/[1-(1-p)e^t]$.
+4. En déduire l’espérance, la variance et le coefficient de variation.
 
 ### Correction de l'exercice 2
 
 ::: {.td-method}
-Attendre un six, c’est laisser passer quelques échecs avant un succès. L’événement « le premier six arrive au lancer $k$ » fixe l’ordre de ces échecs et de ce succès. L’événement « aucun six dans les $k$ premiers lancers » donne une autre lecture de la même loi.
+**Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.
 :::
+
+**Valeurs possibles.** Chaque lancer donne un entier de $1$ à $6$. Notons $q=1-p$ la probabilité d’un résultat différent de six. Le nombre de lancers $X$ prend les valeurs $1,2,\ldots$ presque sûrement.
 
 #### 1. Compter les lancers jusqu’au premier six
 
-On modélise les lancers par une suite indépendante de variables uniformes sur $\{1,\ldots,6\}$. Notons $p=1/6$. Pour que $X=k$, les $k-1$ premiers lancers doivent éviter le six, et le $k$-ième doit donner un six.
-$$
-P(X=k)=(1-p)^{k-1}p,\qquad k\ge 1.
-$$
-L’événement « ne jamais obtenir de six » a une probabilité nulle, car la probabilité $(1-p)^k$ de ne pas obtenir de six dans les $k$ premiers lancers tend vers 0. Ainsi, $X$ suit une loi géométrique de paramètre $p$ sur $\{1,2,\ldots\}$.
+Soit $k\ge1$ un entier. L’événement $\{X=k\}$ demande $k-1$ lancers sans six, puis un six au $k$-ième. Par indépendance, $\mathbb P(X=k)=q^{k-1}p$, qui est strictement positive. La probabilité de ne jamais obtenir de six est nulle puisque la probabilité $q^k$ de ne pas en obtenir dans les $k$ premiers lancers tend vers zéro. Ainsi, $X$ suit une loi géométrique de paramètre $p$ qui compte le lancer réussi.
 
 #### 2. Lire la fonction de répartition
 
-Pour un entier $k\ge 1$, $P(X\le k)$ est le complément de $k$ échecs consécutifs. Entre deux entiers consécutifs, la probabilité cumulée reste constante.
+Soit $t\in\mathbb R$. On note $F_X(t)=\mathbb P(X\le t)$. Si $t<1$, alors $F_X(t)=0$. Si $t\ge1$, notons $k=\lfloor t\rfloor$ le plus grand entier inférieur ou égal à $t$. Comme $X$ est entière, $\{X\le t\}=\{X\le k\}$. Le complément correspond à $k$ lancers sans six. Ainsi,
+
 $$
-F_X(x)=
+F_X(t)=
 \begin{cases}
-0,&x<1,\\
-1-(1-p)^{\lfloor x\rfloor},&x\ge 1.
+0,&t<1,\\
+1-q^{\lfloor t\rfloor},&t\ge1.
 \end{cases}
 $$
 
-Représentation graphique de la fonction de répartition :
+Le graphique s’arrête à une valeur finie de $t$. La fonction continue de croître par sauts et tend vers $1$.
 
 ```{python}
 import numpy as np
@@ -305,66 +254,30 @@ plot_cdf_geometrique(p=1/6, k_max=8)
 
 #### 3. Construire la fonction génératrice des moments
 
-En utilisant la formule de transfert en temps discret, nous avons :
-$$
-M_X(t) = \int e^{tX} d\mathbb{P} = \sum_{x=1}^{\infty} e^{tx}\mathbb{P}_X(x)
-$$
+Soit $t\in\mathbb R$. La variable $e^{tX}$ est positive. Pour un entier $k\ge1$, sa contribution à l’espérance vaut $pe^t(qe^t)^{k-1}$. On obtient une série géométrique de raison $qe^t$. Elle converge exactement quand $t<-\log q$. Dans ce domaine, $e^{tX}$ est intégrable et, en posant $j=k-1$, le théorème de transfert donne
 
 $$
-= p\sum_{j=1}^{\infty} e^{tj}(1-p)^{j-1}
+\begin{aligned}
+M_X(t)&=\mathbb E[e^{tX}]\\
+&=pe^t\sum_{j=0}^{+\infty}(qe^t)^j\\
+&=\frac{pe^t}{1-qe^t}.
+\end{aligned}
 $$
 
-$$
-= pe^t\sum_{j=0}^{\infty} e^{tj}(1-p)^j
-$$
+Pour $t\ge-\log q$, les termes de la série ne tendent pas vers zéro. L’espérance vaut alors $+\infty$.
+
+#### 4. Espérance, variance et coefficient de variation
+
+Comme $-\log q>0$, la fonction génératrice est finie dans un voisinage de $0$. Les moments d’ordre $1$ et $2$ sont donc finis et s’obtiennent en dérivant en $0$.
 
 $$
-= pe^t\sum_{j=0}^{\infty} q^j \text{ avec } q = e^t(1-p)
+\begin{aligned}
+M_X'(t)&=\frac{pe^t}{(1-qe^t)^2},\\
+M_X''(t)&=\frac{pe^t(1+qe^t)}{(1-qe^t)^3}.
+\end{aligned}
 $$
 
-$$
-= \frac{pe^t}{1-q} = \frac{pe^t}{1-e^t(1-p)}.
-$$
-
-La série converge si et seulement si $|q| < 1$, c'est-à-dire si $|e^t(1-p)| < 1$, soit $e^t < \frac{1}{1-p}$, ce qui donne $t < \ln\left(\frac{1}{1-p}\right) = -\ln(1-p)$.
-
-4) Espérance, variance et coefficient de variation
-
-Nous savons que la fonction $M_X$ est indéfiniment dérivable dans un voisinage de 0, et que $M'_X(0) = E(X)$ et $M''_X(0) = E(X^2)$. Nous avons après calcul
-
-$$
-M'_x(t) = \frac{pe^t}{\{1-e^t(1-p)\}^2},
-$$
-
-$$
-M''_x(t) = \frac{pe^t\{1-(1-p)^2e^{2t}\}}{\{1-e^t(1-p)\}^4},
-$$
-
-dont nous déduisons que
-
-$$
-M'_x(0) = \frac{1}{p} \equiv E(X),
-$$
-
-$$
-M''_x(0) = \frac{p\{1-(1-p)^2\}}{\{1-(1-p)\}^4} = \frac{2-p}{p^2} \equiv E(X^2),
-$$
-
-puis
-
-$$
-V(X) = \frac{1-p}{p^2},
-$$
-
-$$
-CV(X) = \sqrt{1-p}.
-$$
-
-Numériquement, nous obtenons
-
-$$
-E(X) = 6, \quad V(X) = 30, \quad CV(X) = 0.91.
-$$
+On en déduit $\mathbb E[X]=1/p$ et $\mathbb E[X^2]=(2-p)/p^2$. La variance vaut $(2-p)/p^2-1/p^2=q/p^2$. Comme la moyenne est strictement positive, le coefficient de variation vaut $\sqrt q$. Pour $p=1/6$, ces trois résultats sont respectivement $6$, $30$ et $\sqrt{5/6}\approx0{,}913$.
 
 ::: {.td-takeaway}
 **À retenir.** Pour un temps d’attente qui compte aussi le lancer réussi, le support commence à 1. La probabilité $P(X>k)=(5/6)^k$ correspond à $k$ échecs consécutifs.
@@ -372,222 +285,73 @@ $$
 
 ## Exercice 3
 
-Soit $X$ une variable aléatoire admettant un moment d'ordre 2. Nous notons $m = E(X)$ et $\sigma^2 = V(X)$. Soient $X_1, \ldots, X_n$ des variables aléatoires indépendantes et de même loi que $X$. Nous notons
+Soit $X$ une variable aléatoire réelle de carré intégrable. On note $m=\mathbb E[X]$ et $\sigma^2=\operatorname{Var}(X)$. Soit $n\ge2$ un entier. Les variables $X_1,\ldots,X_n$ sont indépendantes et de même loi que $X$. On note $\overline X_n$ la moyenne empirique et $s_X^2$ la variance empirique corrigée.
 
 $$
-\overline{X}_n = \frac{1}{n}\sum_{i=1}^{n} X_i
+\begin{aligned}
+\overline X_n&=\frac1n\sum_{i=1}^{n}X_i,\\
+s_X^2&=\frac1{n-1}\sum_{i=1}^{n}(X_i-\overline X_n)^2.
+\end{aligned}
 $$
 
-la moyenne empirique des $X_i$, $i = 1, \ldots, n$, et
-
-$$
-s_X^2 = \frac{1}{n-1}\sum_{i=1}^{n} (X_i - \overline{X}_n)^2
-$$
-
-la dispersion des $X_i$, $i = 1, \ldots, n$.
-
-1) Montrer que $E(\overline{X}_n) = m$.
-
-2) Montrer que $E(s_X^2) = \sigma^2$. Vous pourrez utiliser l'identité
-
-$$
-s_X^2 = \frac{1}{2n(n-1)} \sum_{i=1}^{n} \sum_{\substack{j=1\\j \neq i}}^{n} (X_i - X_j)^2.
-$$
-
-3) Utiliser ces résultats pour obtenir une approximation de Monte-Carlo de l'espérance, la variance et le coefficient de variation de la variable aléatoire $X$ de l'exercice 2.
-
-- Démonstration de l'équivalence des formules de variance
-
-Nous voulons démontrer que :
-
-$$\frac{1}{n-1}\sum_{i=1}^{n}(X_i - \bar{X}_n)^2 = \frac{1}{2n(n-1)}\sum_{i=1}^{n}\sum_{\substack{j=1\\j\neq i}}^{n}(X_i - X_j)^2$$
-
-- Étape 1 : Développement de la somme double
-
-Commençons par développer le membre de droite :
-
-$$\sum_{i=1}^{n}\sum_{\substack{j=1\\j\neq i}}^{n}(X_i - X_j)^2$$
-
-Développons $(X_i - X_j)^2$ :
-
-$$= \sum_{i=1}^{n}\sum_{\substack{j=1\\j\neq i}}^{n}(X_i^2 - 2X_iX_j + X_j^2)$$
-
-$$= \sum_{i=1}^{n}\sum_{\substack{j=1\\j\neq i}}^{n}X_i^2 - 2\sum_{i=1}^{n}\sum_{\substack{j=1\\j\neq i}}^{n}X_iX_j + \sum_{i=1}^{n}\sum_{\substack{j=1\\j\neq i}}^{n}X_j^2$$
-
-- Étape 2 : Simplification de chaque terme
-
-Premier terme :
-$$\sum_{i=1}^{n}\sum_{\substack{j=1\\j\neq i}}^{n}X_i^2 = \sum_{i=1}^{n}X_i^2 \cdot (n-1) = (n-1)\sum_{i=1}^{n}X_i^2$$
-
-Car pour chaque $i$ fixé, $X_i^2$ est sommé $(n-1)$ fois (pour tous les $j \neq i$).
-
-Troisième terme :
-Par symétrie, le troisième terme donne le même résultat :
-$$\sum_{i=1}^{n}\sum_{\substack{j=1\\j\neq i}}^{n}X_j^2 = (n-1)\sum_{j=1}^{n}X_j^2 = (n-1)\sum_{i=1}^{n}X_i^2$$
-
-Deuxième terme :
-$$\sum_{i=1}^{n}\sum_{\substack{j=1\\j\neq i}}^{n}X_iX_j$$
-
-Pour chaque paire $(i,j)$ avec $i \neq j$, le produit $X_iX_j$ apparaît dans cette double somme. On peut réécrire :
-
-$$= \sum_{i=1}^{n}X_i\sum_{\substack{j=1\\j\neq i}}^{n}X_j = \sum_{i=1}^{n}X_i\left(\sum_{j=1}^{n}X_j - X_i\right)$$
-
-$$= \sum_{i=1}^{n}X_i \cdot n\bar{X}_n - \sum_{i=1}^{n}X_i^2$$
-
-$$= n\bar{X}_n \cdot n\bar{X}_n - \sum_{i=1}^{n}X_i^2 = n^2\bar{X}_n^2 - \sum_{i=1}^{n}X_i^2$$
-
-- Étape 3 : Assemblage
-
-En rassemblant les trois termes :
-
-$$\sum_{i=1}^{n}\sum_{\substack{j=1\\j\neq i}}^{n}(X_i - X_j)^2 = (n-1)\sum_{i=1}^{n}X_i^2 - 2\left(n^2\bar{X}_n^2 - \sum_{i=1}^{n}X_i^2\right) + (n-1)\sum_{i=1}^{n}X_i^2$$
-
-$$= (n-1)\sum_{i=1}^{n}X_i^2 - 2n^2\bar{X}_n^2 + 2\sum_{i=1}^{n}X_i^2 + (n-1)\sum_{i=1}^{n}X_i^2$$
-
-$$= 2(n-1)\sum_{i=1}^{n}X_i^2 + 2\sum_{i=1}^{n}X_i^2 - 2n^2\bar{X}_n^2$$
-
-$$= 2n\sum_{i=1}^{n}X_i^2 - 2n^2\bar{X}_n^2$$
-
-$$= 2n\left(\sum_{i=1}^{n}X_i^2 - n\bar{X}_n^2\right)$$
-
-- Étape 4 : Lien avec la variance classique
-
-Rappelons la formule classique de la variance :
-
-$$\sum_{i=1}^{n}(X_i - \bar{X}_n)^2 = \sum_{i=1}^{n}(X_i^2 - 2X_i\bar{X}_n + \bar{X}_n^2)$$
-
-$$= \sum_{i=1}^{n}X_i^2 - 2\bar{X}_n\sum_{i=1}^{n}X_i + n\bar{X}_n^2$$
-
-$$= \sum_{i=1}^{n}X_i^2 - 2\bar{X}_n \cdot n\bar{X}_n + n\bar{X}_n^2$$
-
-$$= \sum_{i=1}^{n}X_i^2 - n\bar{X}_n^2$$
-
-- Étape 5 : Conclusion
-
-D'après l'étape 3 :
-$$
-\sum_{i=1}^{n}\sum_{\substack{j=1\\j\neq i}}^{n}(X_i - X_j)^2 = 2n\left(\sum_{i=1}^{n}X_i^2 - n\bar{X}_n^2\right)
-$$
-
-
-D'après l'étape 4 :
-$$
-\sum_{i=1}^{n}(X_i - \bar{X}_n)^2 = \sum_{i=1}^{n}X_i^2 - n\bar{X}_n^2
-$$
-
-Donc :
-$$
-\sum_{i=1}^{n}\sum_{\substack{j=1\\j\neq i}}^{n}(X_i - X_j)^2 = 2n\sum_{i=1}^{n}(X_i - \bar{X}_n)^2
-$$
-
-En divisant par $2n(n-1)$ :
-
-$$
-\frac{1}{2n(n-1)}\sum_{i=1}^{n}\sum_{\substack{j=1\\j\neq i}}^{n}(X_i - X_j)^2 = \frac{1}{n-1}\sum_{i=1}^{n}(X_i - \bar{X}_n)^2
-$$
+1. Montrer que $\mathbb E[\overline X_n]=m$.
+2. Montrer que $\mathbb E[s_X^2]=\sigma^2$. On pourra utiliser l’identité suivante, où la somme porte sur chaque paire $1\le i<j\le n$.
+   $$
+   s_X^2=\frac{\sum_{i<j}(X_i-X_j)^2}{n(n-1)}.
+   $$
+3. Utiliser ces résultats pour estimer l’espérance, la variance et le coefficient de variation de la variable de l’exercice 2 par simulation.
 
 ### Correction de l'exercice 3
 
 ::: {.td-method}
-La moyenne et la variance calculées sur un échantillon changent quand on recommence l’expérience. Il faut donc distinguer la cible, qui est un paramètre de la loi, de l’estimateur, qui est lui-même aléatoire. La simulation permet d’observer cette différence sur des temps d’attente géométriques.
+**Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.
 :::
 
-1) Calcul de $E(\overline{X}_n)$
+**Valeurs possibles.** Les $X_i$ sont réelles et prennent les mêmes valeurs que $X$ au sens de leur loi. L’énoncé ne fixe pas d’ensemble plus précis pour ces valeurs. La moyenne $\overline X_n$ est réelle et $s_X^2$ est positive ou nulle. Dans la simulation de l’exercice 2, chaque $X_i$ est un entier strictement positif.
 
-Par linéarité de l'espérance, nous avons :
+#### 1. Espérance de la moyenne empirique
 
-$$
-E(\overline{X}_n) = E\left(\frac{1}{n}\sum_{i=1}^{n} X_i\right) = \frac{1}{n}\sum_{i=1}^{n} E(X_i) = \frac{1}{n} \cdot n \cdot m = m.
-$$
-
-
-
-2) Calcul de $E(s_X^2)$
-
-En utilisant l'identité donnée, nous avons en utilisant la linéarité de l'espérance :
+Pour tout $i\in\{1,\ldots,n\}$, $2|X_i|\le1+X_i^2$ et $\mathbb E[X_i^2]<+\infty$. Chaque $X_i$ est donc intégrable, et leur moyenne aussi. Par linéarité,
 
 $$
-E(s_X^2) = E\left(\frac{1}{2n(n-1)} \sum_{i=1}^{n} \sum_{\substack{j=1\\j \neq i}}^{n} (X_i - X_j)^2\right)
+\begin{aligned}
+\mathbb E[\overline X_n]
+&=\frac1n\sum_{i=1}^{n}\mathbb E[X_i]\\
+&=\frac{nm}{n}=m.
+\end{aligned}
 $$
 
-$$
-= \frac{1}{2n(n-1)} \sum_{i=1}^{n} \sum_{\substack{j=1\\j \neq i}}^{n} E\left((X_i - X_j)^2\right).
-$$
+#### 2. Espérance de la variance empirique corrigée
 
-Ici on peut utiliser deux méthodes de calcul qui sont équivalentes.
-
-La première consiste à remarquer que pour $i \neq j$ :
+Soient $1\le i<j\le n$. La borne $(X_i-X_j)^2\le 2X_i^2+2X_j^2$ assure l’intégrabilité de chaque carré. L’identité de l’énoncé entraîne donc l’intégrabilité de $s_X^2$. Pour obtenir cette identité, on développe la somme des carrés. Chaque $X_i^2$ apparaît $n-1$ fois et chaque produit $X_iX_j$ apparaît avec le coefficient $-2$. On obtient
 
 $$
-E\left((X_i - X_j)^2\right) = E\left(X_i^2\right) - 2E(X_i X_j) + E\left(X_j^2\right)
+\begin{aligned}
+&\sum_{i<j}(X_i-X_j)^2\\
+&=n\sum_{i=1}^n X_i^2-\left(\sum_{i=1}^n X_i\right)^2\\
+&=n\sum_{i=1}^n (X_i-\overline X_n)^2.
+\end{aligned}
 $$
 
-Comme les $X_i$ sont indépendantes et de même loi, nous avons :
+Les produits $X_iX_j$ sont intégrables, car $2|X_iX_j|\le X_i^2+X_j^2$. Pour une paire $i<j$, l’indépendance donne $\mathbb E[X_iX_j]=m^2$. En prenant l’espérance du carré développé, on obtient
 
 $$
-E\left(X_i^2\right) = E\left(X_1^2\right) \quad \text{et} \quad E(X_i X_j) = E(X_1)E(X_2) \quad \text{pour } i \neq j.
+\begin{aligned}
+&\mathbb E[(X_i-X_j)^2]\\
+&=2\mathbb E[X^2]-2m^2=2\sigma^2.
+\end{aligned}
 $$
 
-De ce fait, nous obtenons :
+Comme il y a $n(n-1)/2$ paires, leur somme, divisée par $n(n-1)$, donne $\mathbb E[s_X^2]=\sigma^2$.
 
-$$
-E\left((X_i - X_j)^2\right) = E\left(X_1^2\right) - 2E(X_1)E(X_2) + E\left(X_2^2\right)
-$$
+#### 3. Approximation de Monte-Carlo
 
-$$
-= E\left(X_1^2\right) - 2E(X_1X_2) + E\left(X_2^2\right)
-$$
-
-Car $X_1$ et $X_2$ sont indépendantes et de même loi.
-
-Donc finalement :
-
-$$
-E\left((X_i - X_j)^2\right) = E\left((X_1 - X_2)^2\right).
-$$
-
-Une autre méthode consiste à utiliser la formule de Koenig-Huygens pour la variance. Nous avons :
-
-$$
-E\left((X_i - X_j)^2\right) = E\left(X_1^2\right) - 2E(X_1)E(X_2) + E\left(X_2^2\right)
-$$
-
-$$
-= 2\left(E\left(X_1^2\right) - E(X_1)^2\right) = 2V(X) = 2\sigma^2.
-$$
-
-Lorsque nous utilisons la première méthode, nous devons calculer $E\left((X_1 - X_2)^2\right)$ en développant :
-
-$$
-E\left((X_1 - X_2)^2\right) = E[{(X_1 - m) - (X_2 - m)}^2]
-$$
-
-$$
-= E\left((X_1 - m)^2\right) + E\left((X_2 - m)^2\right) - 2E\left((X_1 - m)(X_2 - m)\right)
-$$
-
-$$
-= E\left((X_1 - m)^2\right) + E\left((X_2 - m)^2\right) - 2E(X_1 - m)\times E(X_2 - m)
-$$
-Car $X_1$ et $X_2$ sont indépendantes.
-
-$$
-= \sigma^2 + \sigma^2 - 2 \cdot 0 \cdot 0 = 2\sigma^2.
-$$
-
-Donc, nous obtenons finalement :
-$$
-E(s_X^2) = \frac{1}{2} \cdot 2\sigma^2 = \sigma^2.
-$$
-
-3) Approximation de Monte-Carlo
-
-Ce que nous avons montré aux points précédents, est que nous pouvons estimer l'espérance et la variance de la variable aléatoire $X$ en utilisant les statistiques d'échantillon $\overline{X}_n$ et $s_X^2$. C'est-à-dire en générant un grand nombre de réalisations indépendantes de $X$ et en calculant la moyenne empirique et la dispersion de ces réalisations.
+On simule $n$ nombres de lancers indépendants. On estime l’espérance par $\overline X_n$, la variance par $s_X^2$ et le coefficient de variation par $\sqrt{s_X^2}/\overline X_n$. Ce quotient est défini puisque chaque nombre de lancers est au moins $1$. On peut comparer les estimations aux valeurs théoriques $6$, $30$ et $\sqrt{5/6}$.
 
 Voici un exemple de code R pour effectuer cette approximation de Monte-Carlo pour la variable aléatoire $X$ de l'exercice 2 :
 
 
-```default
+```r
 # Monte Carlo approximation in R
 
 # Répétition de l'expérience aléatoire
@@ -618,6 +382,7 @@ while (ctr < n) {
 # Affichage des résultats
 mean(simlist)
 var(simlist)
+sd(simlist) / mean(simlist)
 
 # Statistiques supplémentaires
 cat("\n=== Résultats de la simulation ===\n")
@@ -677,6 +442,7 @@ print("Nombre de simulations:", n)
 print("Moyenne du nombre de lancers:", simlist.mean())
 print("Variance:", simlist.var(ddof=1))
 print("Écart-type:", simlist.std(ddof=1))
+print("Coefficient de variation:", simlist.std(ddof=1) / simlist.mean())
 print("Minimum:", simlist.min())
 print("Maximum:", simlist.max())
 print("Médiane:", np.median(simlist))
@@ -700,7 +466,7 @@ plt.show()
 
 
 
-```default
+```r
 # Utilisation de la distribution géométrique
 # Alternative plus efficace à la simulation par boucle
 
@@ -730,6 +496,7 @@ cat("Probabilité de succès (p):", p, "\n")
 cat("Moyenne observée:", mean(simlist), "\n")
 cat("Moyenne théorique:", 1/p, "\n")
 cat("Variance observée:", var(simlist), "\n")
+cat("Coefficient de variation observé:", sd(simlist) / mean(simlist), "\n")
 cat("Variance théorique:", (1-p)/p^2, "\n")
 cat("Écart-type observé:", sd(simlist), "\n")
 cat("Médiane:", median(simlist), "\n")
@@ -803,6 +570,7 @@ print("Moyenne théorique:", 1/p)
 print("Variance observée:", simlist.var(ddof=1))
 print("Variance théorique:", (1 - p) / p**2)
 print("Écart-type observé:", simlist.std(ddof=1))
+print("Coefficient de variation observé:", simlist.std(ddof=1) / simlist.mean())
 print("Médiane:", np.median(simlist))
 
 
@@ -829,36 +597,46 @@ plt.show()
 
 ## Exercice 4
 
-Soient X et Y deux variables aléatoires de carré $\mathbb{P}$-intégrable.
+Soient $X$ et $Y$ deux variables aléatoires réelles de carré intégrable.
 
-1. Soit $a \in \mathbb{R}$.  
+1. Soit $a\in\mathbb R$.
    Écrire  
    $$
-   E\big((|X| - a|Y|)^2\big)
+   \mathbb E[(|X|-a|Y|)^2]
    $$
    sous la forme d’un polynôme en a, et calculer son discriminant $\Delta$.
 
-2. Expliquer pourquoi $\Delta \le 0$, et en déduire l’inégalité de Hölder :
+2. Expliquer pourquoi $\Delta\le0$, puis en déduire l’inégalité de Cauchy–Schwarz.
    $$
-   E(|XY|) \le \sqrt{E(X^2)} \, \sqrt{E(Y^2)}.
+   \begin{aligned}
+   &\mathbb E[|XY|]\\
+   &\le\sqrt{\mathbb E[X^2]\mathbb E[Y^2]}.
+   \end{aligned}
    $$
 
 3. En appliquant l’inégalité précédente à des variables bien choisies, en déduire que :
    $$
-   |\mathrm{Cov}(X,Y)| \le \sqrt{V(X)} \, \sqrt{V(Y)}.
+   \begin{aligned}
+   &|\operatorname{Cov}(X,Y)|\\
+   &\le\sqrt{\operatorname{Var}(X)\operatorname{Var}(Y)}.
+   \end{aligned}
    $$
 
 L’inégalité de Hölder se généralise sous la forme suivante (admise dans la suite).  
-Soient deux nombres réels $p, q \ge 1$ conjugués, c’est-à-dire tels que :
+Soient deux nombres réels $p, q>1$ conjugués, c’est-à-dire tels que :
 $$
 \frac{1}{p} + \frac{1}{q} = 1.
 $$
 
-Soient X et Y deux variables aléatoires telles que  
+Soient $X$ et $Y$ deux variables aléatoires telles que
 $\int |X|^p \, d\mathbb{P} < \infty$ et $\int |Y|^q \, d\mathbb{P} < \infty$.  
 Alors :
 $$
-E(|XY|) \le \big(E(|X|^p)\big)^{1/p} \, \big(E(|Y|^q)\big)^{1/q}.
+\begin{aligned}
+&\mathbb E[|XY|]\\
+&\le \bigl(\mathbb E[|X|^p]\bigr)^{1/p}
+\bigl(\mathbb E[|Y|^q]\bigr)^{1/q}.
+\end{aligned}
 $$
 
 Soient maintenant deux réels $r$ et $s$ tels que $1 < r < s < \infty$.  
@@ -867,7 +645,7 @@ Soit $Z$ une variable aléatoire telle que $\int |Z|^s \, d\mathbb{P} < \infty$.
 4. Vérifier que les réels $\frac{s}{r}$ et $\frac{s}{s-r}$ sont conjugués.  
    En appliquant l’inégalité de Hölder avec des variables aléatoires $X$ et $Y$ bien choisies, montrer que :
    $$
-   E(|Z|^r) \le \big(E(|Z|^s)\big)^{r/s}.
+   \mathbb E[|Z|^r]\le \bigl(\mathbb E[|Z|^s]\bigr)^{r/s}.
    $$
 
 5. En déduire que si une variable aléatoire $Z$ admet un moment d’ordre $s > 1$, alors elle admet un moment d’ordre $r$ pour tous les réels $1 < r < s$.
@@ -875,73 +653,45 @@ Soit $Z$ une variable aléatoire telle que $\int |Z|^s \, d\mathbb{P} < \infty$.
 ### Correction de l'exercice 4
 
 ::: {.td-method}
-On part d’une quantité qui ne peut être négative, l’espérance d’un carré. En la lisant comme un polynôme du second degré en $a$, on obtient une contrainte sur les moments de $X$ et de $Y$. Le choix des puissances conduit ensuite à la comparaison des moments.
+**Avant de résoudre l’exercice.** Lis l’énoncé en entier pour relever les données, puis lis toutes les questions. N’oublie pas de déclarer les objets et les variables que tu utilises.
 :::
 
-1) Calcul de $E\big((|X| - a|Y|)^2\big)$
+**Valeurs possibles.** Les variables $X$, $Y$ et $Z$ sont réelles. Leurs valeurs absolues et leurs carrés sont positifs ou nuls. Le coefficient $a$ parcourt $\mathbb R$. Les exposants $r$ et $s$ sont fixés avec $1<r<s$.
 
-Nous avons en utilisant la linéarité de l'espérance :
+#### 1. Écrire le polynôme
 
-$$
-E\big((|X| - a|Y|)^2\big) = E(|X|^2) - 2aE(|X||Y|) + a^2E(|Y|^2).
-$$
+Soit $a\in\mathbb R$. Le carré $(|X|-a|Y|)^2$ est intégrable car il est majoré par $2X^2+2a^2Y^2$. Le produit $|XY|$ est aussi intégrable car $2|XY|\le X^2+Y^2$. Posons $A=\mathbb E[X^2]$, $B=\mathbb E[|XY|]$ et $C=\mathbb E[Y^2]$. En développant le carré, on obtient le polynôme $Ca^2-2Ba+A$.
 
-est sa forme de polynôme en $a$.
+#### 2. En déduire Cauchy–Schwarz
 
-Son discriminant est donc donné par :
+Si $C=0$, alors $Y=0$ presque sûrement et $B=0$. L’inégalité est immédiate. Si $C>0$, le polynôme est de degré deux et est positif ou nul pour tout $a$. Son discriminant $\Delta=4(B^2-AC)$ est donc inférieur ou égal à zéro. Comme $A$, $B$ et $C$ sont positifs ou nuls, on obtient $B\le\sqrt{AC}$.
 
-$$
-\Delta = (-2E(|X||Y|))^2 - 4E(|X|^2)E(|Y|^2) = 4\big(E(|X||Y|)^2 - E(|X|^2)E(|Y|^2)\big).
-$$
+#### 3. Majorer la covariance
 
-Comme $E\big((|X| - a|Y|)^2\big) \geq 0$ pour tout $a \in \mathbb{R}$, le polynôme ne peut pas avoir deux racines réelles distinctes, donc $\Delta \leq 0$.
-
-3) En appliquant l’inégalité précédente en remplaçant $X$ par $X - E(X)$, et
-$Y$ par $Y - E(Y)$, nous obtenons :
+Les variables $X$ et $Y$ sont intégrables, car $2|X|\le1+X^2$ et $2|Y|\le1+Y^2$. Posons $X_0=X-\mathbb E[X]$ et $Y_0=Y-\mathbb E[Y]$. Elles sont encore de carré intégrable. On applique Cauchy–Schwarz à $X_0$ et $Y_0$.
 
 $$
-E \big( \{ X - E(X) \} \{ Y - E(Y) \} \big)
-\le \sqrt{E \big( \{ X - E(X) \}^2 \big)} \, \sqrt{E \big( \{ X - E(X) \}^2 \big)}.
+\begin{aligned}
+&|\operatorname{Cov}(X,Y)|\\
+&=|\mathbb E[X_0Y_0]|\\
+&\le\mathbb E[|X_0Y_0|]\\
+&\le\sqrt{\operatorname{Var}(X)}
+      \sqrt{\operatorname{Var}(Y)}.
+\end{aligned}
 $$
 
-Nous avons ensuite
+#### 4. Choisir les exposants conjugués
+
+Posons $p=s/r$ et $q=s/(s-r)$. Ces deux nombres sont strictement supérieurs à $1$ et $1/p+1/q=r/s+(s-r)/s=1$. Pour appliquer Hölder, on prend $U=|Z|^r$ et la variable constante $V=1$. On a $\mathbb E[|U|^p]=\mathbb E[|Z|^s]<+\infty$ par hypothèse et $\mathbb E[|V|^q]=1$. Ainsi,
 
 $$
-|\mathrm{Cov}(X,Y)|
-  = \big| E \big( \{ X - E(X) \} \{ Y - E(Y) \} \big) \big|
-  \le E \big( \{ X - E(X) \} \{ Y - E(Y) \} \big),
+\mathbb E[|Z|^r]\le \bigl(\mathbb E[|Z|^s]\bigr)^{r/s}.
 $$
 
-ce qui donne le résultat voulu.
+#### 5. Conclure sur le moment d’ordre $r$
 
----
-
-4) Nous avons bien
-
-$$
-\frac{r}{s} + \frac{s - r}{s} = 1.
-$$
-
-En appliquant l’inégalité de Hölder générale aux variables aléatoires $X = Z^r$
-et $Y = 1$, et avec les nombres conjugués $\frac{s}{r}$ et $\frac{s}{s-r}$,
-nous obtenons
-
-$$
-E \big( |Z^r \times 1| \big)
-\le \Big( E \big( |Z^r|^{\frac{s}{r}} \big) \Big)^{\frac{r}{s}}
-     \Big( E \big( |1|^{\frac{s}{s-r}} \big) \Big)^{\frac{s-r}{s}}
-     = \Big( E(|Z|^s) \Big)^{\frac{r}{s}}.
-$$
-
-$$
-\Rightarrow \quad
-E(|Z|^r) \le \big( E(|Z|^s) \big)^{\frac{r}{s}}.
-$$
-
-
-
-5) Cela découle de l’inégalité précédente.
+Le membre de droite est fini. Le moment absolu d’ordre $r$ est donc fini pour tout $r$ compris strictement entre $1$ et $s$.
 
 ::: {.td-takeaway}
-**À retenir.** La positivité d’un carré moyen donne Cauchy–Schwarz. Plus généralement, la comparaison des moments se lit sur les quantités normalisées $E(Z^r)^{1/r}$.
+**À retenir.** Un moment absolu d’ordre $s$ fini entraîne l’existence de tous les moments absolus d’ordre $r$ considérés ici, avec $1<r<s$.
 :::
