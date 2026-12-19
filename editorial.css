@@ -566,6 +566,17 @@ body.ensai-td {
   text-underline-offset: .22em;
 }
 
+.td-sketch {
+  max-width: 32rem;
+  margin-inline: auto;
+}
+
+@media (max-width: 32rem) {
+  .td-sketch {
+    margin-inline: -.75rem;
+  }
+}
+
 .td-preface {
   color: var(--editorial-muted);
   font-size: clamp(1.1rem, 2vw, 1.32rem);
