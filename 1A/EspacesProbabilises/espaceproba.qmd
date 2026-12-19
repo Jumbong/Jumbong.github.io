@@ -205,3 +205,5 @@ print(f"Estimation après {favorables.size} tirages : {frequences[-1]:.4f}")
 ::: {.td-takeaway}
 **À retenir.** L’inclusion-exclusion donne exactement $40\,\%$. La simulation fournit une estimation qui fluctue autour de cette valeur, même avec 50 000 tirages.
 :::
+
+[Suivant · 2. Probabilité conditionnelle et indépendance →](../ProbaCondi/probacondi.qmd){.td-course-link}

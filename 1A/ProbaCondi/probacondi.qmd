@@ -8,6 +8,8 @@ format:
 
 [Enseignement · ENSAI 1re année](../../ensai1A.qmd){.td-course-link}
 
+[← Précédent · 1. Espaces probabilisés](../EspacesProbabilises/espaceproba.qmd){.td-course-link}
+
 # 2. Probabilité conditionnelle et indépendance
 
 ::: {.td-preface}
@@ -223,3 +225,5 @@ flowchart LR
   D --> F[Caractérisation de la loi de X]
   E --> G[Caractérisation de la loi de X]
 ```
+
+[Suivant · 3. Variables aléatoires générales →](../VariablesAleaGen/varalegenerale.qmd){.td-course-link}

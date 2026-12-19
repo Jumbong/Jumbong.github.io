@@ -200,6 +200,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p><a href="../../ensai1A.html" class="td-course-link">Enseignement · ENSAI 1re année</a></p>
+<p><a href="../../1A/ProbaCondi/probacondi.html" class="td-course-link">← Précédent · 2. Probabilité conditionnelle et indépendance</a></p>
 <section id="variables-aléatoires-générales" class="level1">
 <h1>3. Variables aléatoires générales</h1>
 <div class="td-preface">
@@ -289,7 +290,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 <p>Sur le graphique, le point plein à chaque saut indique la valeur de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mi>X</mi></msub><annotation encoding="application/x-tex">F_X</annotation></semantics></math> au seuil.</p>
-<div id="022fd26f" class="cell" data-execution_count="2">
+<div id="99847fdd" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Voir le code</summary>
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -405,7 +406,7 @@ F_X(t)=
 \end{cases}
 </annotation></semantics></math></p>
 <p>Le graphique s’arrête à une valeur finie de <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>. La fonction continue de croître par sauts et tend vers <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>.</p>
-<div id="212702f4" class="cell" data-execution_count="3">
+<div id="578f69d4" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Voir le code</summary>
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -633,7 +634,7 @@ s_X^2=\frac{\sum_{i&lt;j}(X_i-X_j)^2}{n(n-1)}.
 <span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a>       <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"blue"</span>, <span class="st">"red"</span>), </span>
 <span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a>       <span class="at">lty =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>), </span>
 <span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a>       <span class="at">lwd =</span> <span class="dv">2</span>)</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div id="9f826c8f" class="cell" data-execution_count="4">
+<div id="8fb29cc1" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Voir le code</summary>
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> random</span>
@@ -778,7 +779,7 @@ Médiane: 4.0</code></pre>
 <span id="cb6-73"><a href="#cb6-73" aria-hidden="true" tabindex="-1"></a>simlist_vec <span class="ot">&lt;-</span> <span class="fu">rgeom</span>(n, p) <span class="sc">+</span> <span class="dv">1</span></span>
 <span id="cb6-74"><a href="#cb6-74" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Moyenne:"</span>, <span class="fu">mean</span>(simlist_vec), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
 <span id="cb6-75"><a href="#cb6-75" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Variance:"</span>, <span class="fu">var</span>(simlist_vec), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div id="b7c8ec05" class="cell" data-execution_count="5">
+<div id="f291d1e2" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Voir le code</summary>
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -932,6 +933,7 @@ En appliquant l’inégalité de Hölder avec des variables aléatoires <math di
 <div class="td-takeaway">
 <p><strong>À retenir.</strong> Un moment absolu d’ordre <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> fini entraîne l’existence de tous les moments absolus d’ordre <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> considérés ici, avec <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>&lt;</mo><mi>r</mi><mo>&lt;</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">1&lt;r&lt;s</annotation></semantics></math>.</p>
 </div>
+<p><a href="../../1A/VariablesAleaDiscretes/varaleadis.html" class="td-course-link">Suivant · 4. Variables aléatoires discrètes →</a></p>
 
 
 </section>

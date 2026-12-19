@@ -361,7 +361,7 @@ p&amp;=\frac{1250+715+500}{5000}\\
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>favorables <span class="ot">&lt;-</span> tirages <span class="sc">%%</span> <span class="dv">4</span> <span class="sc">==</span> <span class="dv">0</span> <span class="sc">|</span> tirages <span class="sc">%%</span> <span class="dv">7</span> <span class="sc">==</span> <span class="dv">0</span> <span class="sc">|</span> tirages <span class="sc">%%</span> <span class="dv">10</span> <span class="sc">==</span> <span class="dv">0</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(favorables)</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>Le graphique ci-dessous montre la version Python du même calcul. La ligne horizontale indique le résultat exact. La courbe peut monter ou descendre d’un tirage à l’autre, et fluctue moins à mesure que le nombre de tirages augmente.</p>
-<div id="cell-fig-convergence-divisibilite" class="cell" data-execution_count="2">
+<div id="cell-fig-convergence-divisibilite" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Voir le code</summary>
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -401,6 +401,7 @@ Figure&nbsp;1: Fréquence cumulée des tirages favorables. La ligne pointillée 
 <div class="td-takeaway">
 <p><strong>À retenir.</strong> L’inclusion-exclusion donne exactement <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>40</mn><mspace width="0.167em"></mspace><mi>%</mi></mrow><annotation encoding="application/x-tex">40\,\%</annotation></semantics></math>. La simulation fournit une estimation qui fluctue autour de cette valeur, même avec 50 000 tirages.</p>
 </div>
+<p><a href="../../1A/ProbaCondi/probacondi.html" class="td-course-link">Suivant · 2. Probabilité conditionnelle et indépendance →</a></p>
 
 
 </section>

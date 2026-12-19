@@ -7,6 +7,8 @@ format:
 
 [Enseignement · ENSAI 1re année](../../ensai1A.qmd){.td-course-link}
 
+[← Précédent · 5. Variables aléatoires continues](../VariablesAleaContines/varaleacont.qmd){.td-course-link}
+
 # 6. Vecteurs aléatoires discrets et continus
 
 On note $\mathbb N=\{0,1,2,\ldots\}$.
@@ -293,4 +295,4 @@ $$
 
 Lorsque le total reste aléatoire, on écrit $\mathbb E[Y\mid S]=pS$, avec $S=X+Y$.
 
-[Exercices 5 à 10](VectAleaDis-5-9.qmd)
+[Suivant · Vecteurs aléatoires, exercices 5 à 10 →](VectAleaDis-5-9.qmd){.td-course-link}

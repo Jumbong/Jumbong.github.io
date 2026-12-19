@@ -7,6 +7,8 @@ format:
 
 [Enseignement · ENSAI 1re année](../../ensai1A.qmd){.td-course-link}
 
+[← Précédent · 2. Probabilité conditionnelle et indépendance](../ProbaCondi/probacondi.qmd){.td-course-link}
+
 # 3. Variables aléatoires générales
 
 ::: {.td-preface}
@@ -695,3 +697,5 @@ Le membre de droite est fini. Le moment absolu d’ordre $r$ est donc fini pour 
 ::: {.td-takeaway}
 **À retenir.** Un moment absolu d’ordre $s$ fini entraîne l’existence de tous les moments absolus d’ordre $r$ considérés ici, avec $1<r<s$.
 :::
+
+[Suivant · 4. Variables aléatoires discrètes →](../VariablesAleaDiscretes/varaleadis.qmd){.td-course-link}

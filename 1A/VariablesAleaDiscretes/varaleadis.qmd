@@ -7,6 +7,8 @@ format:
 
 [Enseignement · ENSAI 1re année](../../ensai1A.qmd){.td-course-link}
 
+[← Précédent · 3. Variables aléatoires générales](../VariablesAleaGen/varalegenerale.qmd){.td-course-link}
+
 # 4. Variables aléatoires discrètes
 
 On note $\mathbb N=\{0,1,2,\ldots\}$.
@@ -579,3 +581,5 @@ $$
 ::: {.td-takeaway}
 **À retenir.** Connaître le total $k$ rend les $n$ positions équivalentes. La probabilité qu’une position donnée contienne un succès vaut $k/n$.
 :::
+
+[Suivant · 5. Variables aléatoires continues →](../VariablesAleaContines/varaleacont.qmd){.td-course-link}

@@ -4,6 +4,8 @@ pagetitle: "Variables aléatoires continues"
 
 [Enseignement · ENSAI 1re année](../../ensai1A.qmd){.td-course-link}
 
+[← Précédent · 4. Variables aléatoires discrètes](../VariablesAleaDiscretes/varaleadis.qmd){.td-course-link}
+
 # 5. Variables aléatoires continues
 
 ::: {.td-preface}
@@ -2426,3 +2428,5 @@ $$
 = \frac{1}{2} - \left(\frac{1}{\sqrt{2\pi}}\right)^2
 = \frac{1}{2} - \frac{1}{2\pi}.
 $$
+
+[Suivant · 6. Vecteurs aléatoires discrets et continus →](../VecteursAleatoiresDiscrests/VectAleaDis-1-4.qmd){.td-course-link}
