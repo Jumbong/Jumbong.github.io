@@ -108,7 +108,7 @@ Cette différence est strictement positive sur le carré $]1/2,1[^2$, qui a une 
 Soient $t_1,t_2\in\mathbb R$ deux seuils, l’un pour $X$ et l’autre pour $Y$. Posons $\mathbf t=(t_1,t_2)^\top$ et notons $F_{\mathbf X}$ la fonction de répartition de $\mathbf X$.
 
 ::: {.td-sketch}
-![Les cinq cas selon la position des seuils $t_1$ et $t_2$ par rapport à $0$ et à $1$.](../../img/ensai-exercice-5-seuils-de-repartition.png){fig-alt="Schéma des seuils, avec t₁ en abscisse et t₂ en ordonnée. Les repères 0 et 1 délimitent cinq cas selon qu’un seuil est négatif, que les deux seuils sont dans [0,1], qu’un seul dépasse 1 ou que les deux dépassent 1."}
+![Les cinq cas selon la position des seuils $t_1$ et $t_2$ par rapport à $0$ et à $1$.](../../img/ensai-exercice-5-seuils-de-repartition.png?v=2){fig-alt="Schéma des seuils, avec t₁ en abscisse et t₂ en ordonnée. Les repères 0 et 1 délimitent cinq cas selon qu’un seuil est négatif, que les deux seuils sont dans [0,1], qu’un seul dépasse 1 ou que les deux dépassent 1."}
 :::
 
 Repère d’abord le couple $(t_1,t_2)$ sur le schéma, où $F$ désigne la valeur $F_{\mathbf X}(\mathbf t)$. Le carré vert correspond au cas où les deux seuils sont dans $[0,1]$. Pour l’intégrale, on garde les points $(x,y)$ du carré $[0,1]^2$ tels que $x\le t_1$ et $y\le t_2$. La densité jointe est intégrable puisqu’elle est bornée et nulle hors du carré.
@@ -631,7 +631,7 @@ L’indépendance demanderait que la densité jointe soit égale au produit des 
 Le produit $XY$ est intégrable puisque $|XY|\le R^2$. Pour un point $(x,y)$ du disque de rayon $R$, on note $r=\sqrt{x^2+y^2}$ sa distance à l’origine. Pour un point distinct de l’origine, on note $\theta$ l’angle mesuré à partir de l’axe horizontal positif.
 
 ::: {.td-sketch}
-![Un point du disque et ses coordonnées polaires.](../../img/ensai-exercice-10-disque-polaire.png){fig-alt="Disque de rayon R centré à l’origine. Un point (x,y) est à distance r de l’origine. Le segment qui le relie à l’origine forme un angle θ avec l’axe horizontal positif, d’où x = r cos θ et y = r sin θ."}
+![Un point du disque et ses coordonnées polaires.](../../img/ensai-exercice-10-disque-polaire.png?v=2){fig-alt="Disque de rayon R centré à l’origine. Un point (x,y) est à distance r de l’origine. Le segment qui le relie à l’origine forme un angle θ avec l’axe horizontal positif, d’où x = r cos θ et y = r sin θ."}
 :::
 
 Sur le dessin, on voit que $r$ ne peut pas dépasser $R$ et qu’un tour complet correspond à un angle de $2\pi$. Pour intégrer, on prend $r\in]0,R[$ et $\theta\in]0,2\pi[$. Le passage en coordonnées polaires est donné par l’application
